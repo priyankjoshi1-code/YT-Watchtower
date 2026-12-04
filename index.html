@@ -20,7 +20,7 @@
       color: var(--ink-black);
       -webkit-font-smoothing: antialiased;
     }
-    /* Subtle Alternating PW Section Surfaces (Eliminates Box-on-Box Fatigue) */
+    /* Subtle Alternating PW Section Surfaces */
     .zone-lavender {
       background-color: #F6F7FF;
       border-bottom: 1px solid #E4E7FF;
@@ -98,50 +98,27 @@
       background-color: #F1F5F9;
       color: var(--ink-black);
     }
-    /* Voice Pill & Speed Toggle */
-    .voice-control-group {
-      display: inline-flex;
-      align-items: center;
-      background-color: #111827;
-      border-radius: 9999px;
-      padding: 2px;
-      box-shadow: 0 1px 3px rgba(17, 24, 39, 0.15);
-    }
+    /* Single-Pill Voice Briefing Button */
     .voice-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 5px 12px;
+      padding: 6px 14px;
       border-radius: 9999px;
       font-size: 12px;
       font-weight: 700;
-      background-color: transparent;
+      background-color: #111827;
       color: #FFFFFF;
       cursor: pointer;
       white-space: nowrap;
+      box-shadow: 0 1px 3px rgba(17, 24, 39, 0.15);
       transition: background-color 0.15s ease;
     }
     .voice-btn:hover {
-      background-color: rgba(255, 255, 255, 0.12);
+      background-color: #374151;
     }
     .voice-btn.speaking {
       background-color: var(--pw-indigo);
-    }
-    .voice-speed-btn {
-      padding: 4px 9px;
-      margin-right: 2px;
-      border-radius: 9999px;
-      font-size: 11px;
-      font-weight: 800;
-      background-color: rgba(255, 255, 255, 0.14);
-      color: #E2E8F0;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.15s ease;
-    }
-    .voice-speed-btn:hover {
-      background-color: rgba(255, 255, 255, 0.25);
-      color: #FFFFFF;
     }
     /* Sortable Table Headers */
     th.sortable {
@@ -319,12 +296,9 @@
               <strong>Data:</strong> Complete category intelligence combining plain-English takeaways, PW portfolio metrics, market trajectories & priority chapters. <strong>How to Read:</strong> Scroll down through the 4 color-banded report zones or play the voice briefing. <strong>Action Inference:</strong> Focus content production on the Must-Win chapters in Zone 04.
             </div>
             <div class="flex items-center gap-2 shrink-0 flex-wrap">
-              <div class="voice-control-group">
-                <button class="voice-btn" data-voice="summary" onclick="toggleVoiceBrief('summary', this)">
-                  <span>▶ Listen to Briefing</span>
-                </button>
-                <button class="voice-speed-btn" onclick="cycleVoiceSpeed(this)" title="Change voice speed">1.0x</button>
-              </div>
+              <button class="voice-btn" data-voice="summary" onclick="toggleVoiceBrief('summary', this)">
+                <span>▶ Listen to Briefing</span>
+              </button>
               <button onclick="copyExecutiveSummary()" class="px-3 py-1.5 rounded-full bg-white hover:bg-slate-50 text-slate-900 text-xs font-bold border border-slate-300 transition cursor-pointer whitespace-nowrap">Copy Brief</button>
               <button onclick="exportSnapshotCSV()" class="px-3 py-1.5 rounded-full bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold border border-slate-300 transition cursor-pointer whitespace-nowrap">Export CSV</button>
             </div>
@@ -579,10 +553,7 @@
           <span class="px-2 py-0.5 rounded bg-[#5A4BDA] text-white font-bold text-[10px] uppercase mr-2">Channel Efficiency</span>
           <strong>Data:</strong> Upload count vs. Views-per-Video efficiency across channels. <strong>How to Read:</strong> Upper-left dots win with <em>fewer videos & higher views/video</em>; lower-right floods uploads with low per-video pull. <strong>Action Inference:</strong> Identify whether rivals win via viral quality or upload volume.
         </div>
-        <div class="voice-control-group shrink-0">
-          <button class="voice-btn" data-voice="channels" onclick="toggleVoiceBrief('channels', this)"><span>▶ Listen to Briefing</span></button>
-          <button class="voice-speed-btn" onclick="cycleVoiceSpeed(this)">1.0x</button>
-        </div>
+        <button class="voice-btn shrink-0" data-voice="channels" onclick="toggleVoiceBrief('channels', this)"><span>▶ Listen to Briefing</span></button>
       </div>
 
       <div class="pw-card p-5">
@@ -659,10 +630,7 @@
           <span class="px-2 py-0.5 rounded bg-[#5A4BDA] text-white font-bold text-[10px] uppercase mr-2">1v1 Battlecard</span>
           <strong>Data:</strong> Direct chapter-by-chapter share comparison between PW Combined and one chosen rival. <strong>How to Read:</strong> Negative margin (rose) highlights chapters where the rival beats PW. <strong>Action Inference:</strong> Filter to rival-won chapters to build counter-programming playlists.
         </div>
-        <div class="voice-control-group shrink-0">
-          <button class="voice-btn" data-voice="battlecard" onclick="toggleVoiceBrief('battlecard', this)"><span>▶ Listen to Briefing</span></button>
-          <button class="voice-speed-btn" onclick="cycleVoiceSpeed(this)">1.0x</button>
-        </div>
+        <button class="voice-btn shrink-0" data-voice="battlecard" onclick="toggleVoiceBrief('battlecard', this)"><span>▶ Listen to Briefing</span></button>
       </div>
 
       <div class="pw-card p-5 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -738,10 +706,7 @@
           <span class="px-2 py-0.5 rounded bg-[#5A4BDA] text-white font-bold text-[10px] uppercase mr-2">New Entrant Radar</span>
           <strong>Data:</strong> Untracked YouTube channels in India gaining search views outside your Competitor sheet. <strong>How to Read:</strong> Focus on 'Rapid Breakout' channels with multi-period upward curves. <strong>Action Inference:</strong> Flag rising independent educators early and add top threats to your tracking sheet.
         </div>
-        <div class="voice-control-group shrink-0">
-          <button class="voice-btn" data-voice="upcoming" onclick="toggleVoiceBrief('upcoming', this)"><span>▶ Listen to Briefing</span></button>
-          <button class="voice-speed-btn" onclick="cycleVoiceSpeed(this)">1.0x</button>
-        </div>
+        <button class="voice-btn shrink-0" data-voice="upcoming" onclick="toggleVoiceBrief('upcoming', this)"><span>▶ Listen to Briefing</span></button>
       </div>
 
       <div class="pw-card p-5 bg-[#FAF9F6] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -801,10 +766,7 @@
           <span class="px-2 py-0.5 rounded bg-[#5A4BDA] text-white font-bold text-[10px] uppercase mr-2">Progress Matrix</span>
           <strong>Data:</strong> Side-by-side 5-period historical scoreboard across Channels, Subjects, or Chapters. <strong>How to Read:</strong> Check '4P Progress Δ' and 'Streak' to separate real multi-week momentum from single-week noise. <strong>Action Inference:</strong> Catch sustained subject or chapter bleeds early.
         </div>
-        <div class="voice-control-group shrink-0">
-          <button class="voice-btn" data-voice="progress" onclick="toggleVoiceBrief('progress', this)"><span>▶ Listen to Briefing</span></button>
-          <button class="voice-speed-btn" onclick="cycleVoiceSpeed(this)">1.0x</button>
-        </div>
+        <button class="voice-btn shrink-0" data-voice="progress" onclick="toggleVoiceBrief('progress', this)"><span>▶ Listen to Briefing</span></button>
       </div>
 
       <div class="pw-card p-4 bg-[#F6F7FF] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -859,10 +821,7 @@
           <span class="px-2 py-0.5 rounded bg-[#5A4BDA] text-white font-bold text-[10px] uppercase mr-2">Syllabus Gaps</span>
           <strong>Data:</strong> Syllabus chapters mapped by total student demand (views), PW share, and top competitor share. <strong>How to Read:</strong> 'Must-Win Battlegrounds' combine high student views with low PW share (&lt;15%). <strong>Action Inference:</strong> Prioritize next month's lecture and revision calendar on Must-Win chapters.
         </div>
-        <div class="voice-control-group shrink-0">
-          <button class="voice-btn" data-voice="subjects" onclick="toggleVoiceBrief('subjects', this)"><span>▶ Listen to Briefing</span></button>
-          <button class="voice-speed-btn" onclick="cycleVoiceSpeed(this)">1.0x</button>
-        </div>
+        <button class="voice-btn shrink-0" data-voice="subjects" onclick="toggleVoiceBrief('subjects', this)"><span>▶ Listen to Briefing</span></button>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
@@ -942,10 +901,7 @@
           <span class="px-2 py-0.5 rounded bg-[#5A4BDA] text-white font-bold text-[10px] uppercase mr-2">Action Plan</span>
           <strong>Data:</strong> Weekly chapter-level share alerts with exact SEO keywords and competitor reference links. <strong>How to Read:</strong> Filter to 'Losing Share' to catch recent drops. <strong>Action Inference:</strong> Click 'Copy Brief' to send ready-to-shoot topic & keyword instructions to content teams.
         </div>
-        <div class="voice-control-group shrink-0">
-          <button class="voice-btn" data-voice="movement" onclick="toggleVoiceBrief('movement', this)"><span>▶ Listen to Briefing</span></button>
-          <button class="voice-speed-btn" onclick="cycleVoiceSpeed(this)">1.0x</button>
-        </div>
+        <button class="voice-btn shrink-0" data-voice="movement" onclick="toggleVoiceBrief('movement', this)"><span>▶ Listen to Briefing</span></button>
       </div>
 
       <div class="pw-card p-4 bg-[#FAF9F6] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -1000,54 +956,38 @@
 
   <script>
     // ============================================================
-    // WARM INDIAN FEMALE VOICE BRIEFING + SPEED TOGGLE ENGINE
+    // GOOGLE UK ENGLISH MALE VOICE BRIEFING (FIXED AT 1.20x)
     // ============================================================
     let activeVoiceBtn = null;
-    let activeVoiceKey = null;
-    const voiceSpeedOptions = [0.85, 1.0, 1.25, 1.5];
-    let voiceSpeedIdx = 1; // Default 1.0x
-    let preferredIndianFemaleVoice = null;
+    let preferredUkMaleVoice = null;
 
-    function loadIndianFemaleVoice() {
+    function loadUkMaleVoice() {
       if (!('speechSynthesis' in window)) return;
       const voices = window.speechSynthesis.getVoices();
       if (!voices.length) return;
 
-      // Priority 1: Explicit Indian English female voices (Neerja, Heera, Veena, Priya, Lekha, Google UK/IN Female)
-      const indianVoices = voices.filter(v =>
-        (v.lang && v.lang.toLowerCase().includes('in')) ||
-        /india|hindi|neerja|heera|veena|priya|lekha|aditi|raveena/i.test(v.name)
-      );
-      const indianFemale = indianVoices.find(v =>
-        /female|neerja|heera|veena|priya|lekha|aditi|raveena|google/i.test(v.name)
-      ) || indianVoices[0];
-
-      // Priority 2: Warm English female fallback if device lacks en-IN voice pack
-      const warmEnglishFemale = voices.find(v =>
-        v.lang && v.lang.startsWith('en') && /female|samantha|victoria|ava|aria|jenny|zira|natural/i.test(v.name)
+      // Priority 1: Exact "Google UK English Male"
+      const exactGoogleUkMale = voices.find(v =>
+        v.name && v.name.toLowerCase().includes('google uk english male')
       );
 
-      preferredIndianFemaleVoice = indianFemale || warmEnglishFemale || voices[0];
+      // Priority 2: Any UK English male voice (Daniel, Arthur, Oliver, en-GB Male)
+      const ukMaleFallback = voices.find(v =>
+        (v.lang && v.lang.toLowerCase() === 'en-gb') &&
+        /male|daniel|arthur|oliver|george|ryan/i.test(v.name)
+      ) || voices.find(v => v.lang && v.lang.toLowerCase() === 'en-gb');
+
+      // Priority 3: Any English male voice
+      const enMaleFallback = voices.find(v =>
+        v.lang && v.lang.startsWith('en') && /male|daniel|david|mark|alex|guy/i.test(v.name)
+      );
+
+      preferredUkMaleVoice = exactGoogleUkMale || ukMaleFallback || enMaleFallback || voices[0];
     }
 
     if ('speechSynthesis' in window) {
-      loadIndianFemaleVoice();
-      window.speechSynthesis.onvoiceschanged = loadIndianFemaleVoice;
-    }
-
-    function cycleVoiceSpeed(speedBtn) {
-      voiceSpeedIdx = (voiceSpeedIdx + 1) % voiceSpeedOptions.length;
-      const newRate = voiceSpeedOptions[voiceSpeedIdx];
-      document.querySelectorAll('.voice-speed-btn').forEach(b => {
-        b.textContent = `${newRate.toFixed(newRate % 1 === 0 ? 1 : 2)}x`;
-      });
-      // If currently speaking, restart smoothly at the new speed
-      if (activeVoiceBtn && activeVoiceKey) {
-        const btnRef = activeVoiceBtn;
-        const keyRef = activeVoiceKey;
-        stopVoiceBrief();
-        toggleVoiceBrief(keyRef, btnRef);
-      }
+      loadUkMaleVoice();
+      window.speechSynthesis.onvoiceschanged = loadUkMaleVoice;
     }
 
     function stopVoiceBrief() {
@@ -1058,7 +998,6 @@
         activeVoiceBtn.classList.remove('speaking');
         activeVoiceBtn.innerHTML = '<span>▶ Listen to Briefing</span>';
         activeVoiceBtn = null;
-        activeVoiceKey = null;
       }
     }
 
@@ -1077,7 +1016,7 @@
         const leaderCh = pwLimited[0] ? `${pwLimited[0].channel} leads your internal portfolio with ${pwLimited[0].latest_share.toFixed(1)} percent share.` : "";
         const mustWin = [...currentData.chapters].filter(c => c.pw_share < 15).sort((a, b) => (b.opp_score || 0) - (a.opp_score || 0))[0];
         const oppText = mustWin ? `Your top content opportunity is ${mustWin.chapter} in ${mustWin.subject}, where P W holds only ${mustWin.pw_share.toFixed(1)} percent share.` : "";
-        return `Namaste! Here is your ${cat} Executive Summary for ${period}. P W holds ${pwShare} percent of the tracked competitor market, ${dirWord} over the last four periods, and ${currentData.kpis.pw_share_overall.toFixed(1)} percent across all of YouTube India. Your closest rival is ${topRival}. ${leaderCh} ${oppText}`;
+        return `Here is your ${cat} Executive Summary for ${period}. P W holds ${pwShare} percent of the tracked competitor market, ${dirWord} over the last four periods, and ${currentData.kpis.pw_share_overall.toFixed(1)} percent across all of YouTube India. Your closest rival is ${topRival}. ${leaderCh} ${oppText}`;
       }
       if (tabKey === 'channels') {
         const bestEff = [...comps].sort((a, b) => b.views_per_video - a.views_per_video)[0];
@@ -1118,21 +1057,20 @@
         return;
       }
       stopVoiceBrief();
-      if (!preferredIndianFemaleVoice) loadIndianFemaleVoice();
+      if (!preferredUkMaleVoice) loadUkMaleVoice();
 
       const script = buildVoiceScript(tabKey);
       const utterance = new SpeechSynthesisUtterance(script);
-      if (preferredIndianFemaleVoice) {
-        utterance.voice = preferredIndianFemaleVoice;
-        utterance.lang = preferredIndianFemaleVoice.lang || 'en-IN';
+      if (preferredUkMaleVoice) {
+        utterance.voice = preferredUkMaleVoice;
+        utterance.lang = preferredUkMaleVoice.lang || 'en-GB';
       } else {
-        utterance.lang = 'en-IN';
+        utterance.lang = 'en-GB';
       }
-      utterance.rate = voiceSpeedOptions[voiceSpeedIdx];
-      utterance.pitch = 1.06; // Warm, natural female tone
+      utterance.rate = 1.20;
+      utterance.pitch = 1.0;
 
       activeVoiceBtn = btnEl;
-      activeVoiceKey = tabKey;
       btnEl.classList.add('speaking');
       btnEl.innerHTML = '<span>⏹ Stop Briefing</span>';
 
