@@ -1,6 +1,21 @@
 {
-  "generated_at": "2026-12-07 07:33 IST",
+  "generated_at": "2026-12-07 08:43 IST",
   "categories": [
+    {
+      "name": "Commerce",
+      "slug": "commerce",
+      "vertical": "Commerce, Law & PG"
+    },
+    {
+      "name": "IIT-JEE",
+      "slug": "iit_jee",
+      "vertical": "Engineering"
+    },
+    {
+      "name": "MBA",
+      "slug": "mba",
+      "vertical": "Commerce, Law & PG"
+    },
     {
       "name": "NEET",
       "slug": "neet",
