@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>YTWT Watchtower — Executive Intelligence</title>
+  <title>YTWT Watchtower — PW Competitive Intelligence</title>
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.2/dist/chart.umd.min.js"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -22,14 +23,13 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* macOS Frosted Glass Header & Cards */
     .mac-glass-bar {
-      background: rgba(255, 255, 255, 0.78);
+      background: rgba(255, 255, 255, 0.82);
       backdrop-filter: blur(22px) saturate(180%);
       -webkit-backdrop-filter: blur(22px) saturate(180%);
     }
     .mac-card {
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.90);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid rgba(0, 0, 0, 0.07);
@@ -42,23 +42,10 @@
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
     }
 
-    /* Subtle Alternating Report Zones */
-    .zone-white {
-      background: linear-gradient(180deg, #FFFFFF 0%, #FAFAFC 100%);
-      border-bottom: 1px solid #E5E7EB;
-    }
-    .zone-alabaster {
-      background: linear-gradient(180deg, #F8F7F4 0%, #F4F3EF 100%);
-      border-bottom: 1px solid #E6E4DD;
-    }
-    .zone-lavender {
-      background: linear-gradient(180deg, #F4F5FF 0%, #ECEEFF 100%);
-      border-bottom: 1px solid #DCE0FF;
-    }
-    .zone-sage {
-      background: linear-gradient(180deg, #F3FAF6 0%, #EAF6F0 100%);
-      border-bottom: 1px solid #D5ECE0;
-    }
+    .zone-white { background: linear-gradient(180deg, #FFFFFF 0%, #FAFAFC 100%); border-bottom: 1px solid #E5E7EB; }
+    .zone-alabaster { background: linear-gradient(180deg, #F8F7F4 0%, #F4F3EF 100%); border-bottom: 1px solid #E6E4DD; }
+    .zone-lavender { background: linear-gradient(180deg, #F4F5FF 0%, #ECEEFF 100%); border-bottom: 1px solid #DCE0FF; }
+    .zone-sage { background: linear-gradient(180deg, #F3FAF6 0%, #EAF6F0 100%); border-bottom: 1px solid #D5ECE0; }
 
     .zone-eyebrow {
       font-size: 11px;
@@ -69,7 +56,7 @@
     }
 
     .explainer-strip {
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       border: 1px solid rgba(90, 75, 218, 0.18);
       border-left: 4px solid var(--pw-indigo);
       border-radius: 14px;
@@ -77,7 +64,6 @@
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
     }
 
-    /* macOS Segmented Control */
     .mac-segmented {
       display: inline-flex;
       background: rgba(118, 118, 128, 0.12);
@@ -95,10 +81,9 @@
       background-color: #FFFFFF;
       color: #1D1D1F;
       font-weight: 700;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12), 0 0.5px 1px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
     }
 
-    /* Sub-Navigation Pills */
     .subtab-btn {
       transition: all 0.15s ease;
       border-radius: 9999px;
@@ -118,14 +103,12 @@
       color: #1D1D1F;
     }
 
-    /* Cascading Master Vertical Menu */
     .vertical-item.active {
       background-color: var(--pw-indigo);
       color: #FFFFFF;
       font-weight: 700;
     }
 
-    /* Single-Pill Voice Briefing Button */
     .voice-btn {
       display: inline-flex;
       align-items: center;
@@ -144,11 +127,9 @@
     .voice-btn:hover { background-color: #3A3A3C; }
     .voice-btn.speaking { background-color: var(--pw-indigo); }
 
-    /* Sortable Headers */
     th.sortable { cursor: pointer; user-select: none; }
     th.sortable:hover { background-color: #2C2C2E; }
 
-    /* 'i' Info Button */
     .info-btn {
       display: inline-flex;
       align-items: center;
@@ -168,10 +149,7 @@
       margin-left: 4px;
       flex-shrink: 0;
     }
-    .info-btn:hover {
-      background: var(--pw-indigo);
-      color: #FFFFFF;
-    }
+    .info-btn:hover { background: var(--pw-indigo); color: #FFFFFF; }
     body.guide-mode .info-btn {
       background: #FEF3C7;
       color: #92400E;
@@ -186,6 +164,46 @@
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
+
+  <!-- ==================== @PW.LIVE EMPLOYEE ACCESS GATE ==================== -->
+  <div id="authGateOverlay" class="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xl flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-7 shadow-2xl border border-slate-200 text-center space-y-5">
+      <!-- Monochrome Logo -->
+      <div class="mx-auto w-12 h-12 rounded-2xl bg-[#1D1D1F] text-white flex items-center justify-center shadow-md">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none">
+          <path d="M3 6L7.5 18L12 9L16.5 18L21 6" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="12" cy="4.5" r="1.5" fill="#FFFFFF"/>
+        </svg>
+      </div>
+
+      <div>
+        <span class="px-2.5 py-0.5 rounded-full bg-[#EEF0FF] text-[#5A4BDA] text-[10px] font-extrabold uppercase tracking-wider">PW Internal Access Only</span>
+        <h2 class="text-xl font-extrabold text-[#1D1D1F] mt-2">YTWT Watchtower</h2>
+        <p class="text-xs text-slate-500 mt-1">Sign in with your official Physics Wallah (<strong>@pw.live</strong>) email ID to access competitive intelligence.</p>
+      </div>
+
+      <!-- Access Denied Alert (Shown when non-@pw.live email is entered/logged in) -->
+      <div id="authErrorBox" class="hidden rounded-2xl bg-rose-50 border border-rose-200 p-3.5 text-left text-xs text-rose-800 leading-relaxed">
+        <strong>Access Restricted:</strong> Sorry, this data is only available for employees. Please log in from a browser where your PW ID (<strong>@pw.live</strong>) is already logged in.
+      </div>
+
+      <!-- Google Sign-In Container (rendered if GOOGLE_OAUTH_CLIENT_ID is set) -->
+      <div id="googleSignInContainer" class="flex justify-center"></div>
+
+      <!-- Fallback PW Email Verification Form (shown when OAuth Client ID is blank) -->
+      <form id="pwEmailLoginForm" onsubmit="handleManualPwLogin(event)" class="space-y-3 text-left">
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Official PW Email ID</label>
+          <input id="pwEmailInput" type="email" required placeholder="your.name@pw.live" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:border-[#5A4BDA]" />
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-[#1D1D1F] hover:bg-slate-800 text-white text-sm font-bold transition cursor-pointer shadow-sm">
+          Verify @pw.live Employee ID & Enter
+        </button>
+      </form>
+
+      <p class="text-[11px] text-slate-400">Admin & HOD views unlock automatically based on your verified @pw.live email.</p>
+    </div>
+  </div>
 
   <!-- FLOATING 'i' EXPLAINER POPOVER -->
   <div id="infoPopover" class="fixed z-50 hidden w-80 max-w-[calc(100vw-24px)] bg-white/95 backdrop-blur-xl text-slate-900 rounded-2xl shadow-2xl border border-slate-200 p-4 text-xs leading-relaxed">
@@ -215,11 +233,8 @@
       <input id="catMenuSearch" type="text" placeholder="Search exam..." class="text-xs border border-slate-200 rounded-lg px-2.5 py-1 bg-white w-36 sm:w-44 focus:outline-none">
     </div>
     <div class="flex flex-col sm:flex-row max-h-[65vh]">
-      <!-- Left Column: PW Master Verticals -->
       <div id="desktopVerticalList" class="hidden sm:block w-48 bg-slate-50/70 border-r border-slate-200/70 p-2 space-y-1 overflow-y-auto"></div>
-      <!-- Mobile Horizontal Vertical Pills -->
       <div id="mobileVerticalPills" class="flex sm:hidden items-center gap-1.5 p-2.5 overflow-x-auto no-scrollbar border-b border-slate-200/70 bg-slate-50/70"></div>
-      <!-- Right Column: Sub-Categories -->
       <div class="flex-1 p-2.5 overflow-y-auto">
         <div id="activeVerticalHeading" class="text-[10px] font-extrabold uppercase tracking-wider text-[#5A4BDA] px-2 pb-1.5">Vertical</div>
         <div id="subCategoryList" class="grid grid-cols-1 sm:grid-cols-2 gap-1"></div>
@@ -227,759 +242,993 @@
     </div>
   </div>
 
-  <!-- MACOS FROSTED GLASS STICKY HEADER -->
-  <header class="sticky top-0 z-30 mac-glass-bar border-b border-slate-200/80">
-    <!-- ROW 1: MINIMAL B&W LOGO + CASCADING CATEGORY PICKER + CONTROLS -->
-    <div class="max-w-[1380px] mx-auto px-3 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
-      <!-- Minimal Black & White Logo -->
-      <div class="flex items-center gap-2.5 shrink-0">
-        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#1D1D1F] text-white flex items-center justify-center shrink-0 shadow-xs">
-          <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none">
-            <path d="M3 6L7.5 18L12 9L16.5 18L21 6" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="12" cy="4.5" r="1.5" fill="#FFFFFF"/>
-          </svg>
-        </div>
-        <div class="flex items-baseline gap-1.5 whitespace-nowrap">
-          <span class="text-sm sm:text-base font-extrabold tracking-tight text-[#1D1D1F]">YTWT</span>
-          <span class="text-xs sm:text-sm font-medium text-slate-500">Watchtower</span>
-        </div>
-      </div>
+  <!-- ==================== PROTECTED APP SHELL ==================== -->
+  <div id="protectedAppShell" class="hidden flex-1 flex flex-col">
 
-      <!-- Cascading Master Category Trigger -->
-      <button id="categoryTriggerBtn" onclick="toggleCategoryMenu(event)" class="flex items-center gap-2 bg-white hover:bg-slate-50 border border-slate-200/90 rounded-full px-3.5 py-1.5 text-xs shadow-2xs transition cursor-pointer max-w-[230px] sm:max-w-xs">
-        <span id="activeVerticalBadge" class="px-2 py-0.5 rounded-full bg-[#EEF0FF] text-[#5A4BDA] font-bold text-[10px] whitespace-nowrap">Vertical</span>
-        <span id="activeCategoryLabel" class="font-extrabold text-[#1D1D1F] truncate">Select Exam</span>
-        <svg class="w-3.5 h-3.5 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-      </button>
+    <!-- MACOS FROSTED GLASS STICKY HEADER -->
+    <header class="sticky top-0 z-30 mac-glass-bar border-b border-slate-200/80">
+      <!-- ROW 1: LOGO + CATEGORY PICKER + CONTROLS + LOGGED-IN USER EMAIL (TOP RIGHT) -->
+      <div class="max-w-[1380px] mx-auto px-3 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+        <!-- Minimal Black & White Logo -->
+        <div class="flex items-center gap-2.5 shrink-0">
+          <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#1D1D1F] text-white flex items-center justify-center shrink-0 shadow-xs">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none">
+              <path d="M3 6L7.5 18L12 9L16.5 18L21 6" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="12" cy="4.5" r="1.5" fill="#FFFFFF"/>
+            </svg>
+          </div>
+          <div class="flex items-baseline gap-1.5 whitespace-nowrap">
+            <span class="text-sm sm:text-base font-extrabold tracking-tight text-[#1D1D1F]">YTWT</span>
+            <span class="text-xs sm:text-sm font-medium text-slate-500">Watchtower</span>
+          </div>
+        </div>
 
-      <!-- Right Controls -->
-      <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar">
-        <button id="guideModeBtn" onclick="toggleGuideMode()" class="inline-flex items-center gap-1 bg-white/80 hover:bg-white border border-slate-200 text-slate-800 text-xs font-semibold px-2.5 py-1.5 rounded-full transition cursor-pointer whitespace-nowrap">
-          <span class="w-4 h-4 rounded-full bg-[#1D1D1F] text-white font-serif italic text-[10px] flex items-center justify-center">i</span>
-          <span class="hidden sm:inline">Guide</span>
+        <!-- Cascading Master Category Trigger -->
+        <button id="categoryTriggerBtn" onclick="toggleCategoryMenu(event)" class="flex items-center gap-2 bg-white hover:bg-slate-50 border border-slate-200/90 rounded-full px-3.5 py-1.5 text-xs shadow-2xs transition cursor-pointer max-w-[210px] sm:max-w-xs">
+          <span id="activeVerticalBadge" class="px-2 py-0.5 rounded-full bg-[#EEF0FF] text-[#5A4BDA] font-bold text-[10px] whitespace-nowrap">Vertical</span>
+          <span id="activeCategoryLabel" class="font-extrabold text-[#1D1D1F] truncate">Select Exam</span>
+          <svg class="w-3.5 h-3.5 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
         </button>
 
-        <div class="flex items-center bg-white/80 border border-slate-200 rounded-full px-2.5 py-1.5 whitespace-nowrap">
-          <select id="horizonSelect" class="bg-transparent text-[#5A4BDA] text-xs font-bold focus:outline-none cursor-pointer">
-            <option value="4p">4P Progress</option>
-            <option value="1p">1P Shift</option>
-          </select>
-        </div>
-
-        <div class="flex items-center bg-white/80 border border-slate-200 rounded-full px-2.5 py-1.5 whitespace-nowrap">
-          <select id="globalPeriodSelect" class="bg-transparent text-slate-700 text-xs font-semibold focus:outline-none cursor-pointer"></select>
-        </div>
-
-        <a id="sheetExternalLink" href="#" target="_blank" class="hidden md:inline-flex items-center gap-1 bg-[#1D1D1F] hover:bg-slate-800 text-xs font-semibold text-white px-3 py-1.5 rounded-full transition whitespace-nowrap">
-          <span>Sheet</span>
-          <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-        </a>
-      </div>
-    </div>
-
-    <!-- ROW 2: MACOS SEGMENTED PRIMARY NAVIGATION -->
-    <div class="border-t border-slate-200/70 bg-white/40">
-      <div class="max-w-[1380px] mx-auto px-3 sm:px-6 lg:px-8 py-2 flex items-center justify-between gap-2 overflow-x-auto no-scrollbar">
-        <div class="mac-segmented">
-          <button class="bucket-btn active px-3.5 sm:px-4 py-1 text-xs" data-bucket="summary">
-            1. Executive Summary
+        <!-- Right Controls + Logged-In PW User Pill -->
+        <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar">
+          <button id="guideModeBtn" onclick="toggleGuideMode()" class="inline-flex items-center gap-1 bg-white/80 hover:bg-white border border-slate-200 text-slate-800 text-xs font-semibold px-2.5 py-1.5 rounded-full transition cursor-pointer whitespace-nowrap">
+            <span class="w-4 h-4 rounded-full bg-[#1D1D1F] text-white font-serif italic text-[10px] flex items-center justify-center">i</span>
+            <span class="hidden md:inline">Guide</span>
           </button>
-          <button class="bucket-btn px-3.5 sm:px-4 py-1 text-xs flex items-center gap-1.5" data-bucket="deepdive">
-            <span>2. Deep-Dive Cuts</span>
-            <span id="navEmergingBadge" class="px-1.5 py-0.2 text-[10px] font-bold rounded-full bg-amber-200 text-amber-900">0</span>
-          </button>
-        </div>
-      </div>
-    </div>
 
-    <!-- ROW 3: SUB-VIEW BAR (DEEP-DIVE CUTS) -->
-    <div id="subtabContainer" class="hidden border-t border-slate-200/70 bg-white/70">
-      <div class="max-w-[1380px] mx-auto px-3 sm:px-6 lg:px-8 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-        <button class="subtab-btn active px-3.5 py-1 text-xs" data-tab="channels">Channel Efficiency</button>
-        <button class="subtab-btn px-3.5 py-1 text-xs" data-tab="battlecard">1v1 Battlecard</button>
-        <button class="subtab-btn px-3.5 py-1 text-xs" data-tab="upcoming">Upcoming Players</button>
-        <button class="subtab-btn px-3.5 py-1 text-xs" data-tab="progress">4-Period Progress</button>
-        <button class="subtab-btn px-3.5 py-1 text-xs" data-tab="subjects">Chapter Gaps</button>
-        <button class="subtab-btn px-3.5 py-1 text-xs" data-tab="movement">Action Plan</button>
-      </div>
-    </div>
-  </header>
-
-  <div id="loadingBanner" class="hidden bg-[#5A4BDA] text-white text-xs font-semibold py-2 text-center">
-    Syncing category telemetry...
-  </div>
-
-  <!-- MAIN WORKSPACE -->
-  <main class="flex-1 w-full">
-
-    <!-- ==================== UNIFIED EXECUTIVE SUMMARY (STARTS WITH ZONE 1 SCOREBOARD) ==================== -->
-    <section id="tab-summary" class="tab-panel fade-in">
-
-      <!-- BAND 1 (CRISP FROSTED WHITE): ZONE 01 CATEGORY SCOREBOARD & PW PORTFOLIO -->
-      <div class="zone-white py-6 sm:py-8">
-        <div class="max-w-[1380px] mx-auto px-3 sm:px-6 lg:px-8 space-y-6">
-          <!-- Explainer + Audio Briefing Strip -->
-          <div class="explainer-strip px-4 py-3 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-            <div class="text-xs leading-relaxed">
-              <span class="px-2 py-0.5 rounded-md bg-[#5A4BDA] text-white font-bold text-[10px] uppercase mr-1.5">Executive Summary</span>
-              <strong>Data:</strong> Complete category intelligence—starting with scoreboard KPIs & PW channels, followed by market trajectories, plain-English takeaways, and top chapter priorities.
-            </div>
-            <div class="flex items-center gap-2 shrink-0 flex-wrap">
-              <button class="voice-btn" data-voice="summary" onclick="toggleVoiceBrief('summary', this)">
-                <span>▶ Listen to Briefing</span>
-              </button>
-              <button onclick="copyExecutiveSummary()" class="px-3 py-1.5 rounded-full bg-white hover:bg-slate-50 text-slate-900 text-xs font-semibold border border-slate-300 transition cursor-pointer whitespace-nowrap">Copy Brief</button>
-              <button onclick="exportSnapshotCSV()" class="px-3 py-1.5 rounded-full bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold border border-slate-300 transition cursor-pointer whitespace-nowrap">Export CSV</button>
-            </div>
+          <div class="flex items-center bg-white/80 border border-slate-200 rounded-full px-2.5 py-1.5 whitespace-nowrap">
+            <select id="horizonSelect" class="bg-transparent text-[#5A4BDA] text-xs font-bold focus:outline-none cursor-pointer">
+              <option value="4p">4P Progress</option>
+              <option value="1p">1P Shift</option>
+            </select>
           </div>
 
-          <!-- 6 Scoreboard KPI Cards -->
-          <div>
-            <span class="zone-eyebrow block mb-2.5">Zone 01 • Category Scoreboard & PW Channel Portfolio</span>
-            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
-              <div class="mac-card p-4">
-                <div class="flex items-center justify-between gap-1">
-                  <span class="text-[11px] font-semibold text-slate-500 flex items-center">PW Share (Comp)<button class="info-btn" data-info="kpi_pw_comp">i</button></span>
-                  <span id="kpiStatusBadge" class="px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-[#EEF0FF] text-[#5A4BDA]">STRONG</span>
-                </div>
-                <div class="mt-2 flex items-baseline gap-1.5">
-                  <h2 id="kpiPwShare" class="text-xl sm:text-2xl font-extrabold tracking-tight text-[#1D1D1F]">0.0%</h2>
-                  <span id="kpiPwDeltaBadge" class="text-[11px] font-bold text-emerald-600">+0.0pp</span>
-                </div>
-                <p id="kpiPwDeltaSub" class="text-[10px] text-slate-400 mt-1">vs 4 periods ago</p>
-              </div>
-
-              <div class="mac-card p-4">
-                <div class="flex items-center justify-between gap-1">
-                  <span class="text-[11px] font-semibold text-slate-500 flex items-center">True Share (IN)<button class="info-btn" data-info="kpi_pw_in">i</button></span>
-                  <span class="px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-blue-50 text-blue-700">India</span>
-                </div>
-                <div class="mt-2 flex items-baseline gap-1.5">
-                  <h2 id="kpiOverallShare" class="text-xl sm:text-2xl font-extrabold tracking-tight text-[#1D1D1F]">0.0%</h2>
-                  <span id="kpiOverallDeltaBadge" class="text-[11px] font-bold text-blue-600">+0.0pp</span>
-                </div>
-                <p class="text-[10px] text-slate-400 mt-1">Macro India share</p>
-              </div>
-
-              <div class="mac-card p-4">
-                <div class="flex items-center justify-between gap-1">
-                  <span class="text-[11px] font-semibold text-slate-500 flex items-center">PW Views<button class="info-btn" data-info="kpi_pw_views">i</button></span>
-                  <span class="px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-emerald-50 text-emerald-700">Reach</span>
-                </div>
-                <div class="mt-2 flex items-baseline gap-1.5">
-                  <h2 id="kpiPwViews" class="text-xl sm:text-2xl font-extrabold tracking-tight text-[#1D1D1F]">0</h2>
-                </div>
-                <p id="kpiPwVidsSub" class="text-[10px] text-slate-400 mt-1">0 active videos</p>
-              </div>
-
-              <div class="mac-card p-4">
-                <div class="flex items-center justify-between gap-1">
-                  <span class="text-[11px] font-semibold text-slate-500 flex items-center">Critical Gaps<button class="info-btn" data-info="kpi_critical_gaps">i</button></span>
-                  <span class="px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-rose-50 text-rose-700">&lt;5%</span>
-                </div>
-                <div class="mt-2 flex items-baseline gap-1.5">
-                  <h2 id="kpiWeakChapters" class="text-xl sm:text-2xl font-extrabold tracking-tight text-rose-600">0</h2>
-                </div>
-                <p class="text-[10px] text-slate-400 mt-1">Blind-spot chapters</p>
-              </div>
-
-              <div class="mac-card p-4">
-                <div class="flex items-center justify-between gap-1">
-                  <span class="text-[11px] font-semibold text-slate-500 flex items-center">Growth Opps<button class="info-btn" data-info="kpi_opportunities">i</button></span>
-                  <span class="px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-indigo-50 text-[#5A4BDA]">&lt;15%</span>
-                </div>
-                <div class="mt-2 flex items-baseline gap-1.5">
-                  <h2 id="kpiOpportunities" class="text-xl sm:text-2xl font-extrabold tracking-tight text-[#5A4BDA]">0</h2>
-                </div>
-                <p class="text-[10px] text-slate-400 mt-1">Expansion topics</p>
-              </div>
-
-              <div class="mac-card p-4">
-                <div class="flex items-center justify-between gap-1">
-                  <span class="text-[11px] font-semibold text-slate-500 flex items-center">New Entrants<button class="info-btn" data-info="kpi_upcoming">i</button></span>
-                  <span class="px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-amber-50 text-amber-800">Radar</span>
-                </div>
-                <div class="mt-2 flex items-baseline gap-1.5">
-                  <h2 id="kpiEmergingCount" class="text-xl sm:text-2xl font-extrabold tracking-tight text-amber-600">0</h2>
-                </div>
-                <p class="text-[10px] text-slate-400 mt-1">Rising untracked</p>
-              </div>
-            </div>
+          <div class="flex items-center bg-white/80 border border-slate-200 rounded-full px-2.5 py-1.5 whitespace-nowrap">
+            <select id="globalPeriodSelect" class="bg-transparent text-slate-700 text-xs font-semibold focus:outline-none cursor-pointer"></select>
           </div>
 
-          <!-- PW Internal Channel Portfolio Table -->
-          <div class="mac-card overflow-hidden">
-            <div class="px-4 sm:px-5 py-3.5 border-b border-slate-200/60 flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <h3 class="text-sm font-extrabold text-[#1D1D1F] flex items-center">
-                  PW Channel Portfolio Breakdown
-                  <button class="info-btn" data-info="pulse_pw_portfolio">i</button>
-                </h3>
-                <p class="text-xs text-slate-500">Individual share, 4-period progress, and upload efficiency across PW channels</p>
-              </div>
-              <button onclick="switchToDeepDive('channels')" class="text-xs font-bold text-[#5A4BDA] hover:underline cursor-pointer">Compare All Rivals →</button>
-            </div>
-            <div class="overflow-x-auto">
-              <table class="min-w-full divide-y divide-slate-200/70 text-xs sm:text-sm">
-                <thead class="bg-[#1D1D1F] text-white text-[11px] uppercase tracking-wider">
-                  <tr>
-                    <th class="px-4 py-2.5 text-left font-semibold whitespace-nowrap">PW Channel</th>
-                    <th class="px-4 py-2.5 text-right font-semibold whitespace-nowrap">Comp Share %</th>
-                    <th class="px-4 py-2.5 text-right font-semibold whitespace-nowrap">1P Δ</th>
-                    <th class="px-4 py-2.5 text-right font-semibold whitespace-nowrap">4P Δ</th>
-                    <th class="px-4 py-2.5 text-right font-semibold whitespace-nowrap">Views</th>
-                    <th class="px-4 py-2.5 text-right font-semibold whitespace-nowrap">Videos</th>
-                    <th class="px-4 py-2.5 text-right font-semibold whitespace-nowrap">Views / Vid</th>
-                    <th class="px-4 py-2.5 text-right font-semibold whitespace-nowrap">15d Rank</th>
-                  </tr>
-                </thead>
-                <tbody id="pulsePwPortfolioBody" class="divide-y divide-slate-100 bg-white/80"></tbody>
-              </table>
-            </div>
+          <a id="sheetExternalLink" href="#" target="_blank" class="hidden xl:inline-flex items-center gap-1 bg-[#1D1D1F] hover:bg-slate-800 text-xs font-semibold text-white px-3 py-1.5 rounded-full transition whitespace-nowrap">
+            <span>Sheet</span>
+            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </a>
+
+          <!-- Logged-In @pw.live Email Badge (Top Right) -->
+          <div class="flex items-center gap-1.5 bg-slate-900 text-white rounded-full pl-3 pr-1.5 py-1 text-xs whitespace-nowrap shadow-xs">
+            <span id="loggedInEmailDisplay" class="font-semibold text-[11px] max-w-[140px] sm:max-w-[200px] truncate">—@pw.live</span>
+            <span id="loggedInRoleBadge" class="px-1.5 py-0.5 rounded-full text-[9px] font-extrabold uppercase bg-[#5A4BDA] text-white">STAFF</span>
+            <button onclick="logoutPwUser()" class="px-2 py-0.5 rounded-full bg-white/15 hover:bg-white/25 text-[10px] font-bold transition cursor-pointer" title="Switch or Sign Out">Exit</button>
           </div>
         </div>
       </div>
 
-      <!-- BAND 2 (WARM ALABASTER): ZONE 02 MARKET TRAJECTORIES, SUBJECT HEALTH & SEO -->
-      <div class="zone-alabaster py-7 sm:py-8">
-        <div class="max-w-[1380px] mx-auto px-3 sm:px-6 lg:px-8 space-y-5">
-          <span class="zone-eyebrow block">Zone 02 • Market Trajectories, Subject Health & Search Dominance</span>
-
-          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-5">
-            <div class="mac-card p-4 sm:p-5 lg:col-span-2">
-              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                <div>
-                  <h3 class="text-sm sm:text-base font-bold text-[#1D1D1F] flex items-center">Multi-Period Share Trajectory<button class="info-btn" data-info="chart_trajectory">i</button></h3>
-                  <p class="text-xs text-slate-500">Last 8 periods momentum across PW and top competitors</p>
-                </div>
-                <select id="trendGroupCut" class="border border-slate-200 rounded-full px-3 py-1 text-xs font-semibold bg-white">
-                  <option value="pw_vs_top">PW Channels vs Top 3 Comps</option>
-                  <option value="pw_stacked">PW Combined (Stacked)</option>
-                  <option value="pw_only">PW Channels Only</option>
-                  <option value="all_top">Top 8 Overall Channels</option>
-                </select>
-              </div>
-              <div class="h-60 sm:h-72"><canvas id="channelTrendChart"></canvas></div>
-            </div>
-
-            <div class="mac-card p-4 sm:p-5">
-              <div class="mb-4">
-                <h3 class="text-sm sm:text-base font-bold text-[#1D1D1F] flex items-center">India Market Share Split<button class="info-btn" data-info="chart_donut">i</button></h3>
-                <p class="text-xs text-slate-500">PW vs Tracked Comps vs Rest of India</p>
-              </div>
-              <div class="h-60 sm:h-72 flex items-center justify-center"><canvas id="marketDonutChart"></canvas></div>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-5">
-            <div class="mac-card p-4 sm:p-5">
-              <div class="mb-3">
-                <h3 class="text-sm sm:text-base font-bold text-[#1D1D1F] flex items-center">Subject Health Scorecard<button class="info-btn" data-info="brief_chart_subj">i</button></h3>
-                <p class="text-xs text-slate-500">PW Share % by subject</p>
-              </div>
-              <div class="h-56 sm:h-64"><canvas id="briefSubjectChart"></canvas></div>
-            </div>
-
-            <div class="mac-card p-4 sm:p-5">
-              <div class="mb-3">
-                <h3 class="text-sm sm:text-base font-bold text-[#1D1D1F] flex items-center"><span id="deltaChartTitle">4-Period Share Progress (pp)</span><button class="info-btn" data-info="chart_delta">i</button></h3>
-                <p class="text-xs text-slate-500">Net share gained or lost over window</p>
-              </div>
-              <div class="h-56 sm:h-64"><canvas id="competitorDeltaChart"></canvas></div>
-            </div>
-
-            <div class="mac-card p-4 sm:p-5">
-              <div class="mb-3">
-                <h3 class="text-sm sm:text-base font-bold text-[#1D1D1F] flex items-center">SEO Footprint vs Rank (15d)<button class="info-btn" data-info="chart_seo_scatter">i</button></h3>
-                <p class="text-xs text-slate-500">Top-right = Page 1 search dominance</p>
-              </div>
-              <div class="h-56 sm:h-64"><canvas id="seoScatterChart"></canvas></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- BAND 3 (SOFT PW LAVENDER): ZONE 03 PLAIN-ENGLISH TAKEAWAYS (BELOW SCOREBOARD & CHARTS) -->
-      <div class="zone-lavender py-7 sm:py-8">
-        <div class="max-w-[1380px] mx-auto px-3 sm:px-6 lg:px-8 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="zone-eyebrow">Zone 03 • Plain-English Executive Takeaways</span>
-            <button class="voice-btn" data-voice="summary_takeaways" onclick="toggleVoiceBrief('summary', this)">
-              <span>▶ Listen to Takeaways</span>
+      <!-- ROW 2: MACOS SEGMENTED PRIMARY NAVIGATION (WITH ROLE-RESTRICTED HOD & ADMIN TABS) -->
+      <div class="border-t border-slate-200/70 bg-white/40">
+        <div class="max-w-[1380px] mx-auto px-3 sm:px-6 lg:px-8 py-2 flex items-center justify-between gap-2 overflow-x-auto no-scrollbar">
+          <div class="mac-segmented">
+            <button class="bucket-btn active px-3.5 sm:px-4 py-1 text-xs" data-bucket="summary">
+              1. Executive Summary
+            </button>
+            <button class="bucket-btn px-3.5 sm:px-4 py-1 text-xs flex items-center gap-1.5" data-bucket="deepdive">
+              <span>2. Deep-Dive Cuts</span>
+              <span id="navEmergingBadge" class="px-1.5 py-0.2 text-[10px] font-bold rounded-full bg-amber-200 text-amber-900">0</span>
+            </button>
+            <!-- Visible to HOD & Admin Only -->
+            <button id="navHodRollupBtn" class="hidden bucket-btn px-3.5 sm:px-4 py-1 text-xs flex items-center gap-1.5" data-bucket="hod_rollup">
+              <span>3. All Categories Share (HOD)</span>
+            </button>
+            <!-- Visible to Admin Only -->
+            <button id="navAdminAuditBtn" class="hidden bucket-btn px-3.5 sm:px-4 py-1 text-xs flex items-center gap-1.5" data-bucket="admin_audit">
+              <span>4. Watchtower Health Audit</span>
             </button>
           </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div class="mac-card p-5 border-t-4 border-t-[#5A4BDA]">
-              <div class="flex items-center justify-between">
-                <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#5A4BDA]">1. Market Standing</span>
-                <button class="info-btn" data-info="brief_standing">i</button>
+        </div>
+      </div>
+
+      <!-- ROW 3: SUB-VIEW BAR (DEEP-DIVE CUTS) -->
+      <div id="subtabContainer" class="hidden border-t border-slate-200/70 bg-white/70">
+        <div class="max-w-[1380px] mx-auto px-3 sm:px-6 lg:px-8 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+          <button class="subtab-btn active px-3.5 py-1 text-xs" data-tab="channels">Channel Efficiency</button>
+          <button class="subtab-btn px-3.5 py-1 text-xs" data-tab="battlecard">1v1 Battlecard</button>
+          <button class="subtab-btn px-3.5 py-1 text-xs" data-tab="upcoming">Upcoming Players</button>
+          <button class="subtab-btn px-3.5 py-1 text-xs" data-tab="progress">4-Period Progress</button>
+          <button class="subtab-btn px-3.5 py-1 text-xs" data-tab="subjects">Chapter Gaps</button>
+          <button class="subtab-btn px-3.5 py-1 text-xs" data-tab="movement">Action Plan</button>
+        </div>
+      </div>
+    </header>
+
+    <div id="loadingBanner" class="hidden bg-[#5A4BDA] text-white text-xs font-semibold py-2 text-center">
+      Syncing category telemetry...
+    </div>
+
+    <!-- MAIN WORKSPACE -->
+    <main class="flex-1 w-full">
+
+      <!-- ==================== UNIFIED EXECUTIVE SUMMARY ==================== -->
+      <section id="tab-summary" class="tab-panel fade-in">
+        <!-- BAND 1: ZONE 01 SCOREBOARD & PW PORTFOLIO -->
+        <div class="zone-white py-6 sm:py-8">
+          <div class="max-w-[1380px] mx-auto px-3 sm:px-6 lg:px-8 space-y-6">
+            <div class="explainer-strip px-4 py-3 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+              <div class="text-xs leading-relaxed">
+                <span class="px-2 py-0.5 rounded-md bg-[#5A4BDA] text-white font-bold text-[10px] uppercase mr-1.5">Executive Summary</span>
+                <strong>Data:</strong> Complete category intelligence—starting with scoreboard KPIs & PW channels, followed by market trajectories, plain-English takeaways, and top chapter priorities.
               </div>
-              <h3 id="briefStandingHeadline" class="mt-2 text-sm sm:text-base font-extrabold text-[#1D1D1F] leading-snug">—</h3>
-              <p id="briefStandingBody" class="mt-2 text-xs text-slate-600 leading-relaxed">—</p>
-            </div>
-
-            <div class="mac-card p-5 border-t-4 border-t-emerald-500">
-              <div class="flex items-center justify-between">
-                <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700">2. Content Efficiency</span>
-                <button class="info-btn" data-info="brief_efficiency">i</button>
+              <div class="flex items-center gap-2 shrink-0 flex-wrap">
+                <button class="voice-btn" data-voice="summary" onclick="toggleVoiceBrief('summary', this)">
+                  <span>▶ Listen to Briefing</span>
+                </button>
+                <button onclick="copyExecutiveSummary()" class="px-3 py-1.5 rounded-full bg-white hover:bg-slate-50 text-slate-900 text-xs font-semibold border border-slate-300 transition cursor-pointer whitespace-nowrap">Copy Brief</button>
+                <button onclick="exportSnapshotCSV()" class="px-3 py-1.5 rounded-full bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold border border-slate-300 transition cursor-pointer whitespace-nowrap">Export CSV</button>
               </div>
-              <h3 id="briefEffHeadline" class="mt-2 text-sm sm:text-base font-extrabold text-[#1D1D1F] leading-snug">—</h3>
-              <p id="briefEffBody" class="mt-2 text-xs text-slate-600 leading-relaxed">—</p>
             </div>
 
-            <div class="mac-card p-5 border-t-4 border-t-amber-500">
-              <div class="flex items-center justify-between">
-                <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-700">3. #1 Growth Opportunity</span>
-                <button class="info-btn" data-info="brief_opportunity">i</button>
-              </div>
-              <h3 id="briefOppHeadline" class="mt-2 text-sm sm:text-base font-extrabold text-[#1D1D1F] leading-snug">—</h3>
-              <p id="briefOppBody" class="mt-2 text-xs text-slate-600 leading-relaxed">—</p>
-            </div>
-
-            <div class="mac-card p-5 border-t-4 border-t-rose-500">
-              <div class="flex items-center justify-between">
-                <span class="text-[11px] font-extrabold uppercase tracking-wider text-rose-700">4. Immediate Watch Alert</span>
-                <button class="info-btn" data-info="brief_threat">i</button>
-              </div>
-              <h3 id="briefThreatHeadline" class="mt-2 text-sm sm:text-base font-extrabold text-[#1D1D1F] leading-snug">—</h3>
-              <p id="briefThreatBody" class="mt-2 text-xs text-slate-600 leading-relaxed">—</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- BAND 4 (SOFT SAGE MINT): ZONE 04 TOP 8 MUST-WIN CONTENT PRIORITIES -->
-      <div class="zone-sage py-7 sm:py-8">
-        <div class="max-w-[1380px] mx-auto px-3 sm:px-6 lg:px-8 space-y-4">
-          <span class="zone-eyebrow block text-emerald-800">Zone 04 • Immediate Content Priorities</span>
-          <div class="mac-card overflow-hidden">
-            <div class="px-4 sm:px-5 py-4 border-b border-slate-200/60 flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <h3 class="text-sm sm:text-base font-bold text-[#1D1D1F]">Top 8 Must-Win Chapters for Content Planning</h3>
-                <p class="text-xs text-slate-500">High student demand chapters where PW holds under 15% share</p>
-              </div>
-              <button onclick="switchToDeepDive('subjects')" class="text-xs font-bold text-[#5A4BDA] hover:underline cursor-pointer">Open Full Chapter Matrix →</button>
-            </div>
-            <div class="overflow-x-auto">
-              <table class="min-w-full divide-y divide-slate-200/70 text-xs sm:text-sm">
-                <thead class="bg-[#1D1D1F] text-white text-[11px] uppercase tracking-wider">
-                  <tr>
-                    <th class="sortable px-4 py-3 text-left font-semibold whitespace-nowrap" onclick="sortTable('brief', 'chapter')">Chapter / Subject</th>
-                    <th class="sortable px-4 py-3 text-right font-semibold whitespace-nowrap" onclick="sortTable('brief', 'total_views')">Demand (Views)</th>
-                    <th class="sortable px-4 py-3 text-right font-semibold whitespace-nowrap" onclick="sortTable('brief', 'pw_share')">PW Share %</th>
-                    <th class="sortable px-4 py-3 text-left font-semibold whitespace-nowrap" onclick="sortTable('brief', 'top_competitor')">Current Leader</th>
-                    <th class="sortable px-4 py-3 text-right font-semibold whitespace-nowrap" onclick="sortTable('brief', 'gap')">Gap</th>
-                  </tr>
-                </thead>
-                <tbody id="briefActionTableBody" class="divide-y divide-slate-100 bg-white/80"></tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== DEEP-DIVE TAB 1: CHANNEL CUTS & EFFICIENCY ==================== -->
-    <section id="tab-channels" class="tab-panel hidden fade-in py-6 max-w-[1380px] mx-auto px-3 sm:px-6 lg:px-8 space-y-5">
-      <div class="explainer-strip px-4 py-3 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-        <div class="text-xs leading-relaxed">
-          <span class="px-2 py-0.5 rounded bg-[#5A4BDA] text-white font-bold text-[10px] uppercase mr-1.5">Channel Efficiency</span>
-          <strong>Data:</strong> Upload count vs. Views-per-Video efficiency. <strong>How to Read:</strong> Upper-left dots win with fewer videos & higher views/video; lower-right floods uploads with low per-video pull.
-        </div>
-        <button class="voice-btn shrink-0" data-voice="channels" onclick="toggleVoiceBrief('channels', this)"><span>▶ Listen to Briefing</span></button>
-      </div>
-
-      <div class="mac-card p-4 sm:p-5">
-        <div class="mb-3">
-          <h3 class="text-sm sm:text-base font-bold text-[#1D1D1F] flex items-center">
-            Content Efficiency Matrix: Upload Volume vs. Views per Video
-            <button class="info-btn" data-info="chart_efficiency">i</button>
-          </h3>
-          <p class="text-xs text-slate-500">Upper-Left = High Efficiency • Upper-Right = Scale Dominance • Lower-Right = Volume Flood</p>
-        </div>
-        <div class="h-56 sm:h-64"><canvas id="efficiencyScatterChart"></canvas></div>
-      </div>
-
-      <div class="mac-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div class="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2.5 w-full sm:w-auto">
-          <div>
-            <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Market Scope</label>
-            <select id="channelScopeSelect" class="w-full sm:w-auto border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold bg-white">
-              <option value="limited">Tracked Competitor Set</option>
-              <option value="overall">Overall Market (All IN Channels)</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Segment</label>
-            <select id="channelTypeSelect" class="w-full sm:w-auto border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold bg-white">
-              <option value="all">All Channels</option>
-              <option value="pw">PW Channels Only</option>
-              <option value="tracked">Tracked Competitors</option>
-              <option value="emerging">Upcoming / Untracked</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Efficiency Strategy</label>
-            <select id="channelEffFilterSelect" class="w-full sm:w-auto border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold bg-white">
-              <option value="ALL">All Strategies</option>
-              <option value="High Efficiency">High Efficiency (Fewer Vids, High Views)</option>
-              <option value="Scale Dominance">Scale Dominance (More Vids, High Views)</option>
-              <option value="Volume Flood">Volume Flood (More Vids, Low Views/Vid)</option>
-            </select>
-          </div>
-        </div>
-        <div class="flex items-center gap-2">
-          <input id="channelSearchInput" type="text" placeholder="Search channel..." class="flex-1 sm:w-44 border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm bg-white">
-          <button onclick="exportChannelsCSV()" class="px-3.5 py-2 rounded-xl bg-[#1D1D1F] text-white text-xs font-semibold hover:bg-slate-800 transition cursor-pointer whitespace-nowrap">Export CSV</button>
-        </div>
-      </div>
-
-      <div class="mac-card overflow-hidden">
-        <div class="overflow-x-auto">
-          <table class="min-w-full divide-y divide-slate-200 text-xs sm:text-sm">
-            <thead class="bg-[#1D1D1F] text-white text-[11px] uppercase tracking-wider">
-              <tr>
-                <th class="sortable px-4 py-3 text-left font-semibold whitespace-nowrap" onclick="sortTable('channels', 'channel')">Channel Name</th>
-                <th class="px-4 py-3 text-left font-semibold whitespace-nowrap">Segment</th>
-                <th class="px-4 py-3 text-left font-semibold whitespace-nowrap">Efficiency Strategy</th>
-                <th class="sortable px-4 py-3 text-right font-semibold whitespace-nowrap" onclick="sortTable('channels', 'display_share')">Share %</th>
-                <th class="sortable px-4 py-3 text-right font-semibold whitespace-nowrap" onclick="sortTable('channels', 'delta_4p')">4P Δ</th>
-                <th class="sortable px-4 py-3 text-right font-semibold whitespace-nowrap" onclick="sortTable('channels', 'display_views')">Views</th>
-                <th class="sortable px-4 py-3 text-right font-semibold whitespace-nowrap" onclick="sortTable('channels', 'display_count')">Videos</th>
-                <th class="sortable px-4 py-3 text-right font-semibold whitespace-nowrap" onclick="sortTable('channels', 'display_vpv')">Views / Vid</th>
-                <th class="sortable px-4 py-3 text-right font-semibold whitespace-nowrap" onclick="sortTable('channels', 'avg_ranking')">Rank</th>
-              </tr>
-            </thead>
-            <tbody id="channelTableBody" class="divide-y divide-slate-100 bg-white/85"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== DEEP-DIVE TAB 2: 1v1 COMPETITOR BATTLECARD ==================== -->
-    <section id="tab-battlecard" class="tab-panel hidden fade-in py-6 max-w-[1380px] mx-auto px-3 sm:px-6 lg:px-8 space-y-5">
-      <div class="explainer-strip px-4 py-3 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-        <div class="text-xs leading-relaxed">
-          <span class="px-2 py-0.5 rounded bg-[#5A4BDA] text-white font-bold text-[10px] uppercase mr-1.5">1v1 Battlecard</span>
-          <strong>Data:</strong> Chapter-by-chapter share comparison between PW Combined and one chosen rival. <strong>Action Inference:</strong> Filter to rival-won chapters to plan counter-uploads.
-        </div>
-        <button class="voice-btn shrink-0" data-voice="battlecard" onclick="toggleVoiceBrief('battlecard', this)"><span>▶ Listen to Briefing</span></button>
-      </div>
-
-      <div class="mac-card p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-          <h2 class="text-base sm:text-lg font-extrabold text-[#1D1D1F]">1v1 Competitor Battlecard</h2>
-          <p class="text-xs text-slate-500">Select a tracked competitor to inspect chapter wins & losses</p>
-        </div>
-        <div class="flex flex-wrap items-center gap-2.5">
-          <select id="battlecardRivalSelect" class="border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm font-bold bg-white min-w-[180px]"></select>
-          <select id="battlecardOutcomeSelect" class="border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold bg-white">
-            <option value="ALL">All Chapters</option>
-            <option value="rival_wins">Rival Beating PW</option>
-            <option value="pw_wins">PW Beating Rival</option>
-          </select>
-          <button onclick="exportBattlecardCSV()" class="px-3.5 py-2 rounded-xl bg-[#1D1D1F] text-white text-xs font-semibold hover:bg-slate-800 transition cursor-pointer whitespace-nowrap">Export CSV</button>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
-        <div class="mac-card p-4">
-          <span class="text-[11px] font-semibold text-slate-500">Overall Matchup</span>
-          <div id="bcShareMatchup" class="mt-1.5 text-base sm:text-xl font-extrabold text-[#1D1D1F]">PW 0% vs 0%</div>
-          <p id="bcShareDiff" class="text-xs font-bold text-emerald-600 mt-1">Net Lead: +0.0pp</p>
-        </div>
-        <div class="mac-card p-4">
-          <span class="text-[11px] font-semibold text-slate-500">Chapters PW Wins</span>
-          <div id="bcPwWins" class="mt-1.5 text-xl sm:text-2xl font-extrabold text-emerald-600">0</div>
-          <p class="text-[10px] text-slate-400 mt-1">PW &gt; Rival</p>
-        </div>
-        <div class="mac-card p-4">
-          <span class="text-[11px] font-semibold text-slate-500">Chapters Rival Wins</span>
-          <div id="bcRivalWins" class="mt-1.5 text-xl sm:text-2xl font-extrabold text-rose-600">0</div>
-          <p class="text-[10px] text-slate-400 mt-1">Rival &gt; PW</p>
-        </div>
-        <div class="mac-card p-4">
-          <span class="text-[11px] font-semibold text-slate-500">Rival Stronghold</span>
-          <div id="bcTopThreat" class="mt-1.5 text-xs sm:text-sm font-extrabold text-[#1D1D1F] truncate">—</div>
-          <p id="bcTopThreatSub" class="text-[10px] text-rose-600 font-semibold mt-1">—</p>
-        </div>
-      </div>
-
-      <div class="mac-card overflow-hidden">
-        <div class="overflow-x-auto">
-          <table class="min-w-full divide-y divide-slate-200 text-xs sm:text-sm">
-            <thead class="bg-[#1D1D1F] text-white text-[11px] uppercase tracking-wider">
-              <tr>
-                <th class="sortable px-4 py-3 text-left font-semibold whitespace-nowrap" onclick="sortTable('battlecard', 'subject')">Subject</th>
-                <th class="sortable px-4 py-3 text-left font-semibold whitespace-nowrap" onclick="sortTable('battlecard', 'chapter')">Chapter</th>
-                <th class="sortable px-4 py-3 text-right font-semibold whitespace-nowrap" onclick="sortTable('battlecard', 'pw_share')">PW Share %</th>
-                <th class="sortable px-4 py-3 text-right font-semibold whitespace-nowrap" onclick="sortTable('battlecard', 'rShare')"><span id="bcRivalColHeader">Rival %</span></th>
-                <th class="sortable px-4 py-3 text-right font-semibold whitespace-nowrap" onclick="sortTable('battlecard', 'margin')">Margin</th>
-                <th class="sortable px-4 py-3 text-right font-semibold whitespace-nowrap" onclick="sortTable('battlecard', 'total_views')">Views</th>
-              </tr>
-            </thead>
-            <tbody id="battlecardTableBody" class="divide-y divide-slate-100 bg-white/85"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== DEEP-DIVE TAB 3: UPCOMING & NEW PLAYERS ==================== -->
-    <section id="tab-upcoming" class="tab-panel hidden fade-in py-6 max-w-[1380px] mx-auto px-3 sm:px-6 lg:px-8 space-y-5">
-      <div class="explainer-strip px-4 py-3 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-        <div class="text-xs leading-relaxed">
-          <span class="px-2 py-0.5 rounded bg-[#5A4BDA] text-white font-bold text-[10px] uppercase mr-1.5">New Entrant Radar</span>
-          <strong>Data:</strong> Untracked YouTube channels in India gaining search views outside your Competitor sheet. <strong>Action Inference:</strong> Add rapid breakout creators to your tracking sheet early.
-        </div>
-        <button class="voice-btn shrink-0" data-voice="upcoming" onclick="toggleVoiceBrief('upcoming', this)"><span>▶ Listen to Briefing</span></button>
-      </div>
-
-      <div class="mac-card p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-          <h2 class="text-base sm:text-lg font-extrabold text-[#1D1D1F]">Upcoming & Untracked Players in India</h2>
-          <p class="text-xs text-slate-500">Ranked by 4-period growth velocity</p>
-        </div>
-        <div class="flex items-center gap-2">
-          <select id="emergingSignalFilter" class="border border-slate-200 bg-white text-slate-800 text-xs rounded-xl px-3 py-2 font-semibold">
-            <option value="ALL">All Signals</option>
-            <option value="Rapid Breakout">Rapid Breakout</option>
-            <option value="Sustained Climber">Sustained Climber</option>
-            <option value="Watchlist Entrant">Watchlist Entrant</option>
-          </select>
-          <button onclick="exportUpcomingCSV()" class="px-3.5 py-2 rounded-xl bg-[#1D1D1F] text-white text-xs font-bold hover:bg-slate-800 transition cursor-pointer whitespace-nowrap">Export CSV</button>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
-        <div class="mac-card p-4 sm:p-5">
-          <h3 class="text-sm sm:text-base font-bold text-[#1D1D1F] mb-1">Top 6 Emerging Players — Trajectory</h3>
-          <p class="text-xs text-slate-500 mb-3">Share % growth curve of fastest-rising untracked channels</p>
-          <div class="h-56 sm:h-64"><canvas id="emergingTrendChart"></canvas></div>
-        </div>
-        <div class="mac-card p-4 sm:p-5">
-          <h3 class="text-sm sm:text-base font-bold text-[#1D1D1F] mb-1">Top 10 Emerging Channels by IN Share %</h3>
-          <p class="text-xs text-slate-500 mb-3">Current India market footprint of new challengers</p>
-          <div class="h-56 sm:h-64"><canvas id="emergingChart"></canvas></div>
-        </div>
-      </div>
-
-      <div class="mac-card overflow-hidden">
-        <div class="overflow-x-auto">
-          <table class="min-w-full divide-y divide-slate-200 text-xs sm:text-sm">
-            <thead class="bg-[#1D1D1F] text-white text-[11px] uppercase tracking-wider">
-              <tr>
-                <th class="sortable px-4 py-3 text-left font-semibold whitespace-nowrap" onclick="sortTable('upcoming', 'channel')">Channel Name</th>
-                <th class="px-4 py-3 text-left font-semibold whitespace-nowrap">Signal</th>
-                <th class="sortable px-4 py-3 text-right font-semibold whitespace-nowrap" onclick="sortTable('upcoming', 'latest_share')">IN Share %</th>
-                <th class="sortable px-4 py-3 text-right font-semibold whitespace-nowrap" onclick="sortTable('upcoming', 'delta_1p')">1P Δ</th>
-                <th class="sortable px-4 py-3 text-right font-semibold whitespace-nowrap" onclick="sortTable('upcoming', 'delta_4p')">4P Δ</th>
-                <th class="sortable px-4 py-3 text-right font-semibold whitespace-nowrap" onclick="sortTable('upcoming', 'abs_views')">Views</th>
-                <th class="sortable px-4 py-3 text-right font-semibold whitespace-nowrap" onclick="sortTable('upcoming', 'views_per_video')">Views/Vid</th>
-                <th class="sortable px-4 py-3 text-right font-semibold whitespace-nowrap" onclick="sortTable('upcoming', 'avg_ranking')">Rank</th>
-              </tr>
-            </thead>
-            <tbody id="upcomingTableBody" class="divide-y divide-slate-100 bg-white/85"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== DEEP-DIVE TAB 4: 4-PERIOD PROGRESS MATRIX ==================== -->
-    <section id="tab-progress" class="tab-panel hidden fade-in py-6 max-w-[1380px] mx-auto px-3 sm:px-6 lg:px-8 space-y-5">
-      <div class="explainer-strip px-4 py-3 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-        <div class="text-xs leading-relaxed">
-          <span class="px-2 py-0.5 rounded bg-[#5A4BDA] text-white font-bold text-[10px] uppercase mr-1.5">Progress Matrix</span>
-          <strong>Data:</strong> 5-period historical scoreboard across Channels, Subjects, or Chapters. <strong>How to Read:</strong> Check 4P Progress Δ and Streak to separate real multi-week momentum from weekly noise.
-        </div>
-        <button class="voice-btn shrink-0" data-voice="progress" onclick="toggleVoiceBrief('progress', this)"><span>▶ Listen to Briefing</span></button>
-      </div>
-
-      <div class="mac-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div class="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2.5 w-full sm:w-auto">
-          <div>
-            <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Dimension</label>
-            <select id="progressDimensionSelect" class="w-full sm:w-auto border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold bg-white">
-              <option value="channels">Channel Progress (Last 5 Periods)</option>
-              <option value="subjects">Subject Progress (PW Combined)</option>
-              <option value="chapters">Chapter Progress (PW Combined)</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Momentum</label>
-            <select id="progressMomentumSelect" class="w-full sm:w-auto border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold bg-white">
-              <option value="ALL">All Items</option>
-              <option value="gaining_4p">Gaining over 4 Periods (4P Δ &gt; 0)</option>
-              <option value="losing_4p">Losing over 4 Periods (4P Δ &lt; 0)</option>
-              <option value="streak_up">Consistent Upward Streak (2+ periods)</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="flex items-center gap-2">
-          <input id="progressSearchInput" type="text" placeholder="Search name..." class="flex-1 sm:w-44 border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm bg-white">
-          <button onclick="exportCurrentProgressCSV()" class="px-3.5 py-2 rounded-xl bg-[#1D1D1F] text-white text-xs font-semibold hover:bg-slate-800 transition cursor-pointer whitespace-nowrap">Export CSV</button>
-        </div>
-      </div>
-
-      <div class="mac-card p-4 sm:p-5">
-        <div class="mb-3">
-          <h3 class="text-sm sm:text-base font-bold text-[#1D1D1F]">Top 4-Period Movers (Gains vs Drops)</h3>
-          <p class="text-xs text-slate-500">4-period percentage point change across the active dimension</p>
-        </div>
-        <div class="h-56 sm:h-64"><canvas id="progressMoversChart"></canvas></div>
-      </div>
-
-      <div class="mac-card overflow-hidden">
-        <div class="overflow-x-auto">
-          <table class="min-w-full divide-y divide-slate-200 text-xs sm:text-sm">
-            <thead id="progressTableHead" class="bg-[#1D1D1F] text-white text-[11px] uppercase tracking-wider"></thead>
-            <tbody id="progressTableBody" class="divide-y divide-slate-100 bg-white/85"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== DEEP-DIVE TAB 5: SUBJECT & CHAPTER GAPS ==================== -->
-    <section id="tab-subjects" class="tab-panel hidden fade-in py-6 max-w-[1380px] mx-auto px-3 sm:px-6 lg:px-8 space-y-5">
-      <div class="explainer-strip px-4 py-3 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-        <div class="text-xs leading-relaxed">
-          <span class="px-2 py-0.5 rounded bg-[#5A4BDA] text-white font-bold text-[10px] uppercase mr-1.5">Syllabus Gaps</span>
-          <strong>Data:</strong> Syllabus chapters mapped by student views, PW share, and top competitor share. <strong>Action Inference:</strong> Prioritize Must-Win Battlegrounds (high demand + PW &lt;15%).
-        </div>
-        <button class="voice-btn shrink-0" data-voice="subjects" onclick="toggleVoiceBrief('subjects', this)"><span>▶ Listen to Briefing</span></button>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-5">
-        <div class="mac-card p-4 sm:p-5 lg:col-span-2">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <div>
-              <h3 class="text-sm sm:text-base font-bold text-[#1D1D1F]">Subject Share: PW vs Competitors</h3>
-              <p class="text-xs text-slate-500">Combined market share split by subject</p>
+              <span class="zone-eyebrow block mb-2.5">Zone 01 • Category Scoreboard & PW Channel Portfolio</span>
+              <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
+                <div class="mac-card p-4">
+                  <div class="flex items-center justify-between gap-1">
+                    <span class="text-[11px] font-semibold text-slate-500 flex items-center">PW Share (Comp)<button class="info-btn" data-info="kpi_pw_comp">i</button></span>
+                    <span id="kpiStatusBadge" class="px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-[#EEF0FF] text-[#5A4BDA]">STRONG</span>
+                  </div>
+                  <div class="mt-2 flex items-baseline gap-1.5">
+                    <h2 id="kpiPwShare" class="text-xl sm:text-2xl font-extrabold tracking-tight text-[#1D1D1F]">0.0%</h2>
+                    <span id="kpiPwDeltaBadge" class="text-[11px] font-bold text-emerald-600">+0.0pp</span>
+                  </div>
+                  <p id="kpiPwDeltaSub" class="text-[10px] text-slate-400 mt-1">vs 4 periods ago</p>
+                </div>
+
+                <div class="mac-card p-4">
+                  <div class="flex items-center justify-between gap-1">
+                    <span class="text-[11px] font-semibold text-slate-500 flex items-center">True Share (IN)<button class="info-btn" data-info="kpi_pw_in">i</button></span>
+                    <span class="px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-blue-50 text-blue-700">India</span>
+                  </div>
+                  <div class="mt-2 flex items-baseline gap-1.5">
+                    <h2 id="kpiOverallShare" class="text-xl sm:text-2xl font-extrabold tracking-tight text-[#1D1D1F]">0.0%</h2>
+                    <span id="kpiOverallDeltaBadge" class="text-[11px] font-bold text-blue-600">+0.0pp</span>
+                  </div>
+                  <p class="text-[10px] text-slate-400 mt-1">Macro India share</p>
+                </div>
+
+                <div class="mac-card p-4">
+                  <div class="flex items-center justify-between gap-1">
+                    <span class="text-[11px] font-semibold text-slate-500 flex items-center">PW Views<button class="info-btn" data-info="kpi_pw_views">i</button></span>
+                    <span class="px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-emerald-50 text-emerald-700">Reach</span>
+                  </div>
+                  <div class="mt-2 flex items-baseline gap-1.5">
+                    <h2 id="kpiPwViews" class="text-xl sm:text-2xl font-extrabold tracking-tight text-[#1D1D1F]">0</h2>
+                  </div>
+                  <p id="kpiPwVidsSub" class="text-[10px] text-slate-400 mt-1">0 active videos</p>
+                </div>
+
+                <div class="mac-card p-4">
+                  <div class="flex items-center justify-between gap-1">
+                    <span class="text-[11px] font-semibold text-slate-500 flex items-center">Critical Gaps<button class="info-btn" data-info="kpi_critical_gaps">i</button></span>
+                    <span class="px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-rose-50 text-rose-700">&lt;5%</span>
+                  </div>
+                  <div class="mt-2 flex items-baseline gap-1.5">
+                    <h2 id="kpiWeakChapters" class="text-xl sm:text-2xl font-extrabold tracking-tight text-rose-600">0</h2>
+                  </div>
+                  <p class="text-[10px] text-slate-400 mt-1">Blind-spot chapters</p>
+                </div>
+
+                <div class="mac-card p-4">
+                  <div class="flex items-center justify-between gap-1">
+                    <span class="text-[11px] font-semibold text-slate-500 flex items-center">Growth Opps<button class="info-btn" data-info="kpi_opportunities">i</button></span>
+                    <span class="px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-indigo-50 text-[#5A4BDA]">&lt;15%</span>
+                  </div>
+                  <div class="mt-2 flex items-baseline gap-1.5">
+                    <h2 id="kpiOpportunities" class="text-xl sm:text-2xl font-extrabold tracking-tight text-[#5A4BDA]">0</h2>
+                  </div>
+                  <p class="text-[10px] text-slate-400 mt-1">Expansion topics</p>
+                </div>
+
+                <div class="mac-card p-4">
+                  <div class="flex items-center justify-between gap-1">
+                    <span class="text-[11px] font-semibold text-slate-500 flex items-center">New Entrants<button class="info-btn" data-info="kpi_upcoming">i</button></span>
+                    <span class="px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-amber-50 text-amber-800">Radar</span>
+                  </div>
+                  <div class="mt-2 flex items-baseline gap-1.5">
+                    <h2 id="kpiEmergingCount" class="text-xl sm:text-2xl font-extrabold tracking-tight text-amber-600">0</h2>
+                  </div>
+                  <p class="text-[10px] text-slate-400 mt-1">Rising untracked</p>
+                </div>
+              </div>
             </div>
-            <select id="subjectScopeCut" class="border border-slate-200 rounded-full px-3 py-1 text-xs font-semibold bg-white">
-              <option value="limited">Competitor Set</option>
-              <option value="overall">Overall IN Market</option>
+
+            <div class="mac-card overflow-hidden">
+              <div class="px-4 sm:px-5 py-3.5 border-b border-slate-200/60 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-sm font-extrabold text-[#1D1D1F] flex items-center">
+                    PW Channel Portfolio Breakdown
+                    <button class="info-btn" data-info="pulse_pw_portfolio">i</button>
+                  </h3>
+                  <p class="text-xs text-slate-500">Individual share, 4-period progress, and upload efficiency across PW channels</p>
+                </div>
+                <button onclick="switchToDeepDive('channels')" class="text-xs font-bold text-[#5A4BDA] hover:underline cursor-pointer">Compare All Rivals →</button>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-slate-200/70 text-xs sm:text-sm">
+                  <thead class="bg-[#1D1D1F] text-white text-[11px] uppercase tracking-wider">
+                    <tr>
+                      <th class="px-4 py-2.5 text-left font-semibold whitespace-nowrap">PW Channel</th>
+                      <th class="px-4 py-2.5 text-right font-semibold whitespace-nowrap">Comp Share %</th>
+                      <th class="px-4 py-2.5 text-right font-semibold whitespace-nowrap">1P Δ</th>
+                      <th class="px-4 py-2.5 text-right font-semibold whitespace-nowrap">4P Δ</th>
+                      <th class="px-4 py-2.5 text-right font-semibold whitespace-nowrap">Views</th>
+                      <th class="px-4 py-2.5 text-right font-semibold whitespace-nowrap">Videos</th>
+                      <th class="px-4 py-2.5 text-right font-semibold whitespace-nowrap">Views / Vid</th>
+                      <th class="px-4 py-2.5 text-right font-semibold whitespace-nowrap">15d Rank</th>
+                    </tr>
+                  </thead>
+                  <tbody id="pulsePwPortfolioBody" class="divide-y divide-slate-100 bg-white/80"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BAND 2: ZONE 02 CHARTS -->
+        <div class="zone-alabaster py-7 sm:py-8">
+          <div class="max-w-[1380px] mx-auto px-3 sm:px-6 lg:px-8 space-y-5">
+            <span class="zone-eyebrow block">Zone 02 • Market Trajectories, Subject Health & Search Dominance</span>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-5">
+              <div class="mac-card p-4 sm:p-5 lg:col-span-2">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                  <div>
+                    <h3 class="text-sm sm:text-base font-bold text-[#1D1D1F] flex items-center">Multi-Period Share Trajectory<button class="info-btn" data-info="chart_trajectory">i</button></h3>
+                    <p class="text-xs text-slate-500">Last 8 periods momentum across PW and top competitors</p>
+                  </div>
+                  <select id="trendGroupCut" class="border border-slate-200 rounded-full px-3 py-1 text-xs font-semibold bg-white">
+                    <option value="pw_vs_top">PW Channels vs Top 3 Comps</option>
+                    <option value="pw_stacked">PW Combined (Stacked)</option>
+                    <option value="pw_only">PW Channels Only</option>
+                    <option value="all_top">Top 8 Overall Channels</option>
+                  </select>
+                </div>
+                <div class="h-60 sm:h-72"><canvas id="channelTrendChart"></canvas></div>
+              </div>
+
+              <div class="mac-card p-4 sm:p-5">
+                <div class="mb-4">
+                  <h3 class="text-sm sm:text-base font-bold text-[#1D1D1F] flex items-center">India Market Share Split<button class="info-btn" data-info="chart_donut">i</button></h3>
+                  <p class="text-xs text-slate-500">PW vs Tracked Comps vs Rest of India</p>
+                </div>
+                <div class="h-60 sm:h-72 flex items-center justify-center"><canvas id="marketDonutChart"></canvas></div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-5">
+              <div class="mac-card p-4 sm:p-5">
+                <div class="mb-3">
+                  <h3 class="text-sm sm:text-base font-bold text-[#1D1D1F] flex items-center">Subject Health Scorecard<button class="info-btn" data-info="brief_chart_subj">i</button></h3>
+                  <p class="text-xs text-slate-500">PW Share % by subject</p>
+                </div>
+                <div class="h-56 sm:h-64"><canvas id="briefSubjectChart"></canvas></div>
+              </div>
+
+              <div class="mac-card p-4 sm:p-5">
+                <div class="mb-3">
+                  <h3 class="text-sm sm:text-base font-bold text-[#1D1D1F] flex items-center"><span id="deltaChartTitle">4-Period Share Progress (pp)</span><button class="info-btn" data-info="chart_delta">i</button></h3>
+                  <p class="text-xs text-slate-500">Net share gained or lost over window</p>
+                </div>
+                <div class="h-56 sm:h-64"><canvas id="competitorDeltaChart"></canvas></div>
+              </div>
+
+              <div class="mac-card p-4 sm:p-5">
+                <div class="mb-3">
+                  <h3 class="text-sm sm:text-base font-bold text-[#1D1D1F] flex items-center">SEO Footprint vs Rank (15d)<button class="info-btn" data-info="chart_seo_scatter">i</button></h3>
+                  <p class="text-xs text-slate-500">Top-right = Page 1 search dominance</p>
+                </div>
+                <div class="h-56 sm:h-64"><canvas id="seoScatterChart"></canvas></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BAND 3: ZONE 03 PLAIN-ENGLISH TAKEAWAYS (BELOW SCOREBOARD & CHARTS) -->
+        <div class="zone-lavender py-7 sm:py-8">
+          <div class="max-w-[1380px] mx-auto px-3 sm:px-6 lg:px-8 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="zone-eyebrow">Zone 03 • Plain-English Executive Takeaways</span>
+              <button class="voice-btn" data-voice="summary_takeaways" onclick="toggleVoiceBrief('summary', this)">
+                <span>▶ Listen to Takeaways</span>
+              </button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div class="mac-card p-5 border-t-4 border-t-[#5A4BDA]">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#5A4BDA]">1. Market Standing</span>
+                  <button class="info-btn" data-info="brief_standing">i</button>
+                </div>
+                <h3 id="briefStandingHeadline" class="mt-2 text-sm sm:text-base font-extrabold text-[#1D1D1F] leading-snug">—</h3>
+                <p id="briefStandingBody" class="mt-2 text-xs text-slate-600 leading-relaxed">—</p>
+              </div>
+
+              <div class="mac-card p-5 border-t-4 border-t-emerald-500">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700">2. Content Efficiency</span>
+                  <button class="info-btn" data-info="brief_efficiency">i</button>
+                </div>
+                <h3 id="briefEffHeadline" class="mt-2 text-sm sm:text-base font-extrabold text-[#1D1D1F] leading-snug">—</h3>
+                <p id="briefEffBody" class="mt-2 text-xs text-slate-600 leading-relaxed">—</p>
+              </div>
+
+              <div class="mac-card p-5 border-t-4 border-t-amber-500">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-700">3. #1 Growth Opportunity</span>
+                  <button class="info-btn" data-info="brief_opportunity">i</button>
+                </div>
+                <h3 id="briefOppHeadline" class="mt-2 text-sm sm:text-base font-extrabold text-[#1D1D1F] leading-snug">—</h3>
+                <p id="briefOppBody" class="mt-2 text-xs text-slate-600 leading-relaxed">—</p>
+              </div>
+
+              <div class="mac-card p-5 border-t-4 border-t-rose-500">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] font-extrabold uppercase tracking-wider text-rose-700">4. Immediate Watch Alert</span>
+                  <button class="info-btn" data-info="brief_threat">i</button>
+                </div>
+                <h3 id="briefThreatHeadline" class="mt-2 text-sm sm:text-base font-extrabold text-[#1D1D1F] leading-snug">—</h3>
+                <p id="briefThreatBody" class="mt-2 text-xs text-slate-600 leading-relaxed">—</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BAND 4: ZONE 04 TOP 8 MUST-WIN CONTENT PRIORITIES -->
+        <div class="zone-sage py-7 sm:py-8">
+          <div class="max-w-[1380px] mx-auto px-3 sm:px-6 lg:px-8 space-y-4">
+            <span class="zone-eyebrow block text-emerald-800">Zone 04 • Immediate Content Priorities</span>
+            <div class="mac-card overflow-hidden">
+              <div class="px-4 sm:px-5 py-4 border-b border-slate-200/60 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-sm sm:text-base font-bold text-[#1D1D1F]">Top 8 Must-Win Chapters for Content Planning</h3>
+                  <p class="text-xs text-slate-500">High student demand chapters where PW holds under 15% share</p>
+                </div>
+                <button onclick="switchToDeepDive('subjects')" class="text-xs font-bold text-[#5A4BDA] hover:underline cursor-pointer">Open Full Chapter Matrix →</button>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-slate-200/70 text-xs sm:text-sm">
+                  <thead class="bg-[#1D1D1F] text-white text-[11px] uppercase tracking-wider">
+                    <tr>
+                      <th class="sortable px-4 py-3 text-left font-semibold whitespace-nowrap" onclick="sortTable('brief', 'chapter')">Chapter / Subject</th>
+                      <th class="sortable px-4 py-3 text-right font-semibold whitespace-nowrap" onclick="sortTable('brief', 'total_views')">Demand (Views)</th>
+                      <th class="sortable px-4 py-3 text-right font-semibold whitespace-nowrap" onclick="sortTable('brief', 'pw_share')">PW Share %</th>
+                      <th class="sortable px-4 py-3 text-left font-semibold whitespace-nowrap" onclick="sortTable('brief', 'top_competitor')">Current Leader</th>
+                      <th class="sortable px-4 py-3 text-right font-semibold whitespace-nowrap" onclick="sortTable('brief', 'gap')">Gap</th>
+                    </tr>
+                  </thead>
+                  <tbody id="briefActionTableBody" class="divide-y divide-slate-100 bg-white/80"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== HOD & ADMIN VIEW: ALL CATEGORIES SHARE ROLLUP ==================== -->
+      <section id="tab-hod_rollup" class="tab-panel hidden fade-in py-6 max-w-[1380px] mx-auto px-3 sm:px-6 lg:px-8 space-y-6">
+        <div class="explainer-strip px-4 py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div class="text-xs leading-relaxed">
+            <span class="px-2 py-0.5 rounded bg-[#5A4BDA] text-white font-bold text-[10px] uppercase mr-1.5">HOD & Admin Rollup</span>
+            <strong>Data:</strong> Cross-category executive scoreboard comparing PW market share, 4-period growth, and chapter gaps across all synced categories. <strong>Action Inference:</strong> Click any category row to jump straight into its full report.
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="exportHodRollupCSV()" class="px-3.5 py-1.5 rounded-full bg-[#1D1D1F] text-white text-xs font-bold hover:bg-slate-800 transition cursor-pointer whitespace-nowrap">Export All Categories CSV</button>
+          </div>
+        </div>
+
+        <!-- Rollup KPIs -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+          <div class="mac-card p-4">
+            <span class="text-[11px] font-semibold text-slate-500">Synced Categories</span>
+            <h2 id="hodTotalCats" class="mt-1.5 text-2xl font-extrabold text-[#1D1D1F]">0</h2>
+          </div>
+          <div class="mac-card p-4">
+            <span class="text-[11px] font-semibold text-slate-500">Avg PW Comp Share</span>
+            <h2 id="hodAvgCompShare" class="mt-1.5 text-2xl font-extrabold text-[#5A4BDA]">0.0%</h2>
+          </div>
+          <div class="mac-card p-4">
+            <span class="text-[11px] font-semibold text-slate-500">Categories Gaining (4P)</span>
+            <h2 id="hodGainingCount" class="mt-1.5 text-2xl font-extrabold text-emerald-600">0</h2>
+          </div>
+          <div class="mac-card p-4">
+            <span class="text-[11px] font-semibold text-slate-500">Total Critical Gaps (&lt;5%)</span>
+            <h2 id="hodTotalGaps" class="mt-1.5 text-2xl font-extrabold text-rose-600">0</h2>
+          </div>
+        </div>
+
+        <!-- Bar Chart of PW Market Share Across Categories -->
+        <div class="mac-card p-4 sm:p-5">
+          <div class="mb-3">
+            <h3 class="text-sm sm:text-base font-bold text-[#1D1D1F]">PW Market Share % Across Categories (Comp Set vs All-India)</h3>
+            <p class="text-xs text-slate-500">Side-by-side comparison of PW dominance across exam categories</p>
+          </div>
+          <div class="h-64 sm:h-72"><canvas id="hodRollupChart"></canvas></div>
+        </div>
+
+        <!-- Filter & Table -->
+        <div class="mac-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <select id="hodVerticalFilter" class="border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold bg-white">
+              <option value="ALL">All PW Verticals</option>
+            </select>
+            <select id="hodStatusFilter" class="border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold bg-white">
+              <option value="ALL">All Standing Tiers</option>
+              <option value="DOMINANT">Dominant (&ge; 50%)</option>
+              <option value="STRONG">Strong (30–50%)</option>
+              <option value="GROWING">Growing (&lt; 30%)</option>
             </select>
           </div>
-          <div class="h-60 sm:h-72"><canvas id="subjectBarChart"></canvas></div>
+          <input id="hodSearchInput" type="text" placeholder="Search category..." class="border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm bg-white sm:w-56">
+        </div>
+
+        <div class="mac-card overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-slate-200 text-xs sm:text-sm">
+              <thead class="bg-[#1D1D1F] text-white text-[11px] uppercase tracking-wider">
+                <tr>
+                  <th class="sortable px-4 py-3 text-left font-semibold whitespace-nowrap" onclick="sortTable('hod', 'vertical')">PW Vertical</th>
+                  <th class="sortable px-4 py-3 text-left font-semibold whitespace-nowrap" onclick="sortTable('hod', 'name')">Category</th>
+                  <th class="sortable px-4 py-3 text-right font-semibold whitespace-nowrap" onclick="sortTable('hod', 'pw_share_limited')">PW Comp Share %</th>
+                  <th class="sortable px-4 py-3 text-right font-semibold whitespace-nowrap" onclick="sortTable('hod', 'pw_delta_4p')">4P Δ</th>
+                  <th class="sortable px-4 py-3 text-right font-semibold whitespace-nowrap" onclick="sortTable('hod', 'pw_share_overall')">All-IN Share %</th>
+                  <th class="sortable px-4 py-3 text-right font-semibold whitespace-nowrap" onclick="sortTable('hod', 'pw_views')">PW Views</th>
+                  <th class="sortable px-4 py-3 text-left font-semibold whitespace-nowrap" onclick="sortTable('hod', 'top_rival')">Top Rival</th>
+                  <th class="sortable px-4 py-3 text-right font-semibold whitespace-nowrap" onclick="sortTable('hod', 'weak_chapters')">Critical Gaps</th>
+                  <th class="px-4 py-3 text-center font-semibold whitespace-nowrap">Action</th>
+                </tr>
+              </thead>
+              <tbody id="hodRollupTableBody" class="divide-y divide-slate-100 bg-white/90"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ADMIN-ONLY VIEW: WATCHTOWER HEALTH AUDIT ==================== -->
+      <section id="tab-admin_audit" class="tab-panel hidden fade-in py-6 max-w-[1380px] mx-auto px-3 sm:px-6 lg:px-8 space-y-6">
+        <div class="explainer-strip px-4 py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div class="text-xs leading-relaxed">
+            <span class="px-2 py-0.5 rounded bg-[#1D1D1F] text-white font-bold text-[10px] uppercase mr-1.5">Admin Health Audit</span>
+            <strong>Data:</strong> Live pipeline diagnostic records synced directly from the <em>Watchtower Health Audit</em> tab in your Master Config Spreadsheet. <strong>Access:</strong> Restricted to designated Watchtower Admins.
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="exportHealthAuditCSV()" class="px-3.5 py-1.5 rounded-full bg-[#1D1D1F] text-white text-xs font-bold hover:bg-slate-800 transition cursor-pointer whitespace-nowrap">Export Audit CSV</button>
+          </div>
+        </div>
+
+        <div class="mac-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="text-xs font-semibold text-slate-600">
+            Showing <span id="auditRowCount" class="font-extrabold text-[#1D1D1F]">0</span> pipeline audit entries
+          </div>
+          <input id="auditSearchInput" type="text" placeholder="Filter audit logs by category, status, or message..." class="border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm bg-white sm:w-72">
+        </div>
+
+        <div class="mac-card overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-slate-200 text-xs sm:text-sm">
+              <thead id="healthAuditTableHead" class="bg-[#1D1D1F] text-white text-[11px] uppercase tracking-wider"></thead>
+              <tbody id="healthAuditTableBody" class="divide-y divide-slate-100 bg-white/90"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== DEEP-DIVE TAB 1: CHANNEL CUTS & EFFICIENCY ==================== -->
+      <section id="tab-channels" class="tab-panel hidden fade-in py-6 max-w-[1380px] mx-auto px-3 sm:px-6 lg:px-8 space-y-5">
+        <div class="explainer-strip px-4 py-3 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div class="text-xs leading-relaxed">
+            <span class="px-2 py-0.5 rounded bg-[#5A4BDA] text-white font-bold text-[10px] uppercase mr-1.5">Channel Efficiency</span>
+            <strong>Data:</strong> Upload count vs. Views-per-Video efficiency. <strong>How to Read:</strong> Upper-left dots win with fewer videos & higher views/video; lower-right floods uploads with low per-video pull.
+          </div>
+          <button class="voice-btn shrink-0" data-voice="channels" onclick="toggleVoiceBrief('channels', this)"><span>▶ Listen to Briefing</span></button>
         </div>
 
         <div class="mac-card p-4 sm:p-5">
           <div class="mb-3">
-            <h3 class="text-sm sm:text-base font-bold text-[#1D1D1F]">Top 10 Largest Chapter Gaps</h3>
-            <p class="text-xs text-slate-500">Chapters where top competitor leads PW most</p>
+            <h3 class="text-sm sm:text-base font-bold text-[#1D1D1F] flex items-center">
+              Content Efficiency Matrix: Upload Volume vs. Views per Video
+              <button class="info-btn" data-info="chart_efficiency">i</button>
+            </h3>
+            <p class="text-xs text-slate-500">Upper-Left = High Efficiency • Upper-Right = Scale Dominance • Lower-Right = Volume Flood</p>
           </div>
-          <div class="h-60 sm:h-72"><canvas id="topGapsHorizontalChart"></canvas></div>
+          <div class="h-56 sm:h-64"><canvas id="efficiencyScatterChart"></canvas></div>
         </div>
-      </div>
 
-      <div class="mac-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div class="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2.5 w-full sm:w-auto">
+        <div class="mac-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2.5 w-full sm:w-auto">
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Market Scope</label>
+              <select id="channelScopeSelect" class="w-full sm:w-auto border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold bg-white">
+                <option value="limited">Tracked Competitor Set</option>
+                <option value="overall">Overall Market (All IN Channels)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Segment</label>
+              <select id="channelTypeSelect" class="w-full sm:w-auto border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold bg-white">
+                <option value="all">All Channels</option>
+                <option value="pw">PW Channels Only</option>
+                <option value="tracked">Tracked Competitors</option>
+                <option value="emerging">Upcoming / Untracked</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Efficiency Strategy</label>
+              <select id="channelEffFilterSelect" class="w-full sm:w-auto border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold bg-white">
+                <option value="ALL">All Strategies</option>
+                <option value="High Efficiency">High Efficiency (Fewer Vids, High Views)</option>
+                <option value="Scale Dominance">Scale Dominance (More Vids, High Views)</option>
+                <option value="Volume Flood">Volume Flood (More Vids, Low Views/Vid)</option>
+              </select>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <input id="channelSearchInput" type="text" placeholder="Search channel..." class="flex-1 sm:w-44 border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm bg-white">
+            <button onclick="exportChannelsCSV()" class="px-3.5 py-2 rounded-xl bg-[#1D1D1F] text-white text-xs font-semibold hover:bg-slate-800 transition cursor-pointer whitespace-nowrap">Export CSV</button>
+          </div>
+        </div>
+
+        <div class="mac-card overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-slate-200 text-xs sm:text-sm">
+              <thead class="bg-[#1D1D1F] text-white text-[11px] uppercase tracking-wider">
+                <tr>
+                  <th class="sortable px-4 py-3 text-left font-semibold whitespace-nowrap" onclick="sortTable('channels', 'channel')">Channel Name</th>
+                  <th class="px-4 py-3 text-left font-semibold whitespace-nowrap">Segment</th>
+                  <th class="px-4 py-3 text-left font-semibold whitespace-nowrap">Efficiency Strategy</th>
+                  <th class="sortable px-4 py-3 text-right font-semibold whitespace-nowrap" onclick="sortTable('channels', 'display_share')">Share %</th>
+                  <th class="sortable px-4 py-3 text-right font-semibold whitespace-nowrap" onclick="sortTable('channels', 'delta_4p')">4P Δ</th>
+                  <th class="sortable px-4 py-3 text-right font-semibold whitespace-nowrap" onclick="sortTable('channels', 'display_views')">Views</th>
+                  <th class="sortable px-4 py-3 text-right font-semibold whitespace-nowrap" onclick="sortTable('channels', 'display_count')">Videos</th>
+                  <th class="sortable px-4 py-3 text-right font-semibold whitespace-nowrap" onclick="sortTable('channels', 'display_vpv')">Views / Vid</th>
+                  <th class="sortable px-4 py-3 text-right font-semibold whitespace-nowrap" onclick="sortTable('channels', 'avg_ranking')">Rank</th>
+                </tr>
+              </thead>
+              <tbody id="channelTableBody" class="divide-y divide-slate-100 bg-white/85"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== DEEP-DIVE TAB 2: 1v1 COMPETITOR BATTLECARD ==================== -->
+      <section id="tab-battlecard" class="tab-panel hidden fade-in py-6 max-w-[1380px] mx-auto px-3 sm:px-6 lg:px-8 space-y-5">
+        <div class="explainer-strip px-4 py-3 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div class="text-xs leading-relaxed">
+            <span class="px-2 py-0.5 rounded bg-[#5A4BDA] text-white font-bold text-[10px] uppercase mr-1.5">1v1 Battlecard</span>
+            <strong>Data:</strong> Chapter-by-chapter share comparison between PW Combined and one chosen rival. <strong>Action Inference:</strong> Filter to rival-won chapters to plan counter-uploads.
+          </div>
+          <button class="voice-btn shrink-0" data-voice="battlecard" onclick="toggleVoiceBrief('battlecard', this)"><span>▶ Listen to Briefing</span></button>
+        </div>
+
+        <div class="mac-card p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Subject</label>
-            <select id="subjectFilterSelect" class="w-full sm:w-auto border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold bg-white min-w-[160px]">
-              <option value="ALL">All Subjects</option>
-            </select>
+            <h2 class="text-base sm:text-lg font-extrabold text-[#1D1D1F]">1v1 Competitor Battlecard</h2>
+            <p class="text-xs text-slate-500">Select a tracked competitor to inspect chapter wins & losses</p>
           </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <select id="battlecardRivalSelect" class="border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm font-bold bg-white min-w-[180px]"></select>
+            <select id="battlecardOutcomeSelect" class="border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold bg-white">
+              <option value="ALL">All Chapters</option>
+              <option value="rival_wins">Rival Beating PW</option>
+              <option value="pw_wins">PW Beating Rival</option>
+            </select>
+            <button onclick="exportBattlecardCSV()" class="px-3.5 py-2 rounded-xl bg-[#1D1D1F] text-white text-xs font-semibold hover:bg-slate-800 transition cursor-pointer whitespace-nowrap">Export CSV</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+          <div class="mac-card p-4">
+            <span class="text-[11px] font-semibold text-slate-500">Overall Matchup</span>
+            <div id="bcShareMatchup" class="mt-1.5 text-base sm:text-xl font-extrabold text-[#1D1D1F]">PW 0% vs 0%</div>
+            <p id="bcShareDiff" class="text-xs font-bold text-emerald-600 mt-1">Net Lead: +0.0pp</p>
+          </div>
+          <div class="mac-card p-4">
+            <span class="text-[11px] font-semibold text-slate-500">Chapters PW Wins</span>
+            <div id="bcPwWins" class="mt-1.5 text-xl sm:text-2xl font-extrabold text-emerald-600">0</div>
+            <p class="text-[10px] text-slate-400 mt-1">PW &gt; Rival</p>
+          </div>
+          <div class="mac-card p-4">
+            <span class="text-[11px] font-semibold text-slate-500">Chapters Rival Wins</span>
+            <div id="bcRivalWins" class="mt-1.5 text-xl sm:text-2xl font-extrabold text-rose-600">0</div>
+            <p class="text-[10px] text-slate-400 mt-1">Rival &gt; PW</p>
+          </div>
+          <div class="mac-card p-4">
+            <span class="text-[11px] font-semibold text-slate-500">Rival Stronghold</span>
+            <div id="bcTopThreat" class="mt-1.5 text-xs sm:text-sm font-extrabold text-[#1D1D1F] truncate">—</div>
+            <p id="bcTopThreatSub" class="text-[10px] text-rose-600 font-semibold mt-1">—</p>
+          </div>
+        </div>
+
+        <div class="mac-card overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-slate-200 text-xs sm:text-sm">
+              <thead class="bg-[#1D1D1F] text-white text-[11px] uppercase tracking-wider">
+                <tr>
+                  <th class="sortable px-4 py-3 text-left font-semibold whitespace-nowrap" onclick="sortTable('battlecard', 'subject')">Subject</th>
+                  <th class="sortable px-4 py-3 text-left font-semibold whitespace-nowrap" onclick="sortTable('battlecard', 'chapter')">Chapter</th>
+                  <th class="sortable px-4 py-3 text-right font-semibold whitespace-nowrap" onclick="sortTable('battlecard', 'pw_share')">PW Share %</th>
+                  <th class="sortable px-4 py-3 text-right font-semibold whitespace-nowrap" onclick="sortTable('battlecard', 'rShare')"><span id="bcRivalColHeader">Rival %</span></th>
+                  <th class="sortable px-4 py-3 text-right font-semibold whitespace-nowrap" onclick="sortTable('battlecard', 'margin')">Margin</th>
+                  <th class="sortable px-4 py-3 text-right font-semibold whitespace-nowrap" onclick="sortTable('battlecard', 'total_views')">Views</th>
+                </tr>
+              </thead>
+              <tbody id="battlecardTableBody" class="divide-y divide-slate-100 bg-white/85"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== DEEP-DIVE TAB 3: UPCOMING & NEW PLAYERS ==================== -->
+      <section id="tab-upcoming" class="tab-panel hidden fade-in py-6 max-w-[1380px] mx-auto px-3 sm:px-6 lg:px-8 space-y-5">
+        <div class="explainer-strip px-4 py-3 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div class="text-xs leading-relaxed">
+            <span class="px-2 py-0.5 rounded bg-[#5A4BDA] text-white font-bold text-[10px] uppercase mr-1.5">New Entrant Radar</span>
+            <strong>Data:</strong> Untracked YouTube channels in India gaining search views outside your Competitor sheet. <strong>Action Inference:</strong> Add rapid breakout creators to your tracking sheet early.
+          </div>
+          <button class="voice-btn shrink-0" data-voice="upcoming" onclick="toggleVoiceBrief('upcoming', this)"><span>▶ Listen to Briefing</span></button>
+        </div>
+
+        <div class="mac-card p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Priority Zone</label>
-            <select id="gapFilterSelect" class="w-full sm:w-auto border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold bg-white">
-              <option value="all">All Chapters</option>
-              <option value="must_win">Must-Win Battlegrounds (High Demand + PW &lt; 15%)</option>
-              <option value="defend">Defend & Protect (High Demand + PW &gt; 40%)</option>
-              <option value="critical">Critical Gaps (PW &lt; 5%)</option>
-              <option value="opportunity">Growth Opportunities (PW &lt; 15%)</option>
-              <option value="behind">Behind Top Competitor (Gap &gt; 0%)</option>
+            <h2 class="text-base sm:text-lg font-extrabold text-[#1D1D1F]">Upcoming & Untracked Players in India</h2>
+            <p class="text-xs text-slate-500">Ranked by 4-period growth velocity</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <select id="emergingSignalFilter" class="border border-slate-200 bg-white text-slate-800 text-xs rounded-xl px-3 py-2 font-semibold">
+              <option value="ALL">All Signals</option>
+              <option value="Rapid Breakout">Rapid Breakout</option>
+              <option value="Sustained Climber">Sustained Climber</option>
+              <option value="Watchlist Entrant">Watchlist Entrant</option>
             </select>
+            <button onclick="exportUpcomingCSV()" class="px-3.5 py-2 rounded-xl bg-[#1D1D1F] text-white text-xs font-bold hover:bg-slate-800 transition cursor-pointer whitespace-nowrap">Export CSV</button>
           </div>
         </div>
-        <div class="flex items-center gap-2">
-          <input id="chapterSearchInput" type="text" placeholder="Search chapter..." class="flex-1 sm:w-44 border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm bg-white">
-          <button onclick="exportChaptersCSV()" class="px-3.5 py-2 rounded-xl bg-[#1D1D1F] text-white text-xs font-semibold hover:bg-slate-800 transition cursor-pointer whitespace-nowrap">Export CSV</button>
-        </div>
-      </div>
 
-      <div class="mac-card overflow-hidden">
-        <div class="overflow-x-auto">
-          <table class="min-w-full divide-y divide-slate-200 text-xs sm:text-sm">
-            <thead class="bg-[#1D1D1F] text-white text-[11px] uppercase tracking-wider">
-              <tr>
-                <th class="sortable px-4 py-3 text-left font-semibold whitespace-nowrap" onclick="sortTable('chapters', 'chapter')">Subject / Chapter</th>
-                <th class="sortable px-4 py-3 text-left font-semibold whitespace-nowrap" onclick="sortTable('chapters', 'quadrant')">Priority Zone</th>
-                <th class="sortable px-4 py-3 text-right font-semibold whitespace-nowrap" onclick="sortTable('chapters', 'pw_share')">PW Share %</th>
-                <th class="sortable px-4 py-3 text-right font-semibold whitespace-nowrap" onclick="sortTable('chapters', 'delta_4p')">4P Δ</th>
-                <th class="sortable px-4 py-3 text-left font-semibold whitespace-nowrap" onclick="sortTable('chapters', 'top_competitor')">Top Competitor</th>
-                <th class="sortable px-4 py-3 text-right font-semibold whitespace-nowrap" onclick="sortTable('chapters', 'total_views')">Views</th>
-                <th class="sortable px-4 py-3 text-right font-semibold whitespace-nowrap" onclick="sortTable('chapters', 'gap')">Gap %</th>
-              </tr>
-            </thead>
-            <tbody id="chapterTableBody" class="divide-y divide-slate-100 bg-white/85"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== DEEP-DIVE TAB 6: MOVEMENT & ACTION PLAN ==================== -->
-    <section id="tab-movement" class="tab-panel hidden fade-in py-6 max-w-[1380px] mx-auto px-3 sm:px-6 lg:px-8 space-y-5">
-      <div class="explainer-strip px-4 py-3 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-        <div class="text-xs leading-relaxed">
-          <span class="px-2 py-0.5 rounded bg-[#5A4BDA] text-white font-bold text-[10px] uppercase mr-1.5">Action Plan</span>
-          <strong>Data:</strong> Weekly chapter-level alerts with SEO keywords & reference videos. <strong>Action Inference:</strong> Filter to Losing Share and tap Copy Brief to assign uploads.
-        </div>
-        <button class="voice-btn shrink-0" data-voice="movement" onclick="toggleVoiceBrief('movement', this)"><span>▶ Listen to Briefing</span></button>
-      </div>
-
-      <div class="mac-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div class="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2.5 w-full sm:w-auto">
-          <div>
-            <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Movement</label>
-            <select id="movementTypeSelect" class="w-full sm:w-auto border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold bg-white">
-              <option value="ALL">All Movements</option>
-              <option value="Gaining">Gaining Share</option>
-              <option value="Losing">Losing Share</option>
-              <option value="Stable">Stable</option>
-            </select>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
+          <div class="mac-card p-4 sm:p-5">
+            <h3 class="text-sm sm:text-base font-bold text-[#1D1D1F] mb-1">Top 6 Emerging Players — Trajectory</h3>
+            <p class="text-xs text-slate-500 mb-3">Share % growth curve of fastest-rising untracked channels</p>
+            <div class="h-56 sm:h-64"><canvas id="emergingTrendChart"></canvas></div>
           </div>
-          <div>
-            <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">PW Channel</label>
-            <select id="movementChannelSelect" class="w-full sm:w-auto border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold bg-white">
-              <option value="ALL">All PW Channels</option>
-            </select>
+          <div class="mac-card p-4 sm:p-5">
+            <h3 class="text-sm sm:text-base font-bold text-[#1D1D1F] mb-1">Top 10 Emerging Channels by IN Share %</h3>
+            <p class="text-xs text-slate-500 mb-3">Current India market footprint of new challengers</p>
+            <div class="h-56 sm:h-64"><canvas id="emergingChart"></canvas></div>
           </div>
         </div>
-        <div class="flex items-center gap-2">
-          <input id="movementSearchInput" type="text" placeholder="Search chapter or keywords..." class="flex-1 sm:w-48 border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm bg-white">
-          <button onclick="exportMovementCSV()" class="px-3.5 py-2 rounded-xl bg-[#1D1D1F] text-white text-xs font-semibold hover:bg-slate-800 transition cursor-pointer whitespace-nowrap">Export CSV</button>
+
+        <div class="mac-card overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-slate-200 text-xs sm:text-sm">
+              <thead class="bg-[#1D1D1F] text-white text-[11px] uppercase tracking-wider">
+                <tr>
+                  <th class="sortable px-4 py-3 text-left font-semibold whitespace-nowrap" onclick="sortTable('upcoming', 'channel')">Channel Name</th>
+                  <th class="px-4 py-3 text-left font-semibold whitespace-nowrap">Signal</th>
+                  <th class="sortable px-4 py-3 text-right font-semibold whitespace-nowrap" onclick="sortTable('upcoming', 'latest_share')">IN Share %</th>
+                  <th class="sortable px-4 py-3 text-right font-semibold whitespace-nowrap" onclick="sortTable('upcoming', 'delta_1p')">1P Δ</th>
+                  <th class="sortable px-4 py-3 text-right font-semibold whitespace-nowrap" onclick="sortTable('upcoming', 'delta_4p')">4P Δ</th>
+                  <th class="sortable px-4 py-3 text-right font-semibold whitespace-nowrap" onclick="sortTable('upcoming', 'abs_views')">Views</th>
+                  <th class="sortable px-4 py-3 text-right font-semibold whitespace-nowrap" onclick="sortTable('upcoming', 'views_per_video')">Views/Vid</th>
+                  <th class="sortable px-4 py-3 text-right font-semibold whitespace-nowrap" onclick="sortTable('upcoming', 'avg_ranking')">Rank</th>
+                </tr>
+              </thead>
+              <tbody id="upcomingTableBody" class="divide-y divide-slate-100 bg-white/85"></tbody>
+            </table>
+          </div>
         </div>
-      </div>
+      </section>
 
-      <div class="mac-card overflow-hidden">
-        <div class="overflow-x-auto">
-          <table class="min-w-full divide-y divide-slate-200 text-xs sm:text-sm">
-            <thead class="bg-[#1D1D1F] text-white text-[11px] uppercase tracking-wider">
-              <tr>
-                <th class="sortable px-4 py-3 text-left font-semibold whitespace-nowrap" onclick="sortTable('movement', 'channel')">PW Channel</th>
-                <th class="sortable px-4 py-3 text-left font-semibold whitespace-nowrap" onclick="sortTable('movement', 'chapter')">Subject / Chapter</th>
-                <th class="sortable px-4 py-3 text-right font-semibold whitespace-nowrap" onclick="sortTable('movement', 'current_share')">Share %</th>
-                <th class="sortable px-4 py-3 text-right font-semibold whitespace-nowrap" onclick="sortTable('movement', 'wow_change')">WoW Δ</th>
-                <th class="px-4 py-3 text-left font-semibold whitespace-nowrap">Top Competitors</th>
-                <th class="px-4 py-3 text-left font-semibold whitespace-nowrap">Suggested Keywords</th>
-                <th class="px-4 py-3 text-center font-semibold whitespace-nowrap">Action & Videos</th>
-              </tr>
-            </thead>
-            <tbody id="movementTableBody" class="divide-y divide-slate-100 bg-white/85"></tbody>
-          </table>
+      <!-- ==================== DEEP-DIVE TAB 4: 4-PERIOD PROGRESS MATRIX ==================== -->
+      <section id="tab-progress" class="tab-panel hidden fade-in py-6 max-w-[1380px] mx-auto px-3 sm:px-6 lg:px-8 space-y-5">
+        <div class="explainer-strip px-4 py-3 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div class="text-xs leading-relaxed">
+            <span class="px-2 py-0.5 rounded bg-[#5A4BDA] text-white font-bold text-[10px] uppercase mr-1.5">Progress Matrix</span>
+            <strong>Data:</strong> 5-period historical scoreboard across Channels, Subjects, or Chapters. <strong>How to Read:</strong> Check 4P Progress Δ and Streak to separate real multi-week momentum from weekly noise.
+          </div>
+          <button class="voice-btn shrink-0" data-voice="progress" onclick="toggleVoiceBrief('progress', this)"><span>▶ Listen to Briefing</span></button>
         </div>
-      </div>
-    </section>
 
-  </main>
+        <div class="mac-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2.5 w-full sm:w-auto">
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Dimension</label>
+              <select id="progressDimensionSelect" class="w-full sm:w-auto border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold bg-white">
+                <option value="channels">Channel Progress (Last 5 Periods)</option>
+                <option value="subjects">Subject Progress (PW Combined)</option>
+                <option value="chapters">Chapter Progress (PW Combined)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Momentum</label>
+              <select id="progressMomentumSelect" class="w-full sm:w-auto border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold bg-white">
+                <option value="ALL">All Items</option>
+                <option value="gaining_4p">Gaining over 4 Periods (4P Δ &gt; 0)</option>
+                <option value="losing_4p">Losing over 4 Periods (4P Δ &lt; 0)</option>
+                <option value="streak_up">Consistent Upward Streak (2+ periods)</option>
+              </select>
+            </div>
+          </div>
 
-  <footer class="mac-glass-bar border-t border-slate-200/80 py-4 text-center text-xs text-slate-500">
-    YTWT Watchtower • Competitive Intelligence • <span id="footerTimestamp">—</span>
-  </footer>
+          <div class="flex items-center gap-2">
+            <input id="progressSearchInput" type="text" placeholder="Search name..." class="flex-1 sm:w-44 border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm bg-white">
+            <button onclick="exportCurrentProgressCSV()" class="px-3.5 py-2 rounded-xl bg-[#1D1D1F] text-white text-xs font-semibold hover:bg-slate-800 transition cursor-pointer whitespace-nowrap">Export CSV</button>
+          </div>
+        </div>
+
+        <div class="mac-card p-4 sm:p-5">
+          <div class="mb-3">
+            <h3 class="text-sm sm:text-base font-bold text-[#1D1D1F]">Top 4-Period Movers (Gains vs Drops)</h3>
+            <p class="text-xs text-slate-500">4-period percentage point change across the active dimension</p>
+          </div>
+          <div class="h-56 sm:h-64"><canvas id="progressMoversChart"></canvas></div>
+        </div>
+
+        <div class="mac-card overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-slate-200 text-xs sm:text-sm">
+              <thead id="progressTableHead" class="bg-[#1D1D1F] text-white text-[11px] uppercase tracking-wider"></thead>
+              <tbody id="progressTableBody" class="divide-y divide-slate-100 bg-white/85"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== DEEP-DIVE TAB 5: SUBJECT & CHAPTER GAPS ==================== -->
+      <section id="tab-subjects" class="tab-panel hidden fade-in py-6 max-w-[1380px] mx-auto px-3 sm:px-6 lg:px-8 space-y-5">
+        <div class="explainer-strip px-4 py-3 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div class="text-xs leading-relaxed">
+            <span class="px-2 py-0.5 rounded bg-[#5A4BDA] text-white font-bold text-[10px] uppercase mr-1.5">Syllabus Gaps</span>
+            <strong>Data:</strong> Syllabus chapters mapped by student views, PW share, and top competitor share. <strong>Action Inference:</strong> Prioritize Must-Win Battlegrounds (high demand + PW &lt;15%).
+          </div>
+          <button class="voice-btn shrink-0" data-voice="subjects" onclick="toggleVoiceBrief('subjects', this)"><span>▶ Listen to Briefing</span></button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-5">
+          <div class="mac-card p-4 sm:p-5 lg:col-span-2">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <h3 class="text-sm sm:text-base font-bold text-[#1D1D1F]">Subject Share: PW vs Competitors</h3>
+                <p class="text-xs text-slate-500">Combined market share split by subject</p>
+              </div>
+              <select id="subjectScopeCut" class="border border-slate-200 rounded-full px-3 py-1 text-xs font-semibold bg-white">
+                <option value="limited">Competitor Set</option>
+                <option value="overall">Overall IN Market</option>
+              </select>
+            </div>
+            <div class="h-60 sm:h-72"><canvas id="subjectBarChart"></canvas></div>
+          </div>
+
+          <div class="mac-card p-4 sm:p-5">
+            <div class="mb-3">
+              <h3 class="text-sm sm:text-base font-bold text-[#1D1D1F]">Top 10 Largest Chapter Gaps</h3>
+              <p class="text-xs text-slate-500">Chapters where top competitor leads PW most</p>
+            </div>
+            <div class="h-60 sm:h-72"><canvas id="topGapsHorizontalChart"></canvas></div>
+          </div>
+        </div>
+
+        <div class="mac-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2.5 w-full sm:w-auto">
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Subject</label>
+              <select id="subjectFilterSelect" class="w-full sm:w-auto border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold bg-white min-w-[160px]">
+                <option value="ALL">All Subjects</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Priority Zone</label>
+              <select id="gapFilterSelect" class="w-full sm:w-auto border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold bg-white">
+                <option value="all">All Chapters</option>
+                <option value="must_win">Must-Win Battlegrounds (High Demand + PW &lt; 15%)</option>
+                <option value="defend">Defend & Protect (High Demand + PW &gt; 40%)</option>
+                <option value="critical">Critical Gaps (PW &lt; 5%)</option>
+                <option value="opportunity">Growth Opportunities (PW &lt; 15%)</option>
+                <option value="behind">Behind Top Competitor (Gap &gt; 0%)</option>
+              </select>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <input id="chapterSearchInput" type="text" placeholder="Search chapter..." class="flex-1 sm:w-44 border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm bg-white">
+            <button onclick="exportChaptersCSV()" class="px-3.5 py-2 rounded-xl bg-[#1D1D1F] text-white text-xs font-semibold hover:bg-slate-800 transition cursor-pointer whitespace-nowrap">Export CSV</button>
+          </div>
+        </div>
+
+        <div class="mac-card overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-slate-200 text-xs sm:text-sm">
+              <thead class="bg-[#1D1D1F] text-white text-[11px] uppercase tracking-wider">
+                <tr>
+                  <th class="sortable px-4 py-3 text-left font-semibold whitespace-nowrap" onclick="sortTable('chapters', 'chapter')">Subject / Chapter</th>
+                  <th class="sortable px-4 py-3 text-left font-semibold whitespace-nowrap" onclick="sortTable('chapters', 'quadrant')">Priority Zone</th>
+                  <th class="sortable px-4 py-3 text-right font-semibold whitespace-nowrap" onclick="sortTable('chapters', 'pw_share')">PW Share %</th>
+                  <th class="sortable px-4 py-3 text-right font-semibold whitespace-nowrap" onclick="sortTable('chapters', 'delta_4p')">4P Δ</th>
+                  <th class="sortable px-4 py-3 text-left font-semibold whitespace-nowrap" onclick="sortTable('chapters', 'top_competitor')">Top Competitor</th>
+                  <th class="sortable px-4 py-3 text-right font-semibold whitespace-nowrap" onclick="sortTable('chapters', 'total_views')">Views</th>
+                  <th class="sortable px-4 py-3 text-right font-semibold whitespace-nowrap" onclick="sortTable('chapters', 'gap')">Gap %</th>
+                </tr>
+              </thead>
+              <tbody id="chapterTableBody" class="divide-y divide-slate-100 bg-white/85"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== DEEP-DIVE TAB 6: MOVEMENT & ACTION PLAN ==================== -->
+      <section id="tab-movement" class="tab-panel hidden fade-in py-6 max-w-[1380px] mx-auto px-3 sm:px-6 lg:px-8 space-y-5">
+        <div class="explainer-strip px-4 py-3 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div class="text-xs leading-relaxed">
+            <span class="px-2 py-0.5 rounded bg-[#5A4BDA] text-white font-bold text-[10px] uppercase mr-1.5">Action Plan</span>
+            <strong>Data:</strong> Weekly chapter-level alerts with SEO keywords & reference videos. <strong>Action Inference:</strong> Filter to Losing Share and tap Copy Brief to assign uploads.
+          </div>
+          <button class="voice-btn shrink-0" data-voice="movement" onclick="toggleVoiceBrief('movement', this)"><span>▶ Listen to Briefing</span></button>
+        </div>
+
+        <div class="mac-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2.5 w-full sm:w-auto">
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Movement</label>
+              <select id="movementTypeSelect" class="w-full sm:w-auto border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold bg-white">
+                <option value="ALL">All Movements</option>
+                <option value="Gaining">Gaining Share</option>
+                <option value="Losing">Losing Share</option>
+                <option value="Stable">Stable</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">PW Channel</label>
+              <select id="movementChannelSelect" class="w-full sm:w-auto border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold bg-white">
+                <option value="ALL">All PW Channels</option>
+              </select>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <input id="movementSearchInput" type="text" placeholder="Search chapter or keywords..." class="flex-1 sm:w-48 border border-slate-200 rounded-xl px-3 py-2 text-xs sm:text-sm bg-white">
+            <button onclick="exportMovementCSV()" class="px-3.5 py-2 rounded-xl bg-[#1D1D1F] text-white text-xs font-semibold hover:bg-slate-800 transition cursor-pointer whitespace-nowrap">Export CSV</button>
+          </div>
+        </div>
+
+        <div class="mac-card overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-slate-200 text-xs sm:text-sm">
+              <thead class="bg-[#1D1D1F] text-white text-[11px] uppercase tracking-wider">
+                <tr>
+                  <th class="sortable px-4 py-3 text-left font-semibold whitespace-nowrap" onclick="sortTable('movement', 'channel')">PW Channel</th>
+                  <th class="sortable px-4 py-3 text-left font-semibold whitespace-nowrap" onclick="sortTable('movement', 'chapter')">Subject / Chapter</th>
+                  <th class="sortable px-4 py-3 text-right font-semibold whitespace-nowrap" onclick="sortTable('movement', 'current_share')">Share %</th>
+                  <th class="sortable px-4 py-3 text-right font-semibold whitespace-nowrap" onclick="sortTable('movement', 'wow_change')">WoW Δ</th>
+                  <th class="px-4 py-3 text-left font-semibold whitespace-nowrap">Top Competitors</th>
+                  <th class="px-4 py-3 text-left font-semibold whitespace-nowrap">Suggested Keywords</th>
+                  <th class="px-4 py-3 text-center font-semibold whitespace-nowrap">Action & Videos</th>
+                </tr>
+              </thead>
+              <tbody id="movementTableBody" class="divide-y divide-slate-100 bg-white/85"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="mac-glass-bar border-t border-slate-200/80 py-4 text-center text-xs text-slate-500">
+      YTWT Watchtower • PW Competitive Intelligence • <span id="footerTimestamp">—</span>
+    </footer>
+  </div>
 
   <script>
+    // ============================================================
+    // ROLE-BASED ACCESS CONTROL (@PW.LIVE + ADMIN + HOD)
+    // ============================================================
+    const ADMIN_EMAILS = ["marketing_ops@pw.live", "priyank.joshi1@pw.live"];
+    const HOD_EMAILS = [];
+    const GOOGLE_CLIENT_ID = "";
+
+    let currentUserEmail = null;
+    let currentUserRole = null; // 'ADMIN' | 'HOD' | 'STAFF'
+
+    function resolveUserRole(email) {
+      const clean = String(email || '').trim().toLowerCase();
+      if (ADMIN_EMAILS.map(e => e.toLowerCase()).includes(clean)) return 'ADMIN';
+      if (HOD_EMAILS.map(e => e.toLowerCase()).includes(clean)) return 'HOD';
+      return 'STAFF';
+    }
+
+    function decodeJwtPayload(token) {
+      try {
+        const base64Url = token.split('.')[1];
+        const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+        const jsonPayload = decodeURIComponent(atob(base64).split('').map(c =>
+          '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)
+        ).join(''));
+        return JSON.parse(jsonPayload);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function handleGoogleCredentialResponse(response) {
+      const payload = decodeJwtPayload(response.credential);
+      if (payload && payload.email) {
+        authorizePwSession(payload.email);
+      }
+    }
+
+    function handleManualPwLogin(e) {
+      e.preventDefault();
+      const emailVal = document.getElementById('pwEmailInput').value.trim();
+      authorizePwSession(emailVal);
+    }
+
+    function authorizePwSession(email) {
+      const cleanEmail = String(email || '').trim().toLowerCase();
+      const errBox = document.getElementById('authErrorBox');
+
+      if (!cleanEmail.endsWith('@pw.live')) {
+        errBox.classList.remove('hidden');
+        localStorage.removeItem('ytwt_pw_email');
+        return;
+      }
+
+      errBox.classList.add('hidden');
+      localStorage.setItem('ytwt_pw_email', cleanEmail);
+      currentUserEmail = cleanEmail;
+      currentUserRole = resolveUserRole(cleanEmail);
+
+      // Update Header Email & Role Badge
+      document.getElementById('loggedInEmailDisplay').textContent = cleanEmail;
+      const roleBadge = document.getElementById('loggedInRoleBadge');
+      roleBadge.textContent = currentUserRole;
+      roleBadge.className = currentUserRole === 'ADMIN'
+        ? 'px-1.5 py-0.5 rounded-full text-[9px] font-extrabold uppercase bg-emerald-500 text-slate-950'
+        : currentUserRole === 'HOD'
+        ? 'px-1.5 py-0.5 rounded-full text-[9px] font-extrabold uppercase bg-amber-400 text-slate-950'
+        : 'px-1.5 py-0.5 rounded-full text-[9px] font-extrabold uppercase bg-[#5A4BDA] text-white';
+
+      // Unlock Role-Specific Navigation Tabs
+      const canSeeHod = currentUserRole === 'ADMIN' || currentUserRole === 'HOD';
+      const canSeeAdmin = currentUserRole === 'ADMIN';
+      document.getElementById('navHodRollupBtn').classList.toggle('hidden', !canSeeHod);
+      document.getElementById('navAdminAuditBtn').classList.toggle('hidden', !canSeeAdmin);
+
+      // Reveal Protected App Shell
+      document.getElementById('authGateOverlay').classList.add('hidden');
+      document.getElementById('protectedAppShell').classList.remove('hidden');
+
+      initApp();
+    }
+
+    function logoutPwUser() {
+      stopVoiceBrief();
+      localStorage.removeItem('ytwt_pw_email');
+      currentUserEmail = null;
+      currentUserRole = null;
+      document.getElementById('protectedAppShell').classList.add('hidden');
+      document.getElementById('authGateOverlay').classList.remove('hidden');
+    }
+
+    function initAuthGate() {
+      const savedEmail = localStorage.getItem('ytwt_pw_email');
+      if (savedEmail && savedEmail.toLowerCase().endsWith('@pw.live')) {
+        authorizePwSession(savedEmail);
+        return;
+      }
+
+      if (GOOGLE_CLIENT_ID && window.google && google.accounts && google.accounts.id) {
+        document.getElementById('pwEmailLoginForm').classList.add('hidden');
+        google.accounts.id.initialize({
+          client_id: GOOGLE_CLIENT_ID,
+          hd: 'pw.live',
+          callback: handleGoogleCredentialResponse
+        });
+        google.accounts.id.renderButton(
+          document.getElementById('googleSignInContainer'),
+          { theme: 'filled_black', size: 'large', shape: 'pill', width: 320 }
+        );
+      }
+    }
+
     // ============================================================
     // MOBILE-SAFE CHUNKED VOICE ENGINE (GOOGLE UK MALE @ 1.20x)
     // ============================================================
@@ -1015,9 +1264,7 @@
     function stopVoiceBrief() {
       isSpeakingQueue = false;
       speechQueue = [];
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-      }
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       document.querySelectorAll('.voice-btn').forEach(btn => {
         btn.classList.remove('speaking');
         const defaultText = btn.dataset.voice === 'summary_takeaways' ? '▶ Listen to Takeaways' : '▶ Listen to Briefing';
@@ -1027,12 +1274,7 @@
     }
 
     function sanitizeSpeechText(raw) {
-      return String(raw || '')
-        .replace(/[%]/g, ' percent ')
-        .replace(/[&]/g, ' and ')
-        .replace(/[•|→|▶|⏹]/g, ' ')
-        .replace(/\s+/g, ' ')
-        .trim();
+      return String(raw || '').replace(/[%]/g, ' percent ').replace(/[&]/g, ' and ').replace(/[•|→|▶|⏹]/g, ' ').replace(/\s+/g, ' ').trim();
     }
 
     function buildVoiceSentences(tabKey) {
@@ -1052,61 +1294,37 @@
           `P W holds ${pwShare} percent of the tracked competitor market, ${dirWord} over four periods, and ${currentData.kpis.pw_share_overall.toFixed(1)} percent across all of India.`,
           `Your closest tracked rival is ${topRival}.`
         ];
-        if (pwLimited[0]) {
-          lines.push(`${pwLimited[0].channel} leads your internal portfolio with ${pwLimited[0].latest_share.toFixed(1)} percent share.`);
-        }
+        if (pwLimited[0]) lines.push(`${pwLimited[0].channel} leads your internal portfolio with ${pwLimited[0].latest_share.toFixed(1)} percent share.`);
         const mustWin = [...currentData.chapters].filter(c => c.pw_share < 15).sort((a, b) => (b.opp_score || 0) - (a.opp_score || 0))[0];
-        if (mustWin) {
-          lines.push(`Your top growth opportunity is ${mustWin.chapter} in ${mustWin.subject}, where P W holds ${mustWin.pw_share.toFixed(1)} percent share.`);
-        }
+        if (mustWin) lines.push(`Your top growth opportunity is ${mustWin.chapter} in ${mustWin.subject}, where P W holds ${mustWin.pw_share.toFixed(1)} percent share.`);
         return lines;
       }
       if (tabKey === 'channels') {
         const bestEff = [...comps].sort((a, b) => b.views_per_video - a.views_per_video)[0];
         const lines = [`Channel Efficiency report for ${cat}.`];
-        if (bestEff) {
-          lines.push(`${bestEff.channel} leads rival efficiency with ${bestEff.views_per_video.toLocaleString()} views per video across ${bestEff.video_count} videos.`);
-        }
-        lines.push(`Use the strategy filter to compare high-efficiency channels against high-volume uploaders.`);
+        if (bestEff) lines.push(`${bestEff.channel} leads rival efficiency with ${bestEff.views_per_video.toLocaleString()} views per video across ${bestEff.video_count} videos.`);
         return lines;
       }
       if (tabKey === 'battlecard') {
         const rivalName = document.getElementById('battlecardRivalSelect').value || "your selected rival";
-        return [
-          `One versus one battlecard comparing P W against ${rivalName} in ${cat}.`,
-          `P W wins ${document.getElementById('bcPwWins').textContent} chapters, while ${rivalName} leads in ${document.getElementById('bcRivalWins').textContent} chapters.`
-        ];
+        return [`One versus one battlecard comparing P W against ${rivalName} in ${cat}. P W wins ${document.getElementById('bcPwWins').textContent} chapters, while ${rivalName} leads in ${document.getElementById('bcRivalWins').textContent} chapters.`];
       }
       if (tabKey === 'upcoming') {
         const topNew = (currentData.upcoming_players || [])[0];
-        if (topNew) {
-          return [
-            `Upcoming New Players Radar for ${cat}.`,
-            `The fastest rising untracked channel is ${topNew.channel}, with ${topNew.latest_share.toFixed(2)} percent India share.`
-          ];
-        }
-        return [`Upcoming New Players Radar for ${cat}. No major breakouts detected right now.`];
+        return topNew
+          ? [`Upcoming New Players Radar for ${cat}. The fastest rising untracked channel is ${topNew.channel}, with ${topNew.latest_share.toFixed(2)} percent India share.`]
+          : [`Upcoming New Players Radar for ${cat}. No major breakouts detected right now.`];
       }
-      if (tabKey === 'progress') {
-        return [
-          `Four-Period Progress Matrix for ${cat}.`,
-          `Compare five consecutive periods side by side across Channels, Subjects, and Chapters to spot sustained momentum.`
-        ];
-      }
+      if (tabKey === 'progress') return [`Four-Period Progress Matrix for ${cat}. Compare five consecutive periods side by side across Channels, Subjects, and Chapters.`];
       if (tabKey === 'subjects') {
         const topGap = currentData.chapters[0];
-        const lines = [`Subject and Chapter Gaps for ${cat}.`];
-        if (topGap) {
-          lines.push(`The largest chapter gap is ${topGap.chapter} in ${topGap.subject}, where ${topGap.top_competitor} leads by ${topGap.gap.toFixed(1)} percentage points.`);
-        }
-        return lines;
+        return topGap
+          ? [`Subject and Chapter Gaps for ${cat}. The largest chapter gap is ${topGap.chapter} in ${topGap.subject}, where ${topGap.top_competitor} leads by ${topGap.gap.toFixed(1)} percentage points.`]
+          : [`Subject and Chapter Gaps for ${cat}.`];
       }
       if (tabKey === 'movement') {
         const losingCount = currentData.movement.filter(m => m.movement_type === 'Losing').length;
-        return [
-          `Weekly Movement and Action Plan for ${cat}.`,
-          `There are ${losingCount} chapters losing share week over week. Tap Copy Brief on any row to assign content uploads.`
-        ];
+        return [`Weekly Movement and Action Plan for ${cat}. There are ${losingCount} chapters losing share week over week.`];
       }
       return [`Executive report for ${cat}.`];
     }
@@ -1117,10 +1335,7 @@
         return;
       }
       const nextChunk = sanitizeSpeechText(speechQueue.shift());
-      if (!nextChunk) {
-        speakNextInQueue();
-        return;
-      }
+      if (!nextChunk) { speakNextInQueue(); return; }
 
       const utterance = new SpeechSynthesisUtterance(nextChunk);
       if (preferredUkMaleVoice) {
@@ -1133,26 +1348,14 @@
       const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
       utterance.rate = isMobile ? 1.05 : 1.20;
       utterance.pitch = 1.0;
-
-      utterance.onend = () => {
-        if (isSpeakingQueue) speakNextInQueue();
-      };
-      utterance.onerror = () => {
-        stopVoiceBrief();
-      };
-
+      utterance.onend = () => { if (isSpeakingQueue) speakNextInQueue(); };
+      utterance.onerror = () => stopVoiceBrief();
       window.speechSynthesis.speak(utterance);
     }
 
     function toggleVoiceBrief(tabKey, btnEl) {
-      if (!('speechSynthesis' in window)) {
-        alert("Voice playback is not supported on this device browser.");
-        return;
-      }
-      if (activeVoiceBtn === btnEl) {
-        stopVoiceBrief();
-        return;
-      }
+      if (!('speechSynthesis' in window)) { alert("Voice playback is not supported on this device browser."); return; }
+      if (activeVoiceBtn === btnEl) { stopVoiceBrief(); return; }
       stopVoiceBrief();
       loadUkMaleVoice();
       window.speechSynthesis.resume();
@@ -1171,14 +1374,7 @@
     // ============================================================
     let verticalGroups = {};
     let activeVerticalName = "";
-    const verticalOrder = [
-      "Foundation & Boards",
-      "Engineering",
-      "Medical",
-      "Govt Exams",
-      "Commerce, Law & PG",
-      "Skills & Other Exams"
-    ];
+    const verticalOrder = ["Foundation & Boards", "Engineering", "Medical", "Govt Exams", "Commerce, Law & PG", "Skills & Other Exams"];
 
     function inferVerticalClientSide(catName) {
       const c = String(catName || '').toUpperCase();
@@ -1199,18 +1395,10 @@
       });
 
       const availableVerticals = verticalOrder.filter(v => verticalGroups[v] && verticalGroups[v].length > 0);
-      Object.keys(verticalGroups).forEach(v => {
-        if (!availableVerticals.includes(v)) availableVerticals.push(v);
-      });
+      Object.keys(verticalGroups).forEach(v => { if (!availableVerticals.includes(v)) availableVerticals.push(v); });
+      if (!activeVerticalName || !verticalGroups[activeVerticalName]) activeVerticalName = availableVerticals[0] || "Govt Exams";
 
-      if (!activeVerticalName || !verticalGroups[activeVerticalName]) {
-        activeVerticalName = availableVerticals[0] || "Govt Exams";
-      }
-
-      const desktopList = document.getElementById('desktopVerticalList');
-      const mobilePills = document.getElementById('mobileVerticalPills');
-
-      desktopList.innerHTML = availableVerticals.map(v => `
+      document.getElementById('desktopVerticalList').innerHTML = availableVerticals.map(v => `
         <button type="button"
           class="vertical-item w-full text-left px-3 py-2 rounded-xl text-xs font-semibold flex items-center justify-between transition cursor-pointer ${v === activeVerticalName ? 'active' : 'text-slate-700 hover:bg-slate-200/70'}"
           onmouseenter="selectVerticalGroup('${v.replace(/'/g, "\\'")}')"
@@ -1220,7 +1408,7 @@
         </button>
       `).join('');
 
-      mobilePills.innerHTML = availableVerticals.map(v => `
+      document.getElementById('mobileVerticalPills').innerHTML = availableVerticals.map(v => `
         <button type="button"
           class="vertical-item px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition cursor-pointer ${v === activeVerticalName ? 'active' : 'bg-white text-slate-700 border border-slate-200'}"
           onclick="selectVerticalGroup('${v.replace(/'/g, "\\'")}')">
@@ -1233,10 +1421,7 @@
 
     function selectVerticalGroup(vName) {
       activeVerticalName = vName;
-      document.querySelectorAll('.vertical-item').forEach(el => {
-        const isMatch = el.textContent.trim().startsWith(vName);
-        el.classList.toggle('active', isMatch);
-      });
+      document.querySelectorAll('.vertical-item').forEach(el => el.classList.toggle('active', el.textContent.trim().startsWith(vName)));
       renderSubCategoryItems();
     }
 
@@ -1244,14 +1429,12 @@
       const items = verticalGroups[activeVerticalName] || [];
       const q = (document.getElementById('catMenuSearch').value || '').toLowerCase();
       document.getElementById('activeVerticalHeading').textContent = activeVerticalName;
-
       const filtered = items.filter(it => !q || it.name.toLowerCase().includes(q));
       const container = document.getElementById('subCategoryList');
       if (!filtered.length) {
         container.innerHTML = `<div class="text-xs text-slate-400 py-6 text-center">No exams match filter</div>`;
         return;
       }
-
       container.innerHTML = filtered.map(it => {
         const isSelected = currentData && currentData.category === it.name;
         return `
@@ -1270,17 +1453,11 @@
       e.stopPropagation();
       const menu = document.getElementById('categoryMenuPopover');
       const btn = document.getElementById('categoryTriggerBtn');
-      const isHidden = menu.classList.contains('hidden');
-      if (!isHidden) {
-        menu.classList.add('hidden');
-        return;
-      }
+      if (!menu.classList.contains('hidden')) { menu.classList.add('hidden'); return; }
       const rect = btn.getBoundingClientRect();
       menu.classList.remove('hidden');
       let left = rect.left;
-      if (left + menu.offsetWidth > window.innerWidth - 12) {
-        left = Math.max(12, window.innerWidth - menu.offsetWidth - 12);
-      }
+      if (left + menu.offsetWidth > window.innerWidth - 12) left = Math.max(12, window.innerWidth - menu.offsetWidth - 12);
       menu.style.top = `${rect.bottom + 8}px`;
       menu.style.left = `${left}px`;
     }
@@ -1290,108 +1467,42 @@
       document.getElementById('activeVerticalBadge').textContent = verticalName;
       document.getElementById('activeCategoryLabel').textContent = name;
       await loadCategory(slug);
+      if (document.getElementById('tab-summary').classList.contains('hidden') &&
+          document.getElementById('tab-hod_rollup').classList.contains('hidden') &&
+          document.getElementById('tab-admin_audit').classList.contains('hidden')) {
+        return;
+      }
+      switchToTopBucket('summary');
     }
 
     // ============================================================
     // 'i' EXPLAINER POPOVERS
     // ============================================================
     const INFO_GUIDES = {
-      kpi_pw_comp: {
-        title: "PW Share (Tracked Competitor Set)",
-        what: "Combined views of PW channels divided by total views of PW + tracked competitors.",
-        how: "Direct head-to-head benchmark against named EdTech rivals."
-      },
-      kpi_pw_in: {
-        title: "PW True Share (All India Universe)",
-        what: "PW's share of views across ALL YouTube channels ranking in India for your category keywords.",
-        how: "Shows true macro share including independent educators and news channels."
-      },
-      kpi_pw_views: {
-        title: "PW Period Views & Active Videos",
-        what: "Total views captured by PW channels in the selected period and active ranking video count.",
-        how: "Tracks raw audience reach alongside percentage share."
-      },
-      kpi_critical_gaps: {
-        title: "Critical Chapter Gaps (<5% Share)",
-        what: "Chapters where PW holds less than 5% view share.",
-        how: "Content blind spots requiring new uploads."
-      },
-      kpi_opportunities: {
-        title: "Expansion Opportunities (<15% Share)",
-        what: "Chapters where PW holds under 15% share and trails the leader.",
-        how: "Prime targets for SEO title/thumbnail upgrades and revision videos."
-      },
-      kpi_upcoming: {
-        title: "Upcoming New Players Radar",
-        what: "Count of untracked India channels rapidly gaining share.",
-        how: "Monitor in Deep-Dive Cuts → Upcoming Players."
-      },
-      pulse_pw_portfolio: {
-        title: "PW Channel Portfolio Breakdown",
-        what: "Lists every PW channel mapped in the Competition tab for this category.",
-        how: "Reveals which PW sub-channel carries the category and its upload efficiency."
-      },
-      chart_trajectory: {
-        title: "Multi-Period Share Trajectory",
-        what: "8-period share % trend for PW (solid lines) vs competitors (dashed lines).",
-        how: "Spot crossing lines to catch competitor surges early."
-      },
-      chart_donut: {
-        title: "India Market Share Split",
-        what: "Splits 100% of India search views into PW, Tracked Comps, and Rest of India.",
-        how: "Shows how much attention sits outside major EdTech brands."
-      },
-      brief_chart_subj: {
-        title: "Subject Health Scorecard",
-        what: "Shows PW's current share % across every subject in the category.",
-        how: "Subjects under 20% need immediate faculty/content allocation."
-      },
-      chart_delta: {
-        title: "Cumulative Share Progress (pp)",
-        what: "Net percentage-point share gained or lost over your selected window.",
-        how: "Indigo = PW channels; Slate = Competitors."
-      },
-      chart_seo_scatter: {
-        title: "SEO Footprint vs Search Rank (15d)",
-        what: "Keyword appearance frequency (X-axis) vs average YouTube search page rank (Y-axis).",
-        how: "Top-right = Page 1 search dominance."
-      },
-      brief_standing: {
-        title: "Market Standing Summary",
-        what: "Summarizes PW's total share of voice against tracked rivals and across all of YouTube India.",
-        how: "Tells leadership in 5 seconds whether PW is growing or losing share overall."
-      },
-      brief_efficiency: {
-        title: "Content Efficiency Verdict",
-        what: "Compares views generated per uploaded video vs the category's most efficient rival.",
-        how: "Identifies whether rivals win via viral lectures (fewer videos, high views) or upload flooding."
-      },
-      brief_opportunity: {
-        title: "#1 Growth Opportunity",
-        what: "Highlights the highest-demand syllabus chapter where PW has under 15% share.",
-        how: "Highest-ROI topic to commission a flagship one-shot or PYQ series immediately."
-      },
-      brief_threat: {
-        title: "Immediate Watch Alert",
-        what: "Identifies the chapter or subject with the steepest recent share drop or strongest rival lead.",
-        how: "Review the competitor's reference video on this topic and deploy a counter-upload."
-      },
-      chart_efficiency: {
-        title: "Upload Volume vs. Views per Video",
-        what: "Plots active video count (X-axis) against average views generated per video (Y-axis).",
-        how: "Upper-left = High Efficiency (fewer videos, high views each)."
-      }
+      kpi_pw_comp: { title: "PW Share (Tracked Competitor Set)", what: "Combined views of PW channels divided by total views of PW + tracked competitors.", how: "Direct head-to-head benchmark against named EdTech rivals." },
+      kpi_pw_in: { title: "PW True Share (All India Universe)", what: "PW's share of views across ALL YouTube channels ranking in India for your category keywords.", how: "Shows true macro share including independent educators and news channels." },
+      kpi_pw_views: { title: "PW Period Views & Active Videos", what: "Total views captured by PW channels in the selected period and active ranking video count.", how: "Tracks raw audience reach alongside percentage share." },
+      kpi_critical_gaps: { title: "Critical Chapter Gaps (<5% Share)", what: "Chapters where PW holds less than 5% view share.", how: "Content blind spots requiring new uploads." },
+      kpi_opportunities: { title: "Expansion Opportunities (<15% Share)", what: "Chapters where PW holds under 15% share and trails the leader.", how: "Prime targets for SEO title/thumbnail upgrades and revision videos." },
+      kpi_upcoming: { title: "Upcoming New Players Radar", what: "Count of untracked India channels rapidly gaining share.", how: "Monitor in Deep-Dive Cuts → Upcoming Players." },
+      pulse_pw_portfolio: { title: "PW Channel Portfolio Breakdown", what: "Lists every PW channel mapped in the Competition tab for this category.", how: "Reveals which PW sub-channel carries the category and its upload efficiency." },
+      chart_trajectory: { title: "Multi-Period Share Trajectory", what: "8-period share % trend for PW (solid lines) vs competitors (dashed lines).", how: "Spot crossing lines to catch competitor surges early." },
+      chart_donut: { title: "India Market Share Split", what: "Splits 100% of India search views into PW, Tracked Comps, and Rest of India.", how: "Shows how much attention sits outside major EdTech brands." },
+      brief_chart_subj: { title: "Subject Health Scorecard", what: "Shows PW's current share % across every subject in the category.", how: "Subjects under 20% need immediate faculty/content allocation." },
+      chart_delta: { title: "Cumulative Share Progress (pp)", what: "Net percentage-point share gained or lost over your selected window.", how: "Indigo = PW channels; Slate = Competitors." },
+      chart_seo_scatter: { title: "SEO Footprint vs Search Rank (15d)", what: "Keyword appearance frequency (X-axis) vs average YouTube search page rank (Y-axis).", how: "Top-right = Page 1 search dominance." },
+      brief_standing: { title: "Market Standing Summary", what: "Summarizes PW's total share of voice against tracked rivals and across all of YouTube India.", how: "Tells leadership in 5 seconds whether PW is growing or losing share overall." },
+      brief_efficiency: { title: "Content Efficiency Verdict", what: "Compares views generated per uploaded video vs the category's most efficient rival.", how: "Identifies whether rivals win via viral lectures (fewer videos, high views) or upload flooding." },
+      brief_opportunity: { title: "#1 Growth Opportunity", what: "Highlights the highest-demand syllabus chapter where PW has under 15% share.", how: "Highest-ROI topic to commission a flagship one-shot or PYQ series immediately." },
+      brief_threat: { title: "Immediate Watch Alert", what: "Identifies the chapter or subject with the steepest recent share drop or strongest rival lead.", how: "Review the competitor's reference video on this topic and deploy a counter-upload." },
+      chart_efficiency: { title: "Upload Volume vs. Views per Video", what: "Plots active video count (X-axis) against average views generated per video (Y-axis).", how: "Upper-left = High Efficiency (fewer videos, high views each)." }
     };
 
     const popoverEl = document.getElementById('infoPopover');
     let pinnedInfoBtn = null;
 
     function showInfoPopover(btnEl, key) {
-      const guide = INFO_GUIDES[key] || {
-        title: "Watchtower Metric",
-        what: "Tracks YouTube search view share and competitive movement from your pipeline.",
-        how: "Tap column headers to sort and export CSV cuts."
-      };
+      const guide = INFO_GUIDES[key] || { title: "Watchtower Metric", what: "Tracks YouTube search view share and competitive movement.", how: "Tap column headers to sort and export CSV cuts." };
       document.getElementById('infoPopoverTitle').textContent = guide.title;
       document.getElementById('infoPopoverWhat').textContent = guide.what;
       document.getElementById('infoPopoverHow').textContent = guide.how;
@@ -1399,31 +1510,23 @@
       popoverEl.classList.remove('hidden');
       const rect = btnEl.getBoundingClientRect();
       const popRect = popoverEl.getBoundingClientRect();
-
       let top = rect.bottom + 8;
       let left = rect.left - (popRect.width / 2) + (rect.width / 2);
       if (left < 12) left = 12;
       if (left + popRect.width > window.innerWidth - 12) left = window.innerWidth - popRect.width - 12;
       if (top + popRect.height > window.innerHeight - 12) top = Math.max(12, rect.top - popRect.height - 8);
-
       popoverEl.style.top = `${top}px`;
       popoverEl.style.left = `${left}px`;
     }
 
-    function hideInfoPopover() {
-      popoverEl.classList.add('hidden');
-      pinnedInfoBtn = null;
-    }
+    function hideInfoPopover() { popoverEl.classList.add('hidden'); pinnedInfoBtn = null; }
 
     document.addEventListener('click', (e) => {
       const btn = e.target.closest('.info-btn');
       if (btn) {
         e.stopPropagation();
         if (pinnedInfoBtn === btn) hideInfoPopover();
-        else {
-          pinnedInfoBtn = btn;
-          showInfoPopover(btn, btn.getAttribute('data-info'));
-        }
+        else { pinnedInfoBtn = btn; showInfoPopover(btn, btn.getAttribute('data-info')); }
         return;
       }
       if (!e.target.closest('#infoPopover')) hideInfoPopover();
@@ -1432,15 +1535,14 @@
       }
     });
 
-    function toggleGuideMode() {
-      document.body.classList.toggle('guide-mode');
-    }
+    function toggleGuideMode() { document.body.classList.toggle('guide-mode'); }
 
     // ============================================================
     // NAVIGATION & TABLE SORTING
     // ============================================================
     const categoryCache = {};
     let manifestData = null;
+    let healthAuditData = { headers: [], rows: [] };
     let currentData = null;
     let selectedPeriod = null;
     let horizonMode = '4p';
@@ -1453,7 +1555,8 @@
       upcoming: { col: 'delta_4p', dir: 'desc' },
       progress: { col: 'delta_4p', dir: 'desc' },
       chapters: { col: 'gap', dir: 'desc' },
-      movement: { col: 'wow_change', dir: 'asc' }
+      movement: { col: 'wow_change', dir: 'asc' },
+      hod: { col: 'pw_share_limited', dir: 'desc' }
     };
 
     function sortTable(tableKey, col) {
@@ -1461,7 +1564,7 @@
       if (st.col === col) st.dir = st.dir === 'asc' ? 'desc' : 'asc';
       else {
         st.col = col;
-        st.dir = typeof col === 'string' && ['channel', 'subject', 'chapter', 'top_competitor', 'quadrant', 'name'].includes(col) ? 'asc' : 'desc';
+        st.dir = typeof col === 'string' && ['channel', 'subject', 'chapter', 'top_competitor', 'quadrant', 'name', 'vertical', 'top_rival'].includes(col) ? 'asc' : 'desc';
       }
       if (tableKey === 'brief') renderSummaryReport();
       if (tableKey === 'channels') renderChannelTable();
@@ -1470,6 +1573,7 @@
       if (tableKey === 'progress') renderProgressTab();
       if (tableKey === 'chapters') renderChapterTable();
       if (tableKey === 'movement') renderMovementTable();
+      if (tableKey === 'hod') renderHodRollupTab();
     }
 
     function applySort(arr, tableKey) {
@@ -1483,12 +1587,23 @@
       });
     }
 
-    function switchToSummary() {
+    function switchToTopBucket(bucketName) {
       stopVoiceBrief();
-      document.querySelectorAll('.bucket-btn').forEach(b => b.classList.toggle('active', b.dataset.bucket === 'summary'));
-      document.getElementById('subtabContainer').classList.add('hidden');
+      document.querySelectorAll('.bucket-btn').forEach(b => b.classList.toggle('active', b.dataset.bucket === bucketName));
+      document.getElementById('subtabContainer').classList.toggle('hidden', bucketName !== 'deepdive');
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
-      document.getElementById('tab-summary').classList.remove('hidden');
+
+      if (bucketName === 'summary') document.getElementById('tab-summary').classList.remove('hidden');
+      else if (bucketName === 'hod_rollup') {
+        document.getElementById('tab-hod_rollup').classList.remove('hidden');
+        renderHodRollupTab();
+      } else if (bucketName === 'admin_audit') {
+        document.getElementById('tab-admin_audit').classList.remove('hidden');
+        renderAdminHealthAuditTab();
+      } else {
+        switchToDeepDive('channels');
+        return;
+      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -1504,10 +1619,7 @@
     }
 
     document.querySelectorAll('.bucket-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        if (btn.dataset.bucket === 'summary') switchToSummary();
-        else switchToDeepDive('channels');
-      });
+      btn.addEventListener('click', () => switchToTopBucket(btn.dataset.bucket));
     });
 
     document.querySelectorAll('.subtab-btn').forEach(btn => {
@@ -1517,11 +1629,27 @@
     // ============================================================
     // DATA INITIALIZATION
     // ============================================================
+    let isAppInitialized = false;
     async function initApp() {
+      if (isAppInitialized) return;
+      isAppInitialized = true;
       try {
         const res = await fetch(`data/manifest.json?v=${Date.now()}`);
         manifestData = await res.json();
         document.getElementById('footerTimestamp').textContent = `Last Synced: ${manifestData.generated_at}`;
+
+        // Populate HOD Vertical Filter
+        const hodVertSelect = document.getElementById('hodVerticalFilter');
+        const verts = [...new Set((manifestData.categories || []).map(c => c.vertical || inferVerticalClientSide(c.name)))].sort();
+        hodVertSelect.innerHTML = '<option value="ALL">All PW Verticals</option>' + verts.map(v => `<option value="${v}">${v}</option>`).join('');
+
+        // Pre-fetch Health Audit JSON for Admin
+        if (currentUserRole === 'ADMIN') {
+          try {
+            const auditRes = await fetch(`data/health_audit.json?v=${Date.now()}`);
+            if (auditRes.ok) healthAuditData = await auditRes.json();
+          } catch (e) { console.warn('Health audit file not found:', e); }
+        }
 
         buildCascadingCategoryMenu(manifestData.categories || []);
         if (manifestData.categories.length > 0) {
@@ -1585,6 +1713,10 @@
     ['movementTypeSelect', 'movementChannelSelect', 'movementSearchInput'].forEach(id =>
       document.getElementById(id).addEventListener('input', renderMovementTable)
     );
+    ['hodVerticalFilter', 'hodStatusFilter', 'hodSearchInput'].forEach(id =>
+      document.getElementById(id).addEventListener('input', renderHodRollupTab)
+    );
+    document.getElementById('auditSearchInput').addEventListener('input', renderAdminHealthAuditTab);
 
     function formatDelta(val) {
       if (val > 0) return `<span class="text-emerald-600 font-bold">+${val.toFixed(2)}pp</span>`;
@@ -1599,9 +1731,7 @@
     }
 
     function getChannelShareForSelectedPeriod(chObj) {
-      if (selectedPeriod && chObj.period_shares && chObj.period_shares[selectedPeriod] !== undefined) {
-        return chObj.period_shares[selectedPeriod];
-      }
+      if (selectedPeriod && chObj.period_shares && chObj.period_shares[selectedPeriod] !== undefined) return chObj.period_shares[selectedPeriod];
       return chObj.latest_share;
     }
 
@@ -1650,13 +1780,152 @@
       renderMovementTable();
     }
 
+    // ==================== HOD & ADMIN: ALL CATEGORIES SHARE ROLLUP ====================
+    function getFilteredHodRows() {
+      const cats = (manifestData && manifestData.categories) ? manifestData.categories : [];
+      const vFilter = document.getElementById('hodVerticalFilter').value;
+      const stFilter = document.getElementById('hodStatusFilter').value;
+      const q = document.getElementById('hodSearchInput').value.toLowerCase();
+
+      const enriched = cats.map(c => ({
+        name: c.name,
+        slug: c.slug,
+        vertical: c.vertical || inferVerticalClientSide(c.name),
+        pw_share_limited: c.pw_share_limited ?? 0,
+        pw_delta_4p: c.pw_delta_4p ?? 0,
+        pw_share_overall: c.pw_share_overall ?? 0,
+        pw_views: c.pw_views ?? 0,
+        top_rival: c.top_rival || '—',
+        top_rival_share: c.top_rival_share ?? 0,
+        weak_chapters: c.weak_chapters ?? 0,
+        status: c.status || 'GROWING'
+      })).filter(r => {
+        if (vFilter !== 'ALL' && r.vertical !== vFilter) return false;
+        if (stFilter !== 'ALL' && r.status !== stFilter) return false;
+        if (q && !r.name.toLowerCase().includes(q) && !r.vertical.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      return applySort(enriched, 'hod');
+    }
+
+    function renderHodRollupTab() {
+      const rows = getFilteredHodRows();
+      document.getElementById('hodTotalCats').textContent = rows.length;
+      const avgComp = rows.length ? (rows.reduce((a, r) => a + r.pw_share_limited, 0) / rows.length) : 0;
+      document.getElementById('hodAvgCompShare').textContent = `${avgComp.toFixed(1)}%`;
+      document.getElementById('hodGainingCount').textContent = rows.filter(r => r.pw_delta_4p > 0).length;
+      document.getElementById('hodTotalGaps').textContent = rows.reduce((a, r) => a + r.weak_chapters, 0);
+
+      if (charts.hodRollup) charts.hodRollup.destroy();
+      const topChartRows = rows.slice(0, 20);
+      charts.hodRollup = new Chart(document.getElementById('hodRollupChart'), {
+        type: 'bar',
+        data: {
+          labels: topChartRows.map(r => r.name),
+          datasets: [
+            { label: 'PW Comp Set Share %', data: topChartRows.map(r => r.pw_share_limited), backgroundColor: '#5A4BDA', borderRadius: 6 },
+            { label: 'PW All-India Share %', data: topChartRows.map(r => r.pw_share_overall), backgroundColor: '#1D1D1F', borderRadius: 6 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: 'top' } },
+          scales: { y: { beginAtZero: true, max: 100 } }
+        }
+      });
+
+      const tbody = document.getElementById('hodRollupTableBody');
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="9" class="px-4 py-8 text-center text-slate-400">No categories match current filters</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map(r => `
+        <tr class="hover:bg-slate-50/80 transition">
+          <td class="px-4 py-3 text-xs font-bold text-[#5A4BDA] whitespace-nowrap">${r.vertical}</td>
+          <td class="px-4 py-3 font-bold text-[#1D1D1F] whitespace-nowrap">${r.name}</td>
+          <td class="px-4 py-3 text-right font-extrabold text-[#1D1D1F]">${r.pw_share_limited.toFixed(1)}%</td>
+          <td class="px-4 py-3 text-right whitespace-nowrap">${formatDelta(r.pw_delta_4p)}</td>
+          <td class="px-4 py-3 text-right font-semibold text-slate-700">${r.pw_share_overall.toFixed(1)}%</td>
+          <td class="px-4 py-3 text-right text-slate-600">${r.pw_views.toLocaleString()}</td>
+          <td class="px-4 py-3 text-slate-600 whitespace-nowrap">${r.top_rival} (${r.top_rival_share.toFixed(1)}%)</td>
+          <td class="px-4 py-3 text-right font-bold text-rose-600">${r.weak_chapters}</td>
+          <td class="px-4 py-3 text-center whitespace-nowrap">
+            <button onclick="openCategoryFromRollup('${r.slug}', '${r.name.replace(/'/g, "\\'")}', '${r.vertical.replace(/'/g, "\\'")}')" class="px-3 py-1 rounded-full bg-[#EEF0FF] hover:bg-[#5A4BDA] text-[#5A4BDA] hover:text-white text-xs font-bold transition cursor-pointer">Open Report</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    async function openCategoryFromRollup(slug, name, verticalName) {
+      await chooseCategoryFromMenu(slug, name, verticalName);
+      switchToTopBucket('summary');
+    }
+
+    function exportHodRollupCSV() {
+      const rows = getFilteredHodRows();
+      downloadCSV(`PW_All_Categories_Market_Share_Rollup.csv`,
+        ['Vertical', 'Category', 'PW Comp Share %', '4P Delta', 'PW All-IN Share %', 'PW Views', 'Top Rival', 'Top Rival Share %', 'Critical Gaps'],
+        rows.map(r => [r.vertical, r.name, r.pw_share_limited, r.pw_delta_4p, r.pw_share_overall, r.pw_views, r.top_rival, r.top_rival_share, r.weak_chapters])
+      );
+    }
+
+    // ==================== ADMIN ONLY: WATCHTOWER HEALTH AUDIT ====================
+    function renderAdminHealthAuditTab() {
+      const headers = healthAuditData.headers || [];
+      const allRows = healthAuditData.rows || [];
+      const q = (document.getElementById('auditSearchInput').value || '').toLowerCase();
+
+      const filtered = allRows.filter(row => {
+        if (!q) return true;
+        return Object.values(row).some(v => String(v).toLowerCase().includes(q));
+      });
+
+      document.getElementById('auditRowCount').textContent = filtered.length;
+      const thead = document.getElementById('healthAuditTableHead');
+      const tbody = document.getElementById('healthAuditTableBody');
+
+      if (!headers.length) {
+        thead.innerHTML = '';
+        tbody.innerHTML = `<tr><td class="px-4 py-8 text-center text-slate-400">No rows found in 'Watchtower Health Audit' worksheet.</td></tr>`;
+        return;
+      }
+
+      thead.innerHTML = `<tr>${headers.map(h => `<th class="px-4 py-3 text-left font-semibold whitespace-nowrap">${h}</th>`).join('')}</tr>`;
+      tbody.innerHTML = filtered.length
+        ? filtered.map(row => `
+            <tr class="hover:bg-slate-50/80 transition">
+              ${headers.map(h => {
+                const val = String(row[h] ?? '');
+                const upper = val.toUpperCase();
+                if (['OK', 'SUCCESS', 'HEALTHY', 'PASS', 'DONE'].includes(upper)) {
+                  return `<td class="px-4 py-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">${val}</span></td>`;
+                }
+                if (['ERROR', 'FAILED', 'FAIL', 'STALE', 'CRITICAL'].includes(upper)) {
+                  return `<td class="px-4 py-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-50 text-rose-700 border border-rose-200">${val}</span></td>`;
+                }
+                return `<td class="px-4 py-3 text-slate-700">${val}</td>`;
+              }).join('')}
+            </tr>
+          `).join('')
+        : `<tr><td colspan="${headers.length}" class="px-4 py-8 text-center text-slate-400">No audit records match search query</td></tr>`;
+    }
+
+    function exportHealthAuditCSV() {
+      const headers = healthAuditData.headers || [];
+      const rows = healthAuditData.rows || [];
+      if (!headers.length) return;
+      downloadCSV(`Watchtower_Health_Audit.csv`, headers, rows.map(r => headers.map(h => r[h] ?? '')));
+    }
+
     // ==================== UNIFIED EXECUTIVE SUMMARY ====================
     function renderSummaryReport() {
       const data = currentData;
       const pwChannels = data.channels_limited.filter(c => c.is_pw);
       const compChannels = data.channels_limited.filter(c => !c.is_pw);
 
-      // Zone 01: Scoreboard KPIs + PW Portfolio
       const pwShare = pwChannels.reduce((a, c) => a + getChannelShareForSelectedPeriod(c), 0);
       const pwDelta = pwChannels.reduce((a, c) => a + getChannelHorizonDelta(c), 0);
       const pwDelta4p = pwChannels.reduce((a, c) => a + c.delta_4p, 0);
@@ -1698,8 +1967,7 @@
       document.getElementById('deltaChartTitle').textContent =
         horizonMode === '4p' ? '4-Period Share Progress (pp)' : '1-Period Share Shift (pp)';
 
-      const badge = document.getElementById('kpiStatusBadge');
-      badge.textContent = status;
+      document.getElementById('kpiStatusBadge').textContent = status;
 
       const pwPortBody = document.getElementById('pulsePwPortfolioBody');
       pwPortBody.innerHTML = pwChannels.length
@@ -1725,7 +1993,6 @@
           }).join('')
         : `<tr><td colspan="8" class="px-4 py-4 text-center text-slate-400">No PW channels configured</td></tr>`;
 
-      // Zone 03: Plain-English Takeaways (Below Charts)
       document.getElementById('briefStandingHeadline').textContent =
         `PW holds ${pwShare.toFixed(1)}% Comp Share (${pwDelta4p >= 0 ? '+' : ''}${pwDelta4p.toFixed(1)}pp over 4P)`;
       document.getElementById('briefStandingBody').textContent =
@@ -1751,8 +2018,7 @@
       const mustWinChaps = [...data.chapters].filter(c => c.pw_share < 15).sort((a, b) => (b.opp_score || 0) - (a.opp_score || 0));
       const topOpp = mustWinChaps[0] || data.chapters[0];
       if (topOpp) {
-        document.getElementById('briefOppHeadline').textContent =
-          `Target "${topOpp.chapter}" (${topOpp.subject})`;
+        document.getElementById('briefOppHeadline').textContent = `Target "${topOpp.chapter}" (${topOpp.subject})`;
         document.getElementById('briefOppBody').textContent =
           `High student demand (${topOpp.total_views.toLocaleString()} views), but PW holds only ${topOpp.pw_share.toFixed(1)}% share vs ${topOpp.top_competitor}'s ${topOpp.top_comp_share.toFixed(1)}%.`;
       }
@@ -1760,18 +2026,15 @@
       const losingMoves = [...data.movement].filter(m => m.wow_change < 0).sort((a, b) => a.wow_change - b.wow_change);
       const worstMove = losingMoves[0];
       if (worstMove) {
-        document.getElementById('briefThreatHeadline').textContent =
-          `Share drop in "${worstMove.chapter}" (${worstMove.wow_change.toFixed(1)}pp WoW)`;
+        document.getElementById('briefThreatHeadline').textContent = `Share drop in "${worstMove.chapter}" (${worstMove.wow_change.toFixed(1)}pp WoW)`;
         document.getElementById('briefThreatBody').textContent =
           `${worstMove.channel} slipped to ${worstMove.current_share.toFixed(1)}% in ${worstMove.subject}. Deploy fresh uploads using suggested SEO keywords.`;
       } else {
-        document.getElementById('briefThreatHeadline').textContent =
-          `${data.kpis.emerging_count} untracked channels rising in India`;
+        document.getElementById('briefThreatHeadline').textContent = `${data.kpis.emerging_count} untracked channels rising in India`;
         document.getElementById('briefThreatBody').textContent =
           `No major weekly chapter drops detected, while ${data.kpis.emerging_count} new creators are gaining search share in India.`;
       }
 
-      // Zone 04: Top 8 Must-Win Table
       const top8 = applySort(mustWinChaps.slice(0, 12), 'brief').slice(0, 8);
       const tbody = document.getElementById('briefActionTableBody');
       tbody.innerHTML = top8.map(r => `
@@ -1794,11 +2057,9 @@
       const isStacked = trendCut === 'pw_stacked';
       let selectedTrendChannels = [];
 
-      if (trendCut === 'pw_only' || isStacked) {
-        selectedTrendChannels = data.channels_limited.filter(c => c.is_pw);
-      } else if (trendCut === 'all_top') {
-        selectedTrendChannels = data.channels_limited.slice(0, 8);
-      } else {
+      if (trendCut === 'pw_only' || isStacked) selectedTrendChannels = data.channels_limited.filter(c => c.is_pw);
+      else if (trendCut === 'all_top') selectedTrendChannels = data.channels_limited.slice(0, 8);
+      else {
         const pws = data.channels_limited.filter(c => c.is_pw);
         const topComps = data.channels_limited.filter(c => !c.is_pw).slice(0, 3);
         selectedTrendChannels = [...pws, ...topComps];
@@ -1900,18 +2161,8 @@
         type: 'scatter',
         data: {
           datasets: [
-            {
-              label: 'PW',
-              data: seoChannels.filter(c => c.is_pw).map(c => ({ x: c.avg_occurrence, y: c.avg_ranking, label: c.channel })),
-              backgroundColor: '#5A4BDA',
-              pointRadius: 6
-            },
-            {
-              label: 'Rivals',
-              data: seoChannels.filter(c => !c.is_pw).map(c => ({ x: c.avg_occurrence, y: c.avg_ranking, label: c.channel })),
-              backgroundColor: '#64748B',
-              pointRadius: 5
-            }
+            { label: 'PW', data: seoChannels.filter(c => c.is_pw).map(c => ({ x: c.avg_occurrence, y: c.avg_ranking, label: c.channel })), backgroundColor: '#5A4BDA', pointRadius: 6 },
+            { label: 'Rivals', data: seoChannels.filter(c => !c.is_pw).map(c => ({ x: c.avg_occurrence, y: c.avg_ranking, label: c.channel })), backgroundColor: '#64748B', pointRadius: 5 }
           ]
         },
         options: {
@@ -1977,41 +2228,21 @@
 
     function renderChannelTable() {
       const rows = getFilteredChannelRows();
-
       if (charts.effScatter) charts.effScatter.destroy();
       const activeForPlot = rows.filter(r => r.display_count > 0 && r.display_vpv > 0).slice(0, 30);
       charts.effScatter = new Chart(document.getElementById('efficiencyScatterChart'), {
         type: 'scatter',
         data: {
           datasets: [
-            {
-              label: 'PW Channels',
-              data: activeForPlot.filter(r => r.is_pw).map(r => ({ x: r.display_count, y: r.display_vpv, label: r.channel, share: r.display_share })),
-              backgroundColor: '#5A4BDA',
-              pointRadius: 7
-            },
-            {
-              label: 'Competitors / Others',
-              data: activeForPlot.filter(r => !r.is_pw).map(r => ({ x: r.display_count, y: r.display_vpv, label: r.channel, share: r.display_share })),
-              backgroundColor: '#1D1D1F',
-              pointRadius: 5
-            }
+            { label: 'PW Channels', data: activeForPlot.filter(r => r.is_pw).map(r => ({ x: r.display_count, y: r.display_vpv, label: r.channel, share: r.display_share })), backgroundColor: '#5A4BDA', pointRadius: 7 },
+            { label: 'Competitors / Others', data: activeForPlot.filter(r => !r.is_pw).map(r => ({ x: r.display_count, y: r.display_vpv, label: r.channel, share: r.display_share })), backgroundColor: '#1D1D1F', pointRadius: 5 }
           ]
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          plugins: {
-            tooltip: {
-              callbacks: {
-                label: ctx => `${ctx.raw.label}: ${ctx.raw.x} videos | ${ctx.raw.y.toLocaleString()} views/vid`
-              }
-            }
-          },
-          scales: {
-            x: { title: { display: true, text: 'Active Videos' } },
-            y: { beginAtZero: true, title: { display: true, text: 'Views / Video' } }
-          }
+          plugins: { tooltip: { callbacks: { label: ctx => `${ctx.raw.label}: ${ctx.raw.x} videos | ${ctx.raw.y.toLocaleString()} views/vid` } } },
+          scales: { x: { title: { display: true, text: 'Active Videos' } }, y: { beginAtZero: true, title: { display: true, text: 'Views / Video' } } }
         }
       });
 
@@ -2029,12 +2260,9 @@
           : '<span class="px-2 py-0.5 text-[10px] font-semibold rounded bg-amber-100 text-amber-800">Upcoming</span>';
 
         const effTag = r.efficiency_tag || '—';
-        const effClass = effTag.includes('High Efficiency')
-          ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-          : effTag.includes('Scale Dominance')
-          ? 'bg-[#EEF0FF] text-[#5A4BDA] border-indigo-200'
-          : effTag.includes('Volume Flood')
-          ? 'bg-amber-50 text-amber-800 border-amber-200'
+        const effClass = effTag.includes('High Efficiency') ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+          : effTag.includes('Scale Dominance') ? 'bg-[#EEF0FF] text-[#5A4BDA] border-indigo-200'
+          : effTag.includes('Volume Flood') ? 'bg-amber-50 text-amber-800 border-amber-200'
           : 'bg-slate-100 text-slate-600 border-slate-200';
 
         return `
@@ -2091,7 +2319,6 @@
       }
 
       document.getElementById('bcRivalColHeader').textContent = `${rivalName} %`;
-
       const pwTotal = data.channels_limited.filter(c => c.is_pw).reduce((a, c) => a + c.latest_share, 0);
       const rivalObj = data.channels_limited.find(c => c.channel === rivalName);
       const rivalTotal = rivalObj ? rivalObj.latest_share : 0;
@@ -2177,12 +2404,7 @@
             pointRadius: 3
           }))
         },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 } } } },
-          scales: { y: { beginAtZero: true } }
-        }
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 } } } }, scales: { y: { beginAtZero: true } } }
       });
 
       if (charts.emerging) charts.emerging.destroy();
@@ -2191,22 +2413,9 @@
         type: 'bar',
         data: {
           labels: top10.map(r => r.channel),
-          datasets: [{
-            label: 'IN Market Share %',
-            data: top10.map(r => r.latest_share),
-            backgroundColor: '#5A4BDA',
-            borderRadius: 6
-          }]
+          datasets: [{ label: 'IN Market Share %', data: top10.map(r => r.latest_share), backgroundColor: '#5A4BDA', borderRadius: 6 }]
         },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: { legend: { display: false } },
-          scales: {
-            x: { ticks: { maxRotation: 35, minRotation: 15, font: { size: 9 } } },
-            y: { beginAtZero: true }
-          }
-        }
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { maxRotation: 35, minRotation: 15, font: { size: 9 } } }, y: { beginAtZero: true } } }
       });
 
       const tbody = document.getElementById('upcomingTableBody');
@@ -2246,35 +2455,11 @@
 
       let items = [];
       if (dim === 'channels') {
-        items = data.channels_limited.map(c => ({
-          name: c.channel,
-          tag: c.is_pw ? 'PW' : 'Competitor',
-          trend: c.trend.slice(-5),
-          latest: c.latest_share,
-          delta_1p: c.delta_1p,
-          delta_4p: c.delta_4p,
-          streak: c.streak
-        }));
+        items = data.channels_limited.map(c => ({ name: c.channel, tag: c.is_pw ? 'PW' : 'Competitor', trend: c.trend.slice(-5), latest: c.latest_share, delta_1p: c.delta_1p, delta_4p: c.delta_4p, streak: c.streak }));
       } else if (dim === 'subjects') {
-        items = Object.entries(data.subject_summary_limited).map(([subj, info]) => ({
-          name: subj,
-          tag: 'PW Subject',
-          trend: (info.pw_trend || []).slice(-5),
-          latest: info.pw_share,
-          delta_1p: info.delta_1p || 0,
-          delta_4p: info.delta_4p || 0,
-          streak: info.streak || 0
-        }));
+        items = Object.entries(data.subject_summary_limited).map(([subj, info]) => ({ name: subj, tag: 'PW Subject', trend: (info.pw_trend || []).slice(-5), latest: info.pw_share, delta_1p: info.delta_1p || 0, delta_4p: info.delta_4p || 0, streak: info.streak || 0 }));
       } else {
-        items = data.chapters.map(ch => ({
-          name: `${ch.chapter} (${ch.subject})`,
-          tag: ch.subject,
-          trend: (ch.pw_trend || []).slice(-5),
-          latest: ch.pw_share,
-          delta_1p: ch.delta_1p || 0,
-          delta_4p: ch.delta_4p || 0,
-          streak: ch.streak || 0
-        }));
+        items = data.chapters.map(ch => ({ name: `${ch.chapter} (${ch.subject})`, tag: ch.subject, trend: (ch.pw_trend || []).slice(-5), latest: ch.pw_share, delta_1p: ch.delta_1p || 0, delta_4p: ch.delta_4p || 0, streak: ch.streak || 0 }));
       }
 
       const filtered = items.filter(r => {
@@ -2302,18 +2487,9 @@
         type: 'bar',
         data: {
           labels: combined.map(r => r.name.slice(0, 24)),
-          datasets: [{
-            label: '4-Period Change (pp)',
-            data: combined.map(r => r.delta_4p),
-            backgroundColor: combined.map(r => r.delta_4p >= 0 ? '#5A4BDA' : '#E11D48'),
-            borderRadius: 6
-          }]
+          datasets: [{ label: '4-Period Change (pp)', data: combined.map(r => r.delta_4p), backgroundColor: combined.map(r => r.delta_4p >= 0 ? '#5A4BDA' : '#E11D48'), borderRadius: 6 }]
         },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: { legend: { display: false } }
-        }
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
       });
 
       const thead = document.getElementById('progressTableHead');
@@ -2337,15 +2513,8 @@
         const paddedTrend = Array(Math.max(0, last5Labels.length - r.trend.length)).fill(0).concat(r.trend);
         return `
         <tr class="hover:bg-slate-50/80 transition">
-          <td class="px-4 py-3 font-semibold text-[#1D1D1F]">
-            <div>${r.name}</div>
-            <span class="text-[10px] font-semibold uppercase text-slate-400">${r.tag}</span>
-          </td>
-          ${paddedTrend.map((v, i) => `
-            <td class="px-3 py-3 text-right whitespace-nowrap ${i === paddedTrend.length - 1 ? 'font-extrabold text-[#1D1D1F] bg-slate-50/70' : 'text-slate-600'}">
-              ${v.toFixed(1)}%
-            </td>
-          `).join('')}
+          <td class="px-4 py-3 font-semibold text-[#1D1D1F]"><div>${r.name}</div><span class="text-[10px] font-semibold uppercase text-slate-400">${r.tag}</span></td>
+          ${paddedTrend.map((v, i) => `<td class="px-3 py-3 text-right whitespace-nowrap ${i === paddedTrend.length - 1 ? 'font-extrabold text-[#1D1D1F] bg-slate-50/70' : 'text-slate-600'}">${v.toFixed(1)}%</td>`).join('')}
           <td class="px-4 py-3 text-right whitespace-nowrap">${formatDelta(r.delta_1p)}</td>
           <td class="px-4 py-3 text-right whitespace-nowrap">${formatDelta(r.delta_4p)}</td>
           <td class="px-4 py-3 text-center whitespace-nowrap">${formatStreakBadge(r.streak)}</td>
@@ -2379,12 +2548,7 @@
             { label: 'Competitor Share %', data: subjKeys.map(k => subjMap[k].comp_share), backgroundColor: '#CBD5E1', borderRadius: 6 }
           ]
         },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: { legend: { position: 'top' } },
-          scales: { y: { beginAtZero: true, max: 100 } }
-        }
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'top' } }, scales: { y: { beginAtZero: true, max: 100 } } }
       });
 
       if (charts.topGaps) charts.topGaps.destroy();
@@ -2393,20 +2557,9 @@
         type: 'bar',
         data: {
           labels: top10Gaps.map(c => c.chapter.slice(0, 20)),
-          datasets: [{
-            label: 'Share Gap %',
-            data: top10Gaps.map(c => c.gap),
-            backgroundColor: '#E11D48',
-            borderRadius: 4
-          }]
+          datasets: [{ label: 'Share Gap %', data: top10Gaps.map(c => c.gap), backgroundColor: '#E11D48', borderRadius: 4 }]
         },
-        options: {
-          indexAxis: 'y',
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: { legend: { display: false } },
-          scales: { x: { beginAtZero: true } }
-        }
+        options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true } } }
       });
     }
 
@@ -2439,12 +2592,9 @@
       }
 
       tbody.innerHTML = rows.map(r => {
-        const qBadge = r.quadrant === 'Must-Win Battleground'
-          ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-900 border border-amber-300">Must-Win</span>'
-          : r.quadrant === 'Defend & Protect'
-          ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#EEF0FF] text-[#5A4BDA] border border-indigo-200">Defend</span>'
-          : r.quadrant === 'Niche Gap'
-          ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-600">Niche Gap</span>'
+        const qBadge = r.quadrant === 'Must-Win Battleground' ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-900 border border-amber-300">Must-Win</span>'
+          : r.quadrant === 'Defend & Protect' ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#EEF0FF] text-[#5A4BDA] border border-indigo-200">Defend</span>'
+          : r.quadrant === 'Niche Gap' ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-600">Niche Gap</span>'
           : '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700">Contested</span>';
 
         return `
@@ -2546,7 +2696,7 @@
       link.click();
     }
 
-    initApp();
+    window.addEventListener('DOMContentLoaded', initAuthGate);
   </script>
 </body>
 </html>
