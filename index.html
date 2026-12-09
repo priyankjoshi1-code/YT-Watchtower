@@ -165,7 +165,7 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- ==================== @PW.LIVE EMPLOYEE ACCESS GATE ==================== -->
+  <!-- ==================== STRICT @PW.LIVE GOOGLE SSO GATE (NO MANUAL TYPING) ==================== -->
   <div id="authGateOverlay" class="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xl flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-7 shadow-2xl border border-slate-200 text-center space-y-5">
       <!-- Monochrome Logo -->
@@ -179,29 +179,24 @@
       <div>
         <span class="px-2.5 py-0.5 rounded-full bg-[#EEF0FF] text-[#5A4BDA] text-[10px] font-extrabold uppercase tracking-wider">PW Internal Access Only</span>
         <h2 class="text-xl font-extrabold text-[#1D1D1F] mt-2">YTWT Watchtower</h2>
-        <p class="text-xs text-slate-500 mt-1">Sign in with your official Physics Wallah (<strong>@pw.live</strong>) email ID to access competitive intelligence.</p>
+        <p class="text-xs text-slate-500 mt-1">Verifying your browser's active Physics Wallah (<strong>@pw.live</strong>) Google Workspace session.</p>
       </div>
 
-      <!-- Access Denied Alert (Shown when non-@pw.live email is entered/logged in) -->
-      <div id="authErrorBox" class="hidden rounded-2xl bg-rose-50 border border-rose-200 p-3.5 text-left text-xs text-rose-800 leading-relaxed">
-        <strong>Access Restricted:</strong> Sorry, this data is only available for employees. Please log in from a browser where your PW ID (<strong>@pw.live</strong>) is already logged in.
-      </div>
-
-      <!-- Google Sign-In Container (rendered if GOOGLE_OAUTH_CLIENT_ID is set) -->
-      <div id="googleSignInContainer" class="flex justify-center"></div>
-
-      <!-- Fallback PW Email Verification Form (shown when OAuth Client ID is blank) -->
-      <form id="pwEmailLoginForm" onsubmit="handleManualPwLogin(event)" class="space-y-3 text-left">
-        <div>
-          <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Official PW Email ID</label>
-          <input id="pwEmailInput" type="email" required placeholder="your.name@pw.live" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:border-[#5A4BDA]" />
-        </div>
-        <button type="submit" class="w-full py-2.5 rounded-xl bg-[#1D1D1F] hover:bg-slate-800 text-white text-sm font-bold transition cursor-pointer shadow-sm">
-          Verify @pw.live Employee ID & Enter
+      <!-- Access Denied Alert (Shown when non-@pw.live Google account or missing OAuth Client ID) -->
+      <div id="authErrorBox" class="hidden rounded-2xl bg-rose-50 border border-rose-200 p-3.5 text-left text-xs text-rose-800 leading-relaxed space-y-2.5">
+        <p id="authErrorText"><strong>Access Restricted:</strong> Sorry, this data is only available for employees. Please log in from a browser where your PW ID (<strong>@pw.live</strong>) is already logged in.</p>
+        <button type="button" onclick="switchGoogleAccount()" class="inline-flex items-center gap-1.5 rounded-xl bg-[#1D1D1F] px-3 py-1.5 text-[11px] font-bold text-white hover:bg-slate-800 transition cursor-pointer">
+          Switch to @pw.live Google Account
         </button>
-      </form>
+      </div>
 
-      <p class="text-[11px] text-slate-400">Admin & HOD views unlock automatically based on your verified @pw.live email.</p>
+      <!-- Google One-Tap & Sign-In Button Container -->
+      <div class="flex flex-col items-center justify-center min-h-[52px]">
+        <div id="googleSignInContainer" class="flex justify-center"></div>
+        <p id="authStatusHint" class="mt-2.5 text-[11px] text-slate-500">Checking active browser Google account...</p>
+      </div>
+
+      <p class="text-[11px] text-slate-400">Admin & HOD views unlock automatically from your verified @pw.live account.</p>
     </div>
   </div>
 
@@ -247,7 +242,7 @@
 
     <!-- MACOS FROSTED GLASS STICKY HEADER -->
     <header class="sticky top-0 z-30 mac-glass-bar border-b border-slate-200/80">
-      <!-- ROW 1: LOGO + CATEGORY PICKER + CONTROLS + LOGGED-IN USER EMAIL (TOP RIGHT) -->
+      <!-- ROW 1: LOGO + CATEGORY PICKER + CONTROLS + LOGGED-IN USER WELCOME PILL (TOP RIGHT) -->
       <div class="max-w-[1380px] mx-auto px-3 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
         <!-- Minimal Black & White Logo -->
         <div class="flex items-center gap-2.5 shrink-0">
@@ -270,7 +265,7 @@
           <svg class="w-3.5 h-3.5 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
         </button>
 
-        <!-- Right Controls + Logged-In PW User Pill -->
+        <!-- Right Controls + Logged-In PW User Welcome Badge -->
         <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar">
           <button id="guideModeBtn" onclick="toggleGuideMode()" class="inline-flex items-center gap-1 bg-white/80 hover:bg-white border border-slate-200 text-slate-800 text-xs font-semibold px-2.5 py-1.5 rounded-full transition cursor-pointer whitespace-nowrap">
             <span class="w-4 h-4 rounded-full bg-[#1D1D1F] text-white font-serif italic text-[10px] flex items-center justify-center">i</span>
@@ -293,9 +288,9 @@
             <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
           </a>
 
-          <!-- Logged-In @pw.live Email Badge (Top Right) -->
-          <div class="flex items-center gap-1.5 bg-slate-900 text-white rounded-full pl-3 pr-1.5 py-1 text-xs whitespace-nowrap shadow-xs">
-            <span id="loggedInEmailDisplay" class="font-semibold text-[11px] max-w-[140px] sm:max-w-[200px] truncate">—@pw.live</span>
+          <!-- Logged-In @pw.live Welcome Name Badge (Top Right: "Welcome, Priyank Joshi") -->
+          <div class="flex items-center gap-1.5 bg-slate-900 text-white rounded-full pl-3 pr-1.5 py-1 text-xs whitespace-nowrap shadow-xs" title="">
+            <span id="loggedInEmailDisplay" class="font-semibold text-[11px] max-w-[170px] sm:max-w-[230px] truncate">Welcome</span>
             <span id="loggedInRoleBadge" class="px-1.5 py-0.5 rounded-full text-[9px] font-extrabold uppercase bg-[#5A4BDA] text-white">STAFF</span>
             <button onclick="logoutPwUser()" class="px-2 py-0.5 rounded-full bg-white/15 hover:bg-white/25 text-[10px] font-bold transition cursor-pointer" title="Switch or Sign Out">Exit</button>
           </div>
@@ -1119,14 +1114,32 @@
 
   <script>
     // ============================================================
-    // ROLE-BASED ACCESS CONTROL (@PW.LIVE + ADMIN + HOD)
+    // STRICT @PW.LIVE GOOGLE SSO + CLEAN NAME PARSER
     // ============================================================
     const ADMIN_EMAILS = ["marketing_ops@pw.live", "priyank.joshi1@pw.live"];
     const HOD_EMAILS = [];
     const GOOGLE_CLIENT_ID = "";
 
     let currentUserEmail = null;
+    let currentUserName = null;
     let currentUserRole = null; // 'ADMIN' | 'HOD' | 'STAFF'
+
+    /**
+     * Converts "priyank.joshi1@pw.live" -> "Priyank Joshi"
+     * Removes all numbers, splits on '.', '_', or '-', and Title-Cases each part.
+     */
+    function formatUserNameFromEmail(email) {
+      const localPart = String(email || '').split('@')[0] || '';
+      const withoutNumbers = localPart.replace(/[0-9]/g, '');
+      const parts = withoutNumbers
+        .split(/[._-]+/)
+        .map(p => p.trim())
+        .filter(Boolean);
+      if (!parts.length) return localPart;
+      return parts
+        .map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
+        .join(' ');
+    }
 
     function resolveUserRole(email) {
       const clean = String(email || '').trim().toLowerCase();
@@ -1148,36 +1161,58 @@
       }
     }
 
+    function showAuthGateError(customHtml) {
+      const errBox = document.getElementById('authErrorBox');
+      const errText = document.getElementById('authErrorText');
+      if (customHtml && errText) errText.innerHTML = customHtml;
+      errBox.classList.remove('hidden');
+      document.getElementById('authStatusHint').textContent = 'Google Workspace (@pw.live) sign-in required.';
+    }
+
     function handleGoogleCredentialResponse(response) {
-      const payload = decodeJwtPayload(response.credential);
-      if (payload && payload.email) {
-        authorizePwSession(payload.email);
+      if (!response || !response.credential) {
+        showAuthGateError();
+        return;
       }
+      const payload = decodeJwtPayload(response.credential);
+      if (!payload || !payload.email || payload.email_verified !== true) {
+        showAuthGateError();
+        return;
+      }
+      authorizePwSession(payload.email, payload.exp);
     }
 
-    function handleManualPwLogin(e) {
-      e.preventDefault();
-      const emailVal = document.getElementById('pwEmailInput').value.trim();
-      authorizePwSession(emailVal);
-    }
-
-    function authorizePwSession(email) {
+    function authorizePwSession(email, verifiedExp) {
       const cleanEmail = String(email || '').trim().toLowerCase();
       const errBox = document.getElementById('authErrorBox');
 
       if (!cleanEmail.endsWith('@pw.live')) {
-        errBox.classList.remove('hidden');
-        localStorage.removeItem('ytwt_pw_email');
+        showAuthGateError(
+          '<strong>Access Restricted:</strong> Sorry, this data is only available for employees. Please log in from a browser where your PW ID (<strong>@pw.live</strong>) is already logged in.'
+        );
+        localStorage.removeItem('ytwt_pw_session');
         return;
       }
 
       errBox.classList.add('hidden');
-      localStorage.setItem('ytwt_pw_email', cleanEmail);
+      const displayName = formatUserNameFromEmail(cleanEmail);
+      const expTs = verifiedExp || (Math.floor(Date.now() / 1000) + 86400);
+
+      localStorage.setItem('ytwt_pw_session', JSON.stringify({
+        email: cleanEmail,
+        name: displayName,
+        exp: expTs
+      }));
+
       currentUserEmail = cleanEmail;
+      currentUserName = displayName;
       currentUserRole = resolveUserRole(cleanEmail);
 
-      // Update Header Email & Role Badge
-      document.getElementById('loggedInEmailDisplay').textContent = cleanEmail;
+      // Update Top-Right Welcome Badge ("Welcome, Priyank Joshi")
+      const welcomeEl = document.getElementById('loggedInEmailDisplay');
+      welcomeEl.textContent = `Welcome, ${displayName}`;
+      welcomeEl.parentElement.title = cleanEmail;
+
       const roleBadge = document.getElementById('loggedInRoleBadge');
       roleBadge.textContent = currentUserRole;
       roleBadge.className = currentUserRole === 'ADMIN'
@@ -1199,34 +1234,76 @@
       initApp();
     }
 
+    function switchGoogleAccount() {
+      localStorage.removeItem('ytwt_pw_session');
+      if (window.google && google.accounts && google.accounts.id) {
+        google.accounts.id.disableAutoSelect();
+        google.accounts.id.prompt();
+      }
+    }
+
     function logoutPwUser() {
       stopVoiceBrief();
-      localStorage.removeItem('ytwt_pw_email');
+      localStorage.removeItem('ytwt_pw_session');
+      if (window.google && google.accounts && google.accounts.id) {
+        google.accounts.id.disableAutoSelect();
+      }
       currentUserEmail = null;
+      currentUserName = null;
       currentUserRole = null;
-      document.getElementById('protectedAppShell').classList.add('hidden');
-      document.getElementById('authGateOverlay').classList.remove('hidden');
+      window.location.reload();
     }
 
     function initAuthGate() {
-      const savedEmail = localStorage.getItem('ytwt_pw_email');
-      if (savedEmail && savedEmail.toLowerCase().endsWith('@pw.live')) {
-        authorizePwSession(savedEmail);
+      // Remove any legacy unverified email storage key
+      localStorage.removeItem('ytwt_pw_email');
+
+      // 1. Check existing verified session token
+      try {
+        const raw = localStorage.getItem('ytwt_pw_session');
+        if (raw) {
+          const sess = JSON.parse(raw);
+          const nowSec = Math.floor(Date.now() / 1000);
+          if (sess && sess.email && sess.email.toLowerCase().endsWith('@pw.live') && (!sess.exp || sess.exp > nowSec)) {
+            authorizePwSession(sess.email, sess.exp);
+            return;
+          }
+        }
+      } catch (e) {
+        localStorage.removeItem('ytwt_pw_session');
+      }
+
+      // 2. Require GOOGLE_OAUTH_CLIENT_ID to pull browser's active @pw.live account securely
+      if (!GOOGLE_CLIENT_ID) {
+        showAuthGateError(
+          '<strong>Google SSO Setup Needed:</strong> Please paste your <code>GOOGLE_OAUTH_CLIENT_ID</code> in the Watchtower Python script so your browser\'s active <strong>@pw.live</strong> account can be detected automatically.'
+        );
         return;
       }
 
-      if (GOOGLE_CLIENT_ID && window.google && google.accounts && google.accounts.id) {
-        document.getElementById('pwEmailLoginForm').classList.add('hidden');
-        google.accounts.id.initialize({
-          client_id: GOOGLE_CLIENT_ID,
-          hd: 'pw.live',
-          callback: handleGoogleCredentialResponse
-        });
-        google.accounts.id.renderButton(
-          document.getElementById('googleSignInContainer'),
-          { theme: 'filled_black', size: 'large', shape: 'pill', width: 320 }
-        );
-      }
+      // 3. Wait for Google Identity Services SDK and auto-prompt browser @pw.live account
+      const gsiPoll = setInterval(() => {
+        if (window.google && google.accounts && google.accounts.id) {
+          clearInterval(gsiPoll);
+          google.accounts.id.initialize({
+            client_id: GOOGLE_CLIENT_ID,
+            hd: 'pw.live',
+            auto_select: true,
+            cancel_on_tap_outside: false,
+            callback: handleGoogleCredentialResponse
+          });
+          google.accounts.id.renderButton(
+            document.getElementById('googleSignInContainer'),
+            { theme: 'filled_black', size: 'large', shape: 'pill', text: 'continue_with', width: 320 }
+          );
+          google.accounts.id.prompt((notification) => {
+            if (notification.isNotDisplayed() || notification.isSkippedMoment()) {
+              document.getElementById('authStatusHint').textContent =
+                'Click "Continue with Google" above using your @pw.live account.';
+            }
+          });
+        }
+      }, 150);
     }
 
     // ============================================================
