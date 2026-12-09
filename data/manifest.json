@@ -1,30 +1,18 @@
 {
-  "generated_at": "2026-12-07 08:43 IST",
+  "generated_at": "2026-12-09 10:47 IST",
   "categories": [
-    {
-      "name": "Commerce",
-      "slug": "commerce",
-      "vertical": "Commerce, Law & PG"
-    },
-    {
-      "name": "IIT-JEE",
-      "slug": "iit_jee",
-      "vertical": "Engineering"
-    },
-    {
-      "name": "MBA",
-      "slug": "mba",
-      "vertical": "Commerce, Law & PG"
-    },
-    {
-      "name": "NEET",
-      "slug": "neet",
-      "vertical": "Medical"
-    },
     {
       "name": "UPSC",
       "slug": "upsc",
-      "vertical": "Govt Exams"
+      "vertical": "Govt Exams",
+      "pw_share_limited": 27.1,
+      "pw_delta_4p": 0.2,
+      "pw_share_overall": 7.5,
+      "pw_views": 1376700,
+      "top_rival": "Drishti IAS",
+      "top_rival_share": 19.71,
+      "weak_chapters": 87,
+      "status": "GROWING"
     }
   ]
 }
