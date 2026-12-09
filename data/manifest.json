@@ -1,6 +1,45 @@
 {
-  "generated_at": "2026-12-09 10:48 IST",
+  "generated_at": "2026-12-09 11:09 IST",
   "categories": [
+    {
+      "name": "IIT-JEE",
+      "slug": "iit_jee",
+      "vertical": "Engineering",
+      "pw_share_limited": 95.4,
+      "pw_delta_4p": -0.4,
+      "pw_share_overall": 45.4,
+      "pw_views": 2695460,
+      "top_rival": "Mohit Tyagi",
+      "top_rival_share": 0.9,
+      "weak_chapters": 0,
+      "status": "DOMINANT"
+    },
+    {
+      "name": "MBA",
+      "slug": "mba",
+      "vertical": "Commerce, Law & PG",
+      "pw_share_limited": 53.9,
+      "pw_delta_4p": 1.8,
+      "pw_share_overall": 6.7,
+      "pw_views": 311700,
+      "top_rival": "MBA Pathshala",
+      "top_rival_share": 20.43,
+      "weak_chapters": 30,
+      "status": "DOMINANT"
+    },
+    {
+      "name": "NEET",
+      "slug": "neet",
+      "vertical": "Medical",
+      "pw_share_limited": 85.0,
+      "pw_delta_4p": 1.7,
+      "pw_share_overall": 30.4,
+      "pw_views": 5940334,
+      "top_rival": "Unacademy NEET",
+      "top_rival_share": 8.45,
+      "weak_chapters": 40,
+      "status": "DOMINANT"
+    },
     {
       "name": "UPSC",
       "slug": "upsc",
