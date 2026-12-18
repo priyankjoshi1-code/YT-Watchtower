@@ -1,30 +1,57 @@
 {
-  "generated_at": "2026-12-18 06:37 IST",
+  "generated_at": "2026-12-18 09:32 IST",
   "categories": [
-    {
-      "name": "Commerce",
-      "slug": "commerce",
-      "vertical": "Commerce, Law & PG"
-    },
     {
       "name": "IIT-JEE",
       "slug": "iit_jee",
-      "vertical": "Engineering"
+      "vertical": "Engineering",
+      "pw_share_limited": 94.8,
+      "pw_delta_4p": 0.0,
+      "pw_share_overall": 46.5,
+      "pw_views": 5281217,
+      "top_rival": "Vedantu JEE Made Ejee",
+      "top_rival_share": 1.23,
+      "weak_chapters": 0,
+      "status": "DOMINANT"
     },
     {
       "name": "MBA",
       "slug": "mba",
-      "vertical": "Commerce, Law & PG"
+      "vertical": "Commerce, Law & PG",
+      "pw_share_limited": 43.0,
+      "pw_delta_4p": -2.7,
+      "pw_share_overall": 4.7,
+      "pw_views": 272612,
+      "top_rival": "MBA Pathshala",
+      "top_rival_share": 29.12,
+      "weak_chapters": 32,
+      "status": "STRONG"
     },
     {
       "name": "NEET",
       "slug": "neet",
-      "vertical": "Medical"
+      "vertical": "Medical",
+      "pw_share_limited": 85.0,
+      "pw_delta_4p": 1.7,
+      "pw_share_overall": 30.4,
+      "pw_views": 5940334,
+      "top_rival": "Unacademy NEET",
+      "top_rival_share": 8.45,
+      "weak_chapters": 40,
+      "status": "DOMINANT"
     },
     {
       "name": "UPSC",
       "slug": "upsc",
-      "vertical": "Govt Exams"
+      "vertical": "Govt Exams",
+      "pw_share_limited": 29.4,
+      "pw_delta_4p": -4.5,
+      "pw_share_overall": 8.9,
+      "pw_views": 1533067,
+      "top_rival": "Drishti IAS",
+      "top_rival_share": 18.58,
+      "weak_chapters": 87,
+      "status": "GROWING"
     }
   ]
 }
