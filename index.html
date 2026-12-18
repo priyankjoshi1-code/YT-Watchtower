@@ -81,7 +81,7 @@
     html.dark #subCategoryList button:hover { background-color: rgba(99,102,241,0.24) !important; color: #FFFFFF !important; }
     html.dark #desktopVerticalList button:not(.active), html.dark #mobileVerticalPills button:not(.active) { color: #CBD5E1 !important; background-color: transparent !important; border-color: rgba(255,255,255,0.16) !important; }
     html.dark #desktopVerticalList button:not(.active):hover { background-color: rgba(255,255,255,0.08) !important; }
-    html.dark #categoryTriggerBtn, html.dark #themeToggleBtn, html.dark #guideModeBtn, html.dark header .rounded-full.bg-white\/85, html.dark .explainer-strip button.bg-white { background-color: #1B2130 !important; border-color: rgba(255,255,255,0.18) !important; color: #F5F5F7 !important; }
+    html.dark #categoryTriggerBtn, html.dark header .rounded-full.bg-white\/85, html.dark .explainer-strip button.bg-white { background-color: #1B2130 !important; border-color: rgba(255,255,255,0.18) !important; color: #F5F5F7 !important; }
     html.dark #activeVerticalBadge { background-color: rgba(99,102,241,0.28) !important; color: #C7D2FE !important; }
     html.dark #infoPopover .border-b { border-color: rgba(255,255,255,0.12) !important; }
     html.dark #infoPopoverTitle, html.dark #infoPopoverWhat, html.dark #infoPopoverHow { color: #F1F5F9 !important; }
@@ -103,7 +103,6 @@
     th.sortable { cursor: pointer; user-select: none; }
     th.sortable:hover { background-color: #2C2C2E; }
     .info-btn { display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; border-radius: 9999px; font-size: 10px; font-weight: 800; font-style: italic; font-family: Georgia, serif; background: var(--pw-indigo-soft); color: var(--pw-indigo); border: 1px solid rgba(90,75,218,0.45); cursor: pointer; vertical-align: middle; margin-left: 4px; flex-shrink: 0; }
-    body.guide-mode .info-btn { background: #FEF3C7; color: #92400E; border-color: #F59E0B; box-shadow: 0 0 0 2px rgba(245,158,11,0.28); }
     .fade-in { animation: fadeIn 0.18s ease-out; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -174,55 +173,56 @@
   <!-- ==================== PROTECTED APP SHELL ==================== -->
   <div id="protectedAppShell" class="hidden flex-1 flex flex-col">
     <header class="sticky top-0 z-30 mac-glass-bar">
-      <div class="max-w-[1380px] mx-auto px-3 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
-        <div class="flex items-center gap-2.5 shrink-0">
-          <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#1D1D1F] text-white flex items-center justify-center shrink-0">
-            <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none">
-              <path d="M3 6L7.5 18L12 9L16.5 18L21 6" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="12" cy="4.5" r="1.5" fill="#FFFFFF"/>
-            </svg>
+      <!-- SINGLE-ROW CLEAN HEADER: [Brand + Synced + Gap + Category Dropdown] ... [Sheet + Dark Toggle + Welcome/Exit] -->
+      <div class="max-w-[1380px] mx-auto px-3 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-4">
+        
+        <!-- LEFT GROUP -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="flex items-center gap-2.5 shrink-0">
+            <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#1D1D1F] text-white flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none">
+                <path d="M3 6L7.5 18L12 9L16.5 18L21 6" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="12" cy="4.5" r="1.5" fill="#FFFFFF"/>
+              </svg>
+            </div>
+            <div class="flex items-baseline gap-1.5 whitespace-nowrap">
+              <span class="text-sm sm:text-base font-extrabold tracking-tight">YTWT</span>
+              <span class="text-xs sm:text-sm font-medium opacity-70">Watchtower</span>
+            </div>
+            <span id="freshnessPill" class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-700 border border-emerald-500/30 whitespace-nowrap">● Live</span>
           </div>
-          <div class="flex items-baseline gap-1.5 whitespace-nowrap">
-            <span class="text-sm sm:text-base font-extrabold tracking-tight">YTWT</span>
-            <span class="text-xs sm:text-sm font-medium opacity-70">Watchtower</span>
-          </div>
-          <span id="freshnessPill" class="hidden xl:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-700 border border-emerald-500/30 whitespace-nowrap">● Live</span>
+
+          <div class="hidden sm:block h-5 w-px bg-slate-300 dark:bg-slate-700 mx-1 shrink-0"></div>
+
+          <!-- Category Dropdown placed neatly after Synced -->
+          <button id="categoryTriggerBtn" onclick="toggleCategoryMenu(event)" class="flex items-center gap-2 bg-white border border-slate-300 rounded-full px-3.5 py-1.5 text-xs shadow-2xs transition cursor-pointer shrink-0 max-w-[260px]">
+            <span id="activeVerticalBadge" class="px-2 py-0.5 rounded-full bg-[#EEF0FF] text-[#5A4BDA] font-bold text-[10px] whitespace-nowrap truncate max-w-[115px]">Vertical</span>
+            <span id="activeCategoryLabel" class="font-extrabold truncate">Select Exam</span>
+            <svg class="w-3.5 h-3.5 opacity-60 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
         </div>
 
-        <button id="categoryTriggerBtn" onclick="toggleCategoryMenu(event)" class="flex items-center gap-2 bg-white border border-slate-300 rounded-full px-3.5 py-1.5 text-xs shadow-2xs transition cursor-pointer max-w-[230px] sm:max-w-xs">
-          <span id="activeVerticalBadge" class="px-2 py-0.5 rounded-full bg-[#EEF0FF] text-[#5A4BDA] font-bold text-[10px] whitespace-nowrap truncate max-w-[110px]">Vertical</span>
-          <span id="activeCategoryLabel" class="font-extrabold truncate">Select Exam</span>
-          <svg class="w-3.5 h-3.5 opacity-60 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-        </button>
-
-        <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar">
-          <button id="themeToggleBtn" onclick="toggleTheme()" class="inline-flex items-center gap-1.5 bg-white/85 border border-slate-300 text-xs font-semibold px-2.5 py-1.5 rounded-full transition cursor-pointer whitespace-nowrap" title="Switch Dark / Light Mode">
-            <span id="themeIcon">🌙</span>
-            <span id="themeLabel" class="hidden md:inline">Dark</span>
-          </button>
-          <button id="guideModeBtn" onclick="toggleGuideMode()" class="inline-flex items-center gap-1 bg-white/85 border border-slate-300 text-xs font-semibold px-2.5 py-1.5 rounded-full transition cursor-pointer whitespace-nowrap">
-            <span class="w-4 h-4 rounded-full bg-[#1D1D1F] text-white font-serif italic text-[10px] flex items-center justify-center">i</span>
-            <span class="hidden md:inline">Guide</span>
-          </button>
-          <div class="flex items-center bg-white/85 border border-slate-300 rounded-full px-2.5 py-1.5 whitespace-nowrap">
-            <select id="horizonSelect" class="bg-transparent text-[#5A4BDA] text-xs font-bold focus:outline-none cursor-pointer">
-              <option value="4p">4P Progress</option>
-              <option value="1p">1P Shift</option>
-            </select>
-          </div>
-          <div class="flex items-center bg-white/85 border border-slate-300 rounded-full px-2.5 py-1.5 whitespace-nowrap">
-            <select id="globalPeriodSelect" class="bg-transparent text-xs font-semibold focus:outline-none cursor-pointer"></select>
-          </div>
-          <a id="sheetExternalLink" href="#" target="_blank" class="hidden xl:inline-flex items-center gap-1 bg-[#1D1D1F] hover:bg-slate-800 text-xs font-semibold text-white px-3 py-1.5 rounded-full transition whitespace-nowrap">
+        <!-- RIGHT GROUP -->
+        <div class="flex items-center gap-2.5 shrink-0 ml-auto">
+          <a id="sheetExternalLink" href="#" target="_blank" class="hidden lg:inline-flex items-center gap-1 bg-white/85 hover:bg-white border border-slate-300 text-xs font-semibold px-3 py-1.5 rounded-full transition whitespace-nowrap">
             <span>Sheet</span>
             <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
           </a>
-          <div class="flex items-center gap-1.5 bg-slate-900 text-white rounded-full pl-3 pr-1.5 py-1 text-xs whitespace-nowrap">
-            <span id="loggedInEmailDisplay" class="font-semibold text-[11px] max-w-[170px] sm:max-w-[230px] truncate">Welcome</span>
+
+          <!-- Dark Mode Switch Toggle right before User Welcome -->
+          <button id="themeToggleBtn" type="button" onclick="toggleTheme()" role="switch" aria-label="Toggle Dark Mode"
+            class="relative inline-flex h-7 w-12 items-center rounded-full bg-slate-300 dark:bg-[#5A4BDA] transition-colors cursor-pointer shrink-0 p-0.5" title="Switch Dark / Light Mode">
+            <span id="themeIcon" class="inline-flex h-6 w-6 transform items-center justify-center rounded-full bg-white text-[11px] shadow transition-transform translate-x-0 dark:translate-x-5">☀️</span>
+          </button>
+
+          <!-- User Welcome Pill (extreme right) -->
+          <div class="flex items-center gap-1.5 bg-slate-900 text-white rounded-full pl-3 pr-1.5 py-1 text-xs whitespace-nowrap shrink-0">
+            <span id="loggedInEmailDisplay" class="font-semibold text-[11px] max-w-[160px] sm:max-w-[210px] truncate">Welcome</span>
             <span id="loggedInRoleBadge" class="px-1.5 py-0.5 rounded-full text-[9px] font-extrabold uppercase bg-[#5A4BDA] text-white">STAFF</span>
             <button onclick="logoutPwUser()" class="px-2 py-0.5 rounded-full bg-white/15 hover:bg-white/25 text-[10px] font-bold transition cursor-pointer">Exit</button>
           </div>
         </div>
+
       </div>
 
       <div class="border-t border-slate-200/80">
@@ -236,6 +236,7 @@
             </button>
             <button id="navAdminAuditBtn" class="hidden bucket-btn px-3.5 sm:px-4 py-1 text-xs" data-bucket="admin_audit">Watchtower Health Audit</button>
           </div>
+          <span id="headerPeriodTag" class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full bg-slate-500/10 text-[11px] font-semibold opacity-75 whitespace-nowrap">Latest Snapshot</span>
         </div>
       </div>
 
@@ -351,18 +352,37 @@
       <section id="tab-summary" class="tab-panel fade-in">
         <div class="zone-white py-6 sm:py-8">
           <div class="max-w-[1380px] mx-auto px-3 sm:px-6 lg:px-8 space-y-5">
-            <div class="explainer-strip px-4 py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-              <div class="text-xs leading-relaxed space-y-1">
-                <div class="flex items-center gap-2">
-                  <span class="px-2 py-0.5 rounded-md bg-[#5A4BDA] text-white font-bold text-[10px] uppercase">Since Last Week</span>
-                  <strong id="execDiffHeading">Weekly Pulse</strong>
+
+            <!-- ONE-LINE EXECUTIVE VERDICT BANNER -->
+            <div class="explainer-strip px-4 py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+              <div class="space-y-1.5 min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="px-2 py-0.5 rounded-md bg-[#5A4BDA] text-white font-bold text-[10px] uppercase">Executive Verdict</span>
+                  <strong id="execDiffHeading" class="text-xs opacity-75">Weekly Pulse</strong>
                 </div>
-                <div id="execDiffBullets" class="flex flex-wrap gap-x-5 gap-y-1 opacity-90"></div>
+                <p id="execVerdictLine" class="text-sm sm:text-[15px] font-semibold leading-snug">Loading executive summary...</p>
+                <div id="execDiffBullets" class="flex flex-wrap gap-x-5 gap-y-1 text-xs opacity-85"></div>
               </div>
               <div class="flex items-center gap-2 shrink-0 flex-wrap">
                 <button class="voice-btn" data-voice="summary" onclick="toggleVoiceBrief('summary', this)"><span>▶ Listen to Briefing</span></button>
-                <button onclick="copyExecutiveSummary()" class="px-3 py-1.5 rounded-full bg-white text-xs font-semibold border border-slate-300 cursor-pointer whitespace-nowrap">Copy Brief</button>
+                <button onclick="copyExecutiveSummary()" class="px-3 py-1.5 rounded-full bg-white text-xs font-semibold border border-slate-300 cursor-pointer whitespace-nowrap">Copy Slack/WA Brief</button>
                 <button onclick="exportSnapshotCSV()" class="px-3 py-1.5 rounded-full bg-white text-xs font-semibold border border-slate-300 cursor-pointer whitespace-nowrap">Export CSV</button>
+              </div>
+            </div>
+
+            <!-- TOP 3 ROLE-CODED PRIORITIES -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+              <div class="mac-card p-3.5 border-l-4 border-l-rose-500">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-rose-600">🔴 Faculty / Supply Action</span>
+                <p id="prioritySupplyText" class="mt-1 text-xs font-semibold leading-relaxed">—</p>
+              </div>
+              <div class="mac-card p-3.5 border-l-4 border-l-amber-500">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-600">🟡 Growth / SEO Packaging</span>
+                <p id="prioritySeoText" class="mt-1 text-xs font-semibold leading-relaxed">—</p>
+              </div>
+              <div class="mac-card p-3.5 border-l-4 border-l-purple-500">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-purple-600">🟣 Defend / Overlap Watch</span>
+                <p id="priorityDefendText" class="mt-1 text-xs font-semibold leading-relaxed">—</p>
               </div>
             </div>
 
@@ -478,7 +498,7 @@
               <div class="px-4 sm:px-5 py-3.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h3 class="text-sm font-extrabold flex items-center">PW Channel Portfolio Breakdown<button class="info-btn" data-info="pulse_pw_portfolio">i</button></h3>
-                  <p class="text-xs opacity-70">Share, 4P progress, and upload efficiency across PW channels</p>
+                  <p class="text-xs opacity-70">Inline sparklines show 8-period trend; green Views/Vid = beating top rival avg</p>
                 </div>
                 <button onclick="switchToDeepDive('channels')" class="text-xs font-bold text-[#5A4BDA] hover:underline cursor-pointer">Compare All Rivals →</button>
               </div>
@@ -487,6 +507,7 @@
                   <thead class="bg-[#1D1D1F] text-white text-[11px] uppercase tracking-wider">
                     <tr>
                       <th class="px-4 py-2.5 text-left font-semibold whitespace-nowrap">PW Channel</th>
+                      <th class="px-4 py-2.5 text-center font-semibold whitespace-nowrap">8P Trend</th>
                       <th class="px-4 py-2.5 text-right font-semibold whitespace-nowrap">Comp Share %</th>
                       <th class="px-4 py-2.5 text-right font-semibold whitespace-nowrap">1P Δ</th>
                       <th class="px-4 py-2.5 text-right font-semibold whitespace-nowrap">4P Δ</th>
@@ -537,7 +558,13 @@
                 <div class="h-56 sm:h-64"><canvas id="briefSubjectChart"></canvas></div>
               </div>
               <div class="mac-card p-4 sm:p-5">
-                <h3 class="text-sm sm:text-base font-bold flex items-center"><span id="deltaChartTitle">4-Period Share Progress (pp)</span><button class="info-btn" data-info="chart_delta">i</button></h3>
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <h3 class="text-sm sm:text-base font-bold flex items-center"><span id="deltaChartTitle">Share Progress (pp)</span><button class="info-btn" data-info="chart_delta">i</button></h3>
+                  <select id="horizonSelect" class="border border-slate-300 rounded-full px-2.5 py-0.5 text-[11px] font-bold text-[#5A4BDA] cursor-pointer">
+                    <option value="4p">4P</option>
+                    <option value="1p">1P</option>
+                  </select>
+                </div>
                 <p class="text-xs opacity-70 mb-3">Net share gained or lost over window</p>
                 <div class="h-56 sm:h-64"><canvas id="competitorDeltaChart"></canvas></div>
               </div>
@@ -945,16 +972,14 @@
 
   <script>
     // ============================================================
-    // THEME (DARK / LIGHT MODE)
+    // THEME (DARK / LIGHT SWITCH TOGGLE)
     // ============================================================
     function applyTheme(mode) {
       const isDark = mode === 'dark';
       document.documentElement.classList.toggle('dark', isDark);
       localStorage.setItem('ytwt_theme', isDark ? 'dark' : 'light');
       const icon = document.getElementById('themeIcon');
-      const lbl = document.getElementById('themeLabel');
-      if (icon) icon.textContent = isDark ? '☀️' : '🌙';
-      if (lbl) lbl.textContent = isDark ? 'Light' : 'Dark';
+      if (icon) icon.textContent = isDark ? '🌙' : '☀️';
 
       if (window.Chart) {
         Chart.defaults.color = isDark ? '#CBD5E1' : '#475569';
@@ -979,6 +1004,27 @@
         document.documentElement.classList.add('dark');
       }
     })();
+
+    // ============================================================
+    // INLINE SVG SPARKLINE HELPER
+    // ============================================================
+    function renderSparklineSVG(values, isUp) {
+      if (!Array.isArray(values) || values.length < 2) return '<span class="opacity-40">—</span>';
+      const w = 72, h = 20, pad = 2;
+      const min = Math.min(...values), max = Math.max(...values);
+      const range = max - min || 1;
+      const pts = values.map((v, i) => {
+        const x = pad + (i / (values.length - 1)) * (w - pad * 2);
+        const y = h - pad - ((v - min) / range) * (h - pad * 2);
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+      }).join(' ');
+      const stroke = isUp ? '#10B981' : '#F43F5E';
+      const last = pts.split(' ').pop().split(',');
+      return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" class="inline-block overflow-visible">
+        <polyline fill="none" stroke="${stroke}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" points="${pts}" />
+        <circle cx="${last[0]}" cy="${last[1]}" r="2.2" fill="${stroke}" />
+      </svg>`;
+    }
 
     // ============================================================
     // STRICT @PW.LIVE GOOGLE SSO + NAME PARSER
@@ -1377,7 +1423,6 @@
       if (!e.target.closest('#categoryMenuPopover') && !e.target.closest('#categoryTriggerBtn')) document.getElementById('categoryMenuPopover').classList.add('hidden');
     });
     function hideInfoPopover() { popoverEl.classList.add('hidden'); }
-    function toggleGuideMode() { document.body.classList.toggle('guide-mode'); }
 
     const categoryCache = {};
     let manifestData = null, healthAuditData = { headers: [], rows: [] }, currentData = null, selectedPeriod = null, horizonMode = '4p', charts = {};
@@ -1530,24 +1575,24 @@
         document.getElementById('activeVerticalBadge').textContent = currentData.vertical || inferVerticalClientSide(currentData.category);
         document.getElementById('activeCategoryLabel').textContent = currentData.category;
         const periods = currentData.periods || [];
-        document.getElementById('globalPeriodSelect').innerHTML = periods.slice().reverse().map((p, i) => `<option value="${p}">${p}${i === 0 ? ' (Latest)' : ''}</option>`).join('');
         selectedPeriod = periods[periods.length - 1] || null;
+        const pTag = document.getElementById('headerPeriodTag');
+        if (pTag) pTag.textContent = selectedPeriod ? `Period: ${selectedPeriod}` : 'Latest Snapshot';
         renderAll();
       } finally { document.getElementById('loadingBanner').classList.add('hidden'); }
     }
 
-    document.getElementById('globalPeriodSelect').addEventListener('change', (e) => { selectedPeriod = e.target.value; renderAll(); });
-    document.getElementById('horizonSelect').addEventListener('change', (e) => { horizonMode = e.target.value; renderAll(); });
-    document.getElementById('trendGroupCut').addEventListener('change', renderSummaryCharts);
-    document.getElementById('emergingSignalFilter').addEventListener('change', renderUpcomingTab);
-    ['progressDimensionSelect', 'progressMomentumSelect', 'progressSearchInput'].forEach(id => document.getElementById(id).addEventListener('input', renderProgressTab));
-    ['battlecardRivalSelect', 'battlecardOutcomeSelect'].forEach(id => document.getElementById(id).addEventListener('change', renderBattlecardTab));
-    ['channelScopeSelect', 'channelTypeSelect', 'channelEffFilterSelect', 'channelSearchInput'].forEach(id => document.getElementById(id).addEventListener('input', renderChannelTable));
-    document.getElementById('subjectScopeCut').addEventListener('change', renderSubjectCharts);
-    ['subjectFilterSelect', 'gapFilterSelect', 'diagFilterSelect', 'chapterSearchInput'].forEach(id => document.getElementById(id).addEventListener('input', renderChapterTable));
-    ['movementTypeSelect', 'movementChannelSelect', 'movementSearchInput'].forEach(id => document.getElementById(id).addEventListener('input', renderMovementTable));
-    ['ovVerticalFilter', 'ovStatusFilter', 'ovSearchInput'].forEach(id => document.getElementById(id).addEventListener('input', renderOverviewTab));
-    ['auditStatusFilter', 'auditLastRunFilter', 'auditReasonFilter', 'auditSearchInput'].forEach(id => document.getElementById(id).addEventListener('input', renderAdminHealthAuditTab));
+    document.getElementById('horizonSelect')?.addEventListener('change', (e) => { horizonMode = e.target.value; renderAll(); });
+    document.getElementById('trendGroupCut')?.addEventListener('change', renderSummaryCharts);
+    document.getElementById('emergingSignalFilter')?.addEventListener('change', renderUpcomingTab);
+    ['progressDimensionSelect', 'progressMomentumSelect', 'progressSearchInput'].forEach(id => document.getElementById(id)?.addEventListener('input', renderProgressTab));
+    ['battlecardRivalSelect', 'battlecardOutcomeSelect'].forEach(id => document.getElementById(id)?.addEventListener('change', renderBattlecardTab));
+    ['channelScopeSelect', 'channelTypeSelect', 'channelEffFilterSelect', 'channelSearchInput'].forEach(id => document.getElementById(id)?.addEventListener('input', renderChannelTable));
+    document.getElementById('subjectScopeCut')?.addEventListener('change', renderSubjectCharts);
+    ['subjectFilterSelect', 'gapFilterSelect', 'diagFilterSelect', 'chapterSearchInput'].forEach(id => document.getElementById(id)?.addEventListener('input', renderChapterTable));
+    ['movementTypeSelect', 'movementChannelSelect', 'movementSearchInput'].forEach(id => document.getElementById(id)?.addEventListener('input', renderMovementTable));
+    ['ovVerticalFilter', 'ovStatusFilter', 'ovSearchInput'].forEach(id => document.getElementById(id)?.addEventListener('input', renderOverviewTab));
+    ['auditStatusFilter', 'auditLastRunFilter', 'auditReasonFilter', 'auditSearchInput'].forEach(id => document.getElementById(id)?.addEventListener('input', renderAdminHealthAuditTab));
 
     const formatDelta = v => v > 0 ? `<span class="text-emerald-500 font-bold">+${v.toFixed(2)}pp</span>` : v < 0 ? `<span class="text-rose-500 font-bold">${v.toFixed(2)}pp</span>` : `<span class="opacity-50">0.00pp</span>`;
     const formatStreakBadge = s => s >= 2 ? `<span class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-emerald-500/15 text-emerald-600">${s}x Up</span>` : s <= -2 ? `<span class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-rose-500/15 text-rose-600">${Math.abs(s)}x Down</span>` : `<span class="px-2 py-0.5 text-[11px] rounded-full bg-slate-500/15 opacity-75">Mixed</span>`;
@@ -1575,7 +1620,7 @@
       const rivals = currentData.channels_limited.filter(c => !c.is_pw);
       document.getElementById('battlecardRivalSelect').innerHTML = rivals.length ? rivals.map(r => `<option value="${r.channel}">${r.channel} (${r.latest_share.toFixed(1)}%)</option>`).join('') : '<option value="">None</option>';
       document.getElementById('subjectFilterSelect').innerHTML = '<option value="ALL">All Subjects</option>' + [...new Set(currentData.chapters.map(c => c.subject).filter(Boolean))].sort().map(s => `<option value="${s}">${s}</option>`).join('');
-      document.getElementById('movementChannelSelect').innerHTML = '<option value="ALL">All PW Channels</option>' + [...new Set(currentData.movement.map(m => m.channel).filter(Boolean))].sort().map(c => `<option value="${c}">${c}</option>`).join('');
+      document.getElementById('movementChannelSelect').innerHTML = '<option value="ALL">All PW Channels</option>' + [...new Set(currentData.movement.map(m => m.channel).filter(Boolean))].sort().map(c => `<option value="${c}">${c}">${c}</option>`).join('');
       renderSummaryReport(); renderSummaryCharts(); renderChapterTable(); renderMovementTable(); renderChannelTable(); renderBattlecardTab(); renderProgressTab(); renderUpcomingTab(); renderSubjectCharts();
     }
 
@@ -1668,17 +1713,41 @@
       const pwShare = pws.reduce((a, c) => a + getChShare(c), 0);
       const pwDelta = pws.reduce((a, c) => a + getChDelta(c), 0);
       const pwDelta4p = pws.reduce((a, c) => a + c.delta_4p, 0);
-      const topRival = comps[0] || { channel: 'None', latest_share: 0 };
+      const topRival = comps[0] || { channel: 'None', latest_share: 0, views_per_video: 0 };
 
       const bestMove = [...d.movement].sort((a, b) => b.wow_change - a.wow_change)[0];
       const worstMove = [...d.movement].sort((a, b) => a.wow_change - b.wow_change)[0];
       const topRec = [...d.chapters].sort((a, b) => (b.recoverable_views || 0) - (a.recoverable_views || 0))[0];
+      const topSupply = d.chapters.find(c => c.diagnosis === 'Supply Deficit');
+      const topSeo = d.chapters.find(c => c.diagnosis === 'SEO / Packaging');
+      const topOverlap = d.chapters.find(c => c.cannibalized);
+
+      // ONE-LINE VERDICT
+      const deltaTxt = pwDelta4p >= 0 ? `up +${pwDelta4p.toFixed(1)}pp` : `down ${pwDelta4p.toFixed(1)}pp`;
       document.getElementById('execDiffHeading').textContent = `${d.category} • ${selectedPeriod || 'Latest'}`;
+      document.getElementById('execVerdictLine').innerHTML =
+        `${d.category} is <span class="text-[#5A4BDA] font-extrabold">${d.kpis.status} (${pwShare.toFixed(1)}% Comp, ${deltaTxt} 4P)</span>` +
+        (topRec ? ` — biggest upside is <strong class="underline decoration-[#5A4BDA]/40">${topRec.chapter}</strong> (~+${(topRec.recoverable_views || 0).toLocaleString()} recoverable views, <em>${topRec.diagnosis}</em> vs ${topRec.top_competitor}).` : ` — tracking steadily against ${topRival.channel}.`);
+
       document.getElementById('execDiffBullets').innerHTML = [
         bestMove ? `<span><strong class="text-emerald-500">▲ Biggest Win:</strong> ${bestMove.chapter} (+${bestMove.wow_change.toFixed(1)}pp)</span>` : '',
         worstMove && worstMove.wow_change < 0 ? `<span><strong class="text-rose-500">▼ Biggest Drop:</strong> ${worstMove.chapter} (${worstMove.wow_change.toFixed(1)}pp • ${worstMove.diagnosis})</span>` : '',
         topRec ? `<span><strong class="text-[#5A4BDA]">★ #1 Action:</strong> ${topRec.chapter} (+${(topRec.recoverable_views || 0).toLocaleString()} recoverable views)</span>` : ''
       ].join('');
+
+      // TOP 3 ROLE-CODED PRIORITIES
+      document.getElementById('prioritySupplyText').textContent = topSupply
+        ? `Commission flagship One-Shot / PYQ in "${topSupply.chapter}" (${topSupply.subject}) — PW trails ${topSupply.top_competitor} (+${(topSupply.recoverable_views || 0).toLocaleString()} est. views).`
+        : 'No urgent Supply Deficit chapters detected in top priorities.';
+      document.getElementById('prioritySeoText').textContent = topSeo
+        ? `Refresh title, thumbnail & keywords for "${topSeo.chapter}" (${topSeo.subject}) — video count is competitive, packaging lags (+${(topSeo.recoverable_views || 0).toLocaleString()} est. views).`
+        : 'No urgent SEO / Packaging chapters flagged right now.';
+      document.getElementById('priorityDefendText').textContent = topOverlap
+        ? `Align internal channels on "${topOverlap.chapter}" (${topOverlap.subject}) — 2+ PW channels hold ≥3% share and are splitting search equity.`
+        : 'Clean internal lane separation — minimal PW channel overlap detected.';
+
+      const pwVpv = d.kpis.pw_videos > 0 ? Math.round(d.kpis.pw_views / d.kpis.pw_videos) : 0;
+      const bestEff = [...comps].sort((a, b) => b.views_per_video - a.views_per_video)[0];
 
       document.getElementById('kpiPwShare').textContent = `${pwShare.toFixed(1)}%`;
       document.getElementById('kpiPwDeltaBadge').textContent = `${pwDelta >= 0 ? '+' : ''}${pwDelta.toFixed(1)}pp`;
@@ -1686,7 +1755,7 @@
       document.getElementById('kpiOverallShare').textContent = `${d.kpis.pw_share_overall.toFixed(1)}%`;
       document.getElementById('kpiOverallDeltaBadge').textContent = `${d.kpis.pw_overall_delta_4p >= 0 ? '+' : ''}${d.kpis.pw_overall_delta_4p.toFixed(1)}pp`;
       document.getElementById('kpiPwViews').textContent = d.kpis.pw_views.toLocaleString();
-      document.getElementById('kpiPwVidsSub').textContent = `${d.kpis.pw_videos} active videos`;
+      document.getElementById('kpiPwVidsSub').textContent = `${d.kpis.pw_videos} vids • ${pwVpv.toLocaleString()}/vid`;
       document.getElementById('kpiWeakChapters').textContent = d.kpis.weak_chapters;
       document.getElementById('kpiOpportunities').textContent = d.kpis.opportunities;
       document.getElementById('kpiEmergingCount').textContent = d.kpis.emerging_count;
@@ -1694,8 +1763,6 @@
 
       document.getElementById('briefStandingHeadline').textContent = `PW holds ${pwShare.toFixed(1)}% Comp (${pwDelta4p >= 0 ? '+' : ''}${pwDelta4p.toFixed(1)}pp 4P)`;
       document.getElementById('briefStandingBody').textContent = `India share is ${d.kpis.pw_share_overall.toFixed(1)}%. Closest rival: ${topRival.channel} (${topRival.latest_share.toFixed(1)}%).`;
-      const pwVpv = d.kpis.pw_videos > 0 ? Math.round(d.kpis.pw_views / d.kpis.pw_videos) : 0;
-      const bestEff = [...comps].sort((a, b) => b.views_per_video - a.views_per_video)[0];
       document.getElementById('briefEffHeadline').textContent = bestEff && bestEff.views_per_video > pwVpv ? `${bestEff.channel} leads Views/Vid` : `PW leads at ${pwVpv.toLocaleString()} views/vid`;
       document.getElementById('briefEffBody').textContent = bestEff ? `${bestEff.channel}: ${bestEff.views_per_video.toLocaleString()} views/vid vs PW ${pwVpv.toLocaleString()}.` : 'Strong portfolio reach.';
       document.getElementById('briefOppHeadline').textContent = topRec ? `Reclaim "${topRec.chapter}"` : 'Expand High-Search Chapters';
@@ -1709,17 +1776,24 @@
         cannBadge.classList.remove('hidden');
       } else { cannBadge.classList.add('hidden'); }
 
-      document.getElementById('pulsePwPortfolioBody').innerHTML = pws.map(c => `
+      const rivalVpvBench = topRival.views_per_video || 0;
+      document.getElementById('pulsePwPortfolioBody').innerHTML = pws.map(c => {
+        const vpvCls = (rivalVpvBench > 0 && c.views_per_video >= rivalVpvBench)
+          ? 'text-emerald-600 dark:text-emerald-400 font-extrabold'
+          : (rivalVpvBench > 0 ? 'text-amber-600 dark:text-amber-400 font-bold' : 'font-semibold text-[#5A4BDA]');
+        return `
         <tr>
           <td class="px-4 py-2.5 font-bold whitespace-nowrap"><span class="px-1.5 py-0.5 text-[10px] font-bold rounded bg-[#1D1D1F] text-white mr-1.5">PW</span>${c.channel}</td>
+          <td class="px-4 py-2.5 text-center whitespace-nowrap">${renderSparklineSVG(c.trend, c.delta_4p >= 0)}</td>
           <td class="px-4 py-2.5 text-right">${formatShareBar(getChShare(c))}</td>
           <td class="px-4 py-2.5 text-right">${formatDelta(c.delta_1p)}</td>
           <td class="px-4 py-2.5 text-right">${formatDelta(c.delta_4p)}</td>
           <td class="px-4 py-2.5 text-right">${c.abs_views.toLocaleString()}</td>
           <td class="px-4 py-2.5 text-right">${c.video_count}</td>
-          <td class="px-4 py-2.5 text-right font-semibold text-[#5A4BDA]">${c.views_per_video.toLocaleString()}</td>
+          <td class="px-4 py-2.5 text-right ${vpvCls}">${c.views_per_video.toLocaleString()}</td>
           <td class="px-4 py-2.5 text-right">${c.avg_ranking ? c.avg_ranking.toFixed(1) : '—'}</td>
-        </tr>`).join('') || `<tr><td colspan="8" class="px-4 py-4 text-center opacity-50">No PW channels mapped</td></tr>`;
+        </tr>`;
+      }).join('') || `<tr><td colspan="9" class="px-4 py-4 text-center opacity-50">No PW channels mapped</td></tr>`;
 
       const top8 = applySort(d.chapters.slice(0, 12), 'brief').slice(0, 8);
       document.getElementById('briefActionTableBody').innerHTML = top8.map(r => `
@@ -1807,8 +1881,19 @@
     }
 
     function copyExecutiveSummary() {
-      navigator.clipboard.writeText(`YTWT ${currentData.category}\n${document.getElementById('briefStandingHeadline').textContent}\n${document.getElementById('briefOppHeadline').textContent}`);
-      alert('Copied!');
+      const d = currentData;
+      const topRec = [...d.chapters].sort((a, b) => (b.recoverable_views || 0) - (a.recoverable_views || 0))[0];
+      const worstMove = [...d.movement].sort((a, b) => a.wow_change - b.wow_change)[0];
+      const brief = [
+        `*YTWT Watchtower — ${d.category} (${selectedPeriod || 'Latest'})*`,
+        `• Standing: ${document.getElementById('briefStandingHeadline').textContent}`,
+        `• India Share: ${d.kpis.pw_share_overall.toFixed(1)}% | Top Rival: ${d.kpis.top_rival} (${d.kpis.top_rival_share.toFixed(1)}%)`,
+        topRec ? `• #1 Opportunity: ${topRec.chapter} (${topRec.subject}) — +${(topRec.recoverable_views || 0).toLocaleString()} est. views [${topRec.diagnosis}]` : '',
+        worstMove && worstMove.wow_change < 0 ? `• Watch Alert: ${worstMove.chapter} dropped ${worstMove.wow_change.toFixed(1)}pp WoW on ${worstMove.channel}` : '',
+        `• Dashboard: ${window.location.href}`
+      ].filter(Boolean).join('\n');
+      navigator.clipboard.writeText(brief);
+      alert('Copied Slack/WhatsApp Executive Brief!');
     }
     function exportSnapshotCSV() {
       downloadCSV(`${currentData.category}_MustWin.csv`, ['Subject', 'Chapter', 'Diagnosis', 'Recoverable Views', 'PW %', 'Top Rival'], currentData.chapters.slice(0, 15).map(r => [r.subject, r.chapter, r.diagnosis, r.recoverable_views, r.pw_share, r.top_competitor]));
