@@ -40,7 +40,6 @@
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
     .mac-glass-bar {
       background: rgba(255, 255, 255, 0.90);
       backdrop-filter: blur(22px) saturate(180%);
@@ -51,7 +50,6 @@
       background: rgba(15, 18, 25, 0.90);
       border-color: rgba(255, 255, 255, 0.14) !important;
     }
-
     .mac-card {
       background: var(--bg-card);
       border: 1.5px solid var(--border-card);
@@ -59,215 +57,57 @@
       box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
       transition: transform 0.16s ease, box-shadow 0.18s ease, border-color 0.18s ease, background-color 0.2s ease;
     }
-    .mac-card:hover {
-      border-color: #5A4BDA;
-      box-shadow: 0 6px 18px rgba(90, 75, 218, 0.09);
-    }
-
-    /* Crisp Table Cell Borders */
-    table {
-      border-collapse: collapse;
-    }
-    table thead th {
-      border-bottom: 2px solid #0F172A;
-      border-right: 1px solid rgba(255, 255, 255, 0.12);
-    }
+    .mac-card:hover { border-color: #5A4BDA; box-shadow: 0 6px 18px rgba(90, 75, 218, 0.09); }
+    table { border-collapse: collapse; }
+    table thead th { border-bottom: 2px solid #0F172A; border-right: 1px solid rgba(255, 255, 255, 0.12); }
     table thead th:last-child { border-right: none; }
-    table tbody td {
-      border-bottom: 1px solid var(--border-cell);
-      border-right: 1px solid var(--border-cell);
-    }
+    table tbody td { border-bottom: 1px solid var(--border-cell); border-right: 1px solid var(--border-cell); }
     table tbody td:last-child { border-right: none; }
     table tbody tr:hover { background: rgba(90, 75, 218, 0.04); }
-
     .zone-white { background: #F4F5F8; border-bottom: 1px solid #CBD5E1; }
     .zone-alabaster { background: #ECEBE6; border-bottom: 1px solid #D6D3CB; }
     .zone-lavender { background: #ECEEFF; border-bottom: 1px solid #C7D2FE; }
     .zone-sage { background: #E7F5EE; border-bottom: 1px solid #A7F3D0; }
-
     html.dark .zone-white { background: #0E1117; border-bottom: 1px solid rgba(255,255,255,0.10); }
     html.dark .zone-alabaster { background: #121620; border-bottom: 1px solid rgba(255,255,255,0.10); }
     html.dark .zone-lavender { background: #141729; border-bottom: 1px solid rgba(129,140,248,0.22); }
     html.dark .zone-sage { background: #101A17; border-bottom: 1px solid rgba(16,185,129,0.22); }
-
     html.dark table tbody { background: transparent !important; }
     html.dark table tbody tr:hover { background: rgba(255,255,255,0.05) !important; }
-    html.dark input, html.dark select {
-      background-color: #161B26 !important;
-      color: #F5F5F7 !important;
-      border-color: rgba(255,255,255,0.18) !important;
-    }
-
-    /* Dark Mode Fixes: Category Dropdown, Popover & Buttons */
-    html.dark #categoryMenuPopover,
-    html.dark #infoPopover {
-      background-color: #121620 !important;
-      border-color: rgba(255, 255, 255, 0.22) !important;
-      color: #F5F5F7 !important;
-    }
-    html.dark #categoryMenuPopover > div:first-child,
-    html.dark #desktopVerticalList,
-    html.dark #mobileVerticalPills {
-      background-color: #0D1017 !important;
-      border-color: rgba(255, 255, 255, 0.12) !important;
-    }
-    html.dark #subCategoryList button {
-      color: #E5E7EB !important;
-    }
-    html.dark #subCategoryList button:hover {
-      background-color: rgba(99, 102, 241, 0.24) !important;
-      color: #FFFFFF !important;
-    }
-    html.dark #desktopVerticalList button:not(.active),
-    html.dark #mobileVerticalPills button:not(.active) {
-      color: #CBD5E1 !important;
-      background-color: transparent !important;
-      border-color: rgba(255, 255, 255, 0.16) !important;
-    }
-    html.dark #desktopVerticalList button:not(.active):hover {
-      background-color: rgba(255, 255, 255, 0.08) !important;
-    }
-    html.dark #categoryTriggerBtn,
-    html.dark #themeToggleBtn,
-    html.dark #guideModeBtn,
-    html.dark header .rounded-full.bg-white\/85,
-    html.dark .explainer-strip button.bg-white {
-      background-color: #1B2130 !important;
-      border-color: rgba(255, 255, 255, 0.18) !important;
-      color: #F5F5F7 !important;
-    }
-    html.dark #activeVerticalBadge {
-      background-color: rgba(99, 102, 241, 0.28) !important;
-      color: #C7D2FE !important;
-    }
-    html.dark #infoPopover .border-b {
-      border-color: rgba(255, 255, 255, 0.12) !important;
-    }
-    html.dark #infoPopoverTitle,
-    html.dark #infoPopoverWhat,
-    html.dark #infoPopoverHow {
-      color: #F1F5F9 !important;
-    }
-
-    .zone-eyebrow {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-      color: var(--pw-indigo);
-    }
-
-    .explainer-strip {
-      background: var(--bg-card);
-      border: 1.5px solid #CBD5E1;
-      border-left: 4px solid var(--pw-indigo);
-      border-radius: 14px;
-      color: var(--text-primary);
-      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
-    }
-    html.dark .explainer-strip {
-      border-color: rgba(255, 255, 255, 0.16);
-      border-left-color: var(--pw-indigo);
-    }
-
-    .mac-segmented {
-      display: inline-flex;
-      background: rgba(118, 118, 128, 0.14);
-      padding: 3px;
-      border-radius: 10px;
-      border: 1px solid rgba(118, 118, 128, 0.20);
-    }
-    .bucket-btn {
-      transition: all 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
-      border-radius: 8px;
-      font-weight: 600;
-      white-space: nowrap;
-      color: var(--text-secondary);
-      cursor: pointer;
-    }
-    .bucket-btn.active {
-      background-color: #FFFFFF;
-      color: #1D1D1F;
-      font-weight: 700;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14);
-    }
-    html.dark .bucket-btn.active {
-      background-color: #2A3142;
-      color: #FFFFFF;
-    }
-
-    .subtab-btn {
-      transition: all 0.15s ease;
-      border-radius: 9999px;
-      border: 1px solid transparent;
-      font-weight: 600;
-      white-space: nowrap;
-      color: var(--text-secondary);
-      cursor: pointer;
-    }
-    .subtab-btn.active {
-      background-color: var(--pw-indigo-soft);
-      color: var(--pw-indigo);
-      border-color: rgba(90, 75, 218, 0.40);
-      font-weight: 700;
-    }
-
-    .vertical-item.active {
-      background-color: #5A4BDA;
-      color: #FFFFFF;
-      font-weight: 700;
-    }
-
-    .voice-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 14px;
-      border-radius: 9999px;
-      font-size: 12px;
-      font-weight: 700;
-      background-color: #1D1D1F;
-      color: #FFFFFF;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.15s ease;
-    }
+    html.dark input, html.dark select { background-color: #161B26 !important; color: #F5F5F7 !important; border-color: rgba(255,255,255,0.18) !important; }
+    html.dark #categoryMenuPopover, html.dark #infoPopover { background-color: #121620 !important; border-color: rgba(255,255,255,0.22) !important; color: #F5F5F7 !important; }
+    html.dark #categoryMenuPopover > div:first-child, html.dark #desktopVerticalList, html.dark #mobileVerticalPills { background-color: #0D1017 !important; border-color: rgba(255,255,255,0.12) !important; }
+    html.dark #subCategoryList button { color: #E5E7EB !important; }
+    html.dark #subCategoryList button:hover { background-color: rgba(99,102,241,0.24) !important; color: #FFFFFF !important; }
+    html.dark #desktopVerticalList button:not(.active), html.dark #mobileVerticalPills button:not(.active) { color: #CBD5E1 !important; background-color: transparent !important; border-color: rgba(255,255,255,0.16) !important; }
+    html.dark #desktopVerticalList button:not(.active):hover { background-color: rgba(255,255,255,0.08) !important; }
+    html.dark #categoryTriggerBtn, html.dark #themeToggleBtn, html.dark #guideModeBtn, html.dark header .rounded-full.bg-white\/85, html.dark .explainer-strip button.bg-white { background-color: #1B2130 !important; border-color: rgba(255,255,255,0.18) !important; color: #F5F5F7 !important; }
+    html.dark #activeVerticalBadge { background-color: rgba(99,102,241,0.28) !important; color: #C7D2FE !important; }
+    html.dark #infoPopover .border-b { border-color: rgba(255,255,255,0.12) !important; }
+    html.dark #infoPopoverTitle, html.dark #infoPopoverWhat, html.dark #infoPopoverHow { color: #F1F5F9 !important; }
+    .zone-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--pw-indigo); }
+    .explainer-strip { background: var(--bg-card); border: 1.5px solid #CBD5E1; border-left: 4px solid var(--pw-indigo); border-radius: 14px; color: var(--text-primary); box-shadow: 0 1px 4px rgba(15,23,42,0.04); }
+    html.dark .explainer-strip { border-color: rgba(255,255,255,0.16); border-left-color: var(--pw-indigo); }
+    .mac-segmented { display: inline-flex; background: rgba(118,118,128,0.14); padding: 3px; border-radius: 10px; border: 1px solid rgba(118,118,128,0.20); }
+    .bucket-btn { transition: all 0.18s cubic-bezier(0.2,0.8,0.2,1); border-radius: 8px; font-weight: 600; white-space: nowrap; color: var(--text-secondary); cursor: pointer; }
+    .bucket-btn.active { background-color: #FFFFFF; color: #1D1D1F; font-weight: 700; box-shadow: 0 1px 4px rgba(0,0,0,0.14); }
+    html.dark .bucket-btn.active { background-color: #2A3142; color: #FFFFFF; }
+    .subtab-btn { transition: all 0.15s ease; border-radius: 9999px; border: 1px solid transparent; font-weight: 600; white-space: nowrap; color: var(--text-secondary); cursor: pointer; }
+    .subtab-btn.active { background-color: var(--pw-indigo-soft); color: var(--pw-indigo); border-color: rgba(90,75,218,0.40); font-weight: 700; }
+    .chip-btn { padding: 4px 10px; border-radius: 9999px; font-size: 11px; font-weight: 700; background: var(--pw-indigo-soft); color: var(--pw-indigo); border: 1px solid rgba(90,75,218,0.25); cursor: pointer; transition: all 0.15s ease; }
+    .chip-btn:hover { background: #5A4BDA; color: #FFFFFF; }
+    .vertical-item.active { background-color: #5A4BDA; color: #FFFFFF; font-weight: 700; }
+    .voice-btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 9999px; font-size: 12px; font-weight: 700; background-color: #1D1D1F; color: #FFFFFF; cursor: pointer; white-space: nowrap; transition: all 0.15s ease; }
     html.dark .voice-btn { background-color: #2A3142; border: 1px solid rgba(255,255,255,0.16); }
     .voice-btn.speaking { background-color: #5A4BDA; }
-
     th.sortable { cursor: pointer; user-select: none; }
     th.sortable:hover { background-color: #2C2C2E; }
-
-    .info-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 16px;
-      height: 16px;
-      border-radius: 9999px;
-      font-size: 10px;
-      font-weight: 800;
-      font-style: italic;
-      font-family: Georgia, serif;
-      background: var(--pw-indigo-soft);
-      color: var(--pw-indigo);
-      border: 1px solid rgba(90, 75, 218, 0.45);
-      cursor: pointer;
-      vertical-align: middle;
-      margin-left: 4px;
-      flex-shrink: 0;
-    }
-    body.guide-mode .info-btn {
-      background: #FEF3C7;
-      color: #92400E;
-      border-color: #F59E0B;
-      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.28);
-    }
-
+    .info-btn { display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; border-radius: 9999px; font-size: 10px; font-weight: 800; font-style: italic; font-family: Georgia, serif; background: var(--pw-indigo-soft); color: var(--pw-indigo); border: 1px solid rgba(90,75,218,0.45); cursor: pointer; vertical-align: middle; margin-left: 4px; flex-shrink: 0; }
+    body.guide-mode .info-btn { background: #FEF3C7; color: #92400E; border-color: #F59E0B; box-shadow: 0 0 0 2px rgba(245,158,11,0.28); }
     .fade-in { animation: fadeIn 0.18s ease-out; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-thumb { background: rgba(128, 128, 128, 0.35); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb { background: rgba(128,128,128,0.35); border-radius: 9999px; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -333,8 +173,6 @@
 
   <!-- ==================== PROTECTED APP SHELL ==================== -->
   <div id="protectedAppShell" class="hidden flex-1 flex flex-col">
-
-    <!-- STICKY FROSTED GLASS HEADER -->
     <header class="sticky top-0 z-30 mac-glass-bar">
       <div class="max-w-[1380px] mx-auto px-3 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
         <div class="flex items-center gap-2.5 shrink-0">
@@ -348,6 +186,7 @@
             <span class="text-sm sm:text-base font-extrabold tracking-tight">YTWT</span>
             <span class="text-xs sm:text-sm font-medium opacity-70">Watchtower</span>
           </div>
+          <span id="freshnessPill" class="hidden xl:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-700 border border-emerald-500/30 whitespace-nowrap">● Live</span>
         </div>
 
         <button id="categoryTriggerBtn" onclick="toggleCategoryMenu(event)" class="flex items-center gap-2 bg-white border border-slate-300 rounded-full px-3.5 py-1.5 text-xs shadow-2xs transition cursor-pointer max-w-[230px] sm:max-w-xs">
@@ -361,28 +200,23 @@
             <span id="themeIcon">🌙</span>
             <span id="themeLabel" class="hidden md:inline">Dark</span>
           </button>
-
           <button id="guideModeBtn" onclick="toggleGuideMode()" class="inline-flex items-center gap-1 bg-white/85 border border-slate-300 text-xs font-semibold px-2.5 py-1.5 rounded-full transition cursor-pointer whitespace-nowrap">
             <span class="w-4 h-4 rounded-full bg-[#1D1D1F] text-white font-serif italic text-[10px] flex items-center justify-center">i</span>
             <span class="hidden md:inline">Guide</span>
           </button>
-
           <div class="flex items-center bg-white/85 border border-slate-300 rounded-full px-2.5 py-1.5 whitespace-nowrap">
             <select id="horizonSelect" class="bg-transparent text-[#5A4BDA] text-xs font-bold focus:outline-none cursor-pointer">
               <option value="4p">4P Progress</option>
               <option value="1p">1P Shift</option>
             </select>
           </div>
-
           <div class="flex items-center bg-white/85 border border-slate-300 rounded-full px-2.5 py-1.5 whitespace-nowrap">
             <select id="globalPeriodSelect" class="bg-transparent text-xs font-semibold focus:outline-none cursor-pointer"></select>
           </div>
-
           <a id="sheetExternalLink" href="#" target="_blank" class="hidden xl:inline-flex items-center gap-1 bg-[#1D1D1F] hover:bg-slate-800 text-xs font-semibold text-white px-3 py-1.5 rounded-full transition whitespace-nowrap">
             <span>Sheet</span>
             <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
           </a>
-
           <div class="flex items-center gap-1.5 bg-slate-900 text-white rounded-full pl-3 pr-1.5 py-1 text-xs whitespace-nowrap">
             <span id="loggedInEmailDisplay" class="font-semibold text-[11px] max-w-[170px] sm:max-w-[230px] truncate">Welcome</span>
             <span id="loggedInRoleBadge" class="px-1.5 py-0.5 rounded-full text-[9px] font-extrabold uppercase bg-[#5A4BDA] text-white">STAFF</span>
@@ -391,28 +225,20 @@
         </div>
       </div>
 
-      <!-- PRIMARY NAV -->
       <div class="border-t border-slate-200/80">
         <div class="max-w-[1380px] mx-auto px-3 sm:px-6 lg:px-8 py-2 flex items-center justify-between gap-2 overflow-x-auto no-scrollbar">
           <div class="mac-segmented">
-            <button id="navOverviewBtn" class="hidden bucket-btn px-3.5 sm:px-4 py-1 text-xs" data-bucket="overview">
-              Progress at a Glance
-            </button>
-            <button class="bucket-btn active px-3.5 sm:px-4 py-1 text-xs" data-bucket="summary">
-              Executive Summary
-            </button>
+            <button id="navOverviewBtn" class="hidden bucket-btn px-3.5 sm:px-4 py-1 text-xs" data-bucket="overview">Progress at a Glance</button>
+            <button class="bucket-btn active px-3.5 sm:px-4 py-1 text-xs" data-bucket="summary">Executive Summary</button>
             <button class="bucket-btn px-3.5 sm:px-4 py-1 text-xs flex items-center gap-1.5" data-bucket="deepdive">
               <span>Deep-Dive Cuts</span>
               <span id="navEmergingBadge" class="px-1.5 py-0.2 text-[10px] font-bold rounded-full bg-amber-200 text-amber-900">0</span>
             </button>
-            <button id="navAdminAuditBtn" class="hidden bucket-btn px-3.5 sm:px-4 py-1 text-xs" data-bucket="admin_audit">
-              Watchtower Health Audit
-            </button>
+            <button id="navAdminAuditBtn" class="hidden bucket-btn px-3.5 sm:px-4 py-1 text-xs" data-bucket="admin_audit">Watchtower Health Audit</button>
           </div>
         </div>
       </div>
 
-      <!-- SUB-VIEW BAR -->
       <div id="subtabContainer" class="hidden border-t border-slate-200/80">
         <div class="max-w-[1380px] mx-auto px-3 sm:px-6 lg:px-8 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
           <button class="subtab-btn active px-3.5 py-1 text-xs" data-tab="subjects">1. Chapter Gaps</button>
@@ -431,6 +257,21 @@
 
     <main class="flex-1 w-full">
 
+      <!-- WATCHTOWER NOT-READY / IN-PRODUCTION BANNER -->
+      <div id="watchtowerNotReadyBanner" class="hidden max-w-[1380px] mx-auto px-3 sm:px-6 lg:px-8 pt-6">
+        <div class="rounded-2xl border-2 border-rose-300 bg-rose-50 p-6 text-center space-y-2 shadow-sm">
+          <span class="inline-block px-3 py-1 rounded-full bg-rose-600 text-white text-[11px] font-extrabold uppercase tracking-wider">In Production</span>
+          <h2 id="notReadyTitle" class="text-lg font-extrabold text-rose-900">Watchtower is in production</h2>
+          <p id="notReadyMessage" class="text-sm text-rose-800 max-w-2xl mx-auto leading-relaxed">
+            Watchtower is in production, we will notify you once it's ready.
+          </p>
+          <div id="notReadyAdminDebug" class="hidden mt-3 mx-auto max-w-2xl rounded-xl bg-white border border-rose-200 p-3.5 text-left text-xs text-slate-800 font-mono">
+            <div class="font-bold text-rose-600 uppercase text-[10px] mb-1">Admin Diagnostic (Audit Report Reason)</div>
+            <div id="notReadyAdminReason">—</div>
+          </div>
+        </div>
+      </div>
+
       <!-- ==================== TAB: PROGRESS AT A GLANCE ==================== -->
       <section id="tab-overview" class="tab-panel hidden fade-in py-6 max-w-[1380px] mx-auto px-3 sm:px-6 lg:px-8 space-y-6">
         <div class="explainer-strip px-4 py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
@@ -442,22 +283,10 @@
         </div>
 
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
-          <div class="mac-card p-4">
-            <span class="text-[11px] font-semibold opacity-70">Tracked Categories</span>
-            <h2 id="ovTotalCats" class="mt-1.5 text-2xl font-extrabold">0</h2>
-          </div>
-          <div class="mac-card p-4">
-            <span class="text-[11px] font-semibold opacity-70">Avg PW Comp Share</span>
-            <h2 id="ovAvgCompShare" class="mt-1.5 text-2xl font-extrabold text-[#5A4BDA]">0.0%</h2>
-          </div>
-          <div class="mac-card p-4">
-            <span class="text-[11px] font-semibold opacity-70">Categories Gaining (4P)</span>
-            <h2 id="ovGainingCount" class="mt-1.5 text-2xl font-extrabold text-emerald-500">0</h2>
-          </div>
-          <div class="mac-card p-4">
-            <span class="text-[11px] font-semibold opacity-70">Total Critical Gaps (&lt;5%)</span>
-            <h2 id="ovTotalGaps" class="mt-1.5 text-2xl font-extrabold text-rose-500">0</h2>
-          </div>
+          <div class="mac-card p-4"><span class="text-[11px] font-semibold opacity-70">Tracked Categories</span><h2 id="ovTotalCats" class="mt-1.5 text-2xl font-extrabold">0</h2></div>
+          <div class="mac-card p-4"><span class="text-[11px] font-semibold opacity-70">Avg PW Comp Share</span><h2 id="ovAvgCompShare" class="mt-1.5 text-2xl font-extrabold text-[#5A4BDA]">0.0%</h2></div>
+          <div class="mac-card p-4"><span class="text-[11px] font-semibold opacity-70">Categories Gaining (4P)</span><h2 id="ovGainingCount" class="mt-1.5 text-2xl font-extrabold text-emerald-500">0</h2></div>
+          <div class="mac-card p-4"><span class="text-[11px] font-semibold opacity-70">Total Critical Gaps (&lt;5%)</span><h2 id="ovTotalGaps" class="mt-1.5 text-2xl font-extrabold text-rose-500">0</h2></div>
         </div>
 
         <div>
@@ -471,7 +300,6 @@
             <p class="text-xs opacity-70 mb-3">Comp Set Share % vs All-India Share %</p>
             <div class="h-60 sm:h-64"><canvas id="overviewRollupChart"></canvas></div>
           </div>
-
           <div class="space-y-4">
             <div class="mac-card p-4 border-l-4 border-l-emerald-500">
               <h4 class="text-xs font-extrabold uppercase tracking-wider text-emerald-600 mb-2">Top Gaining (4P Momentum)</h4>
@@ -486,9 +314,7 @@
 
         <div class="mac-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="flex flex-wrap items-center gap-2.5">
-            <select id="ovVerticalFilter" class="border border-slate-300 rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold">
-              <option value="ALL">All PW Verticals</option>
-            </select>
+            <select id="ovVerticalFilter" class="border border-slate-300 rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold"><option value="ALL">All PW Verticals</option></select>
             <select id="ovStatusFilter" class="border border-slate-300 rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold">
               <option value="ALL">All Standing Tiers</option>
               <option value="DOMINANT">Dominant (&ge; 50%)</option>
@@ -682,10 +508,10 @@
             <span class="zone-eyebrow block">Zone 03 • Visual Diagnostics (The "Why")</span>
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-5">
               <div class="mac-card p-4 sm:p-5 lg:col-span-2">
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                   <div>
                     <h3 class="text-sm sm:text-base font-bold flex items-center">Multi-Period Share Trajectory<button class="info-btn" data-info="chart_trajectory">i</button></h3>
-                    <p class="text-xs opacity-70">Last 8 periods momentum across PW and top competitors</p>
+                    <p id="tldrTrajectory" class="text-[11px] font-semibold text-[#5A4BDA] mt-0.5">—</p>
                   </div>
                   <select id="trendGroupCut" class="border border-slate-300 rounded-full px-3 py-1 text-xs font-semibold">
                     <option value="pw_vs_top">PW Channels vs Top 3 Comps</option>
@@ -697,9 +523,9 @@
                 <div class="h-60 sm:h-72"><canvas id="channelTrendChart"></canvas></div>
               </div>
               <div class="mac-card p-4 sm:p-5">
-                <div class="mb-4">
+                <div class="mb-2">
                   <h3 class="text-sm sm:text-base font-bold flex items-center">India Market Share Split<button class="info-btn" data-info="chart_donut">i</button></h3>
-                  <p class="text-xs opacity-70">PW vs Tracked Comps vs Rest of India</p>
+                  <p id="tldrDonut" class="text-[11px] font-semibold text-[#5A4BDA] mt-0.5">—</p>
                 </div>
                 <div class="h-60 sm:h-72 flex items-center justify-center"><canvas id="marketDonutChart"></canvas></div>
               </div>
@@ -707,7 +533,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-5">
               <div class="mac-card p-4 sm:p-5">
                 <h3 class="text-sm sm:text-base font-bold flex items-center">Subject Health Scorecard<button class="info-btn" data-info="brief_chart_subj">i</button></h3>
-                <p class="text-xs opacity-70 mb-3">PW Share % by subject</p>
+                <p id="tldrSubject" class="text-[11px] font-semibold text-[#5A4BDA] mt-0.5 mb-2">—</p>
                 <div class="h-56 sm:h-64"><canvas id="briefSubjectChart"></canvas></div>
               </div>
               <div class="mac-card p-4 sm:p-5">
@@ -731,7 +557,7 @@
               <div class="px-4 sm:px-5 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h3 class="text-sm sm:text-base font-bold">Top 8 Must-Win Chapters (Ranked by Recoverable Views)</h3>
-                  <p class="text-xs opacity-70">High-demand chapters with automated leak diagnosis & role-specific copy buttons</p>
+                  <p class="text-xs opacity-70">Inline bars show PW Share % at a glance with role-specific copy buttons</p>
                 </div>
                 <button onclick="switchToDeepDive('subjects')" class="text-xs font-bold text-[#5A4BDA] hover:underline cursor-pointer">Open Full Chapter Matrix →</button>
               </div>
@@ -836,26 +662,35 @@
           </div>
         </div>
 
-        <div class="mac-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div class="flex flex-wrap items-center gap-2.5">
-            <select id="subjectFilterSelect" class="border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold"><option value="ALL">All Subjects</option></select>
-            <select id="gapFilterSelect" class="border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold">
-              <option value="all">All Chapters</option>
-              <option value="must_win">Must-Win Battlegrounds</option>
-              <option value="defend">Defend & Protect</option>
-              <option value="critical">Critical Gaps (PW &lt; 5%)</option>
-              <option value="opportunity">Growth Opps (PW &lt; 15%)</option>
-            </select>
-            <select id="diagFilterSelect" class="border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold">
-              <option value="ALL">All Diagnoses</option>
-              <option value="Supply Deficit">Supply Deficit</option>
-              <option value="SEO / Packaging">SEO / Packaging</option>
-              <option value="Freshness Decay">Freshness Decay</option>
-            </select>
+        <div class="mac-card p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2.5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <select id="subjectFilterSelect" class="border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold"><option value="ALL">All Subjects</option></select>
+              <select id="gapFilterSelect" class="border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold">
+                <option value="all">All Chapters</option>
+                <option value="must_win">Must-Win Battlegrounds</option>
+                <option value="defend">Defend & Protect</option>
+                <option value="critical">Critical Gaps (PW &lt; 5%)</option>
+                <option value="opportunity">Growth Opps (PW &lt; 15%)</option>
+              </select>
+              <select id="diagFilterSelect" class="border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold">
+                <option value="ALL">All Diagnoses</option>
+                <option value="Supply Deficit">Supply Deficit</option>
+                <option value="SEO / Packaging">SEO / Packaging</option>
+                <option value="Freshness Decay">Freshness Decay</option>
+              </select>
+            </div>
+            <div class="flex items-center gap-2">
+              <input id="chapterSearchInput" type="text" placeholder="Search chapter..." class="border border-slate-300 rounded-xl px-3 py-2 text-xs sm:w-44">
+              <button onclick="exportChaptersCSV()" class="px-3.5 py-2 rounded-xl bg-[#1D1D1F] text-white text-xs font-semibold cursor-pointer">Export CSV</button>
+            </div>
           </div>
-          <div class="flex items-center gap-2">
-            <input id="chapterSearchInput" type="text" placeholder="Search chapter..." class="border border-slate-300 rounded-xl px-3 py-2 text-xs sm:w-44">
-            <button onclick="exportChaptersCSV()" class="px-3.5 py-2 rounded-xl bg-[#1D1D1F] text-white text-xs font-semibold cursor-pointer">Export CSV</button>
+          <div class="flex flex-wrap items-center gap-1.5 pt-1 border-t border-slate-200/70 dark:border-slate-800">
+            <span class="text-[10px] font-bold uppercase opacity-60 mr-1">Quick Filters:</span>
+            <button type="button" class="chip-btn" onclick="applyChapterQuickChip('must_win')">Must-Win Only</button>
+            <button type="button" class="chip-btn" onclick="applyChapterQuickChip('critical')">Critical &lt;5%</button>
+            <button type="button" class="chip-btn" onclick="applyChapterQuickChip('seo')">SEO / Packaging Fixes</button>
+            <button type="button" class="chip-btn" onclick="applyChapterQuickChip('reset')">Reset All</button>
           </div>
         </div>
 
@@ -899,6 +734,7 @@
               <option value="Stable">Stable</option>
             </select>
             <select id="movementChannelSelect" class="border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold"><option value="ALL">All PW Channels</option></select>
+            <button type="button" class="chip-btn" onclick="document.getElementById('movementTypeSelect').value='Losing'; renderMovementTable();">PW Losing WoW</button>
           </div>
           <div class="flex items-center gap-2">
             <input id="movementSearchInput" type="text" placeholder="Search chapter or keywords..." class="border border-slate-300 rounded-xl px-3 py-2 text-xs sm:w-48">
@@ -1147,8 +983,8 @@
     // ============================================================
     // STRICT @PW.LIVE GOOGLE SSO + NAME PARSER
     // ============================================================
-    const ADMIN_EMAILS = ["marketing_ops@pw.live"];
-    const HOD_EMAILS = ["satish.sharma1@pw.live", "anup.mahakud@pw.live", "rishikesh.adepwar@pw.live", "dushyant.saraswat@pw.live", "praphul.singh@pw.live", "priyank.joshi1@pw.live"];
+    const ADMIN_EMAILS = ["marketing_ops@pw.live", "priyank.joshi1@pw.live"];
+    const HOD_EMAILS = [];
     const GOOGLE_CLIENT_ID = "264163058670-2eu0cojsfpv4j81j191ufm97bfao08a9.apps.googleusercontent.com";
 
     let currentUserEmail = null;
@@ -1307,12 +1143,7 @@
     }
 
     function sanitizeSpeechText(raw) {
-      return String(raw || '')
-        .replace(/[%]/g, ' percent ')
-        .replace(/[&]/g, ' and ')
-        .replace(/[•|→|▶|⏹|★|▲|▼]/g, ' ')
-        .replace(/\s+/g, ' ')
-        .trim();
+      return String(raw || '').replace(/[%]/g, ' percent ').replace(/[&]/g, ' and ').replace(/[•|→|▶|⏹|★|▲|▼]/g, ' ').replace(/\s+/g, ' ').trim();
     }
 
     function buildVoiceSentences(tabKey) {
@@ -1340,20 +1171,13 @@
       if (tabKey === 'subjects') {
         const topGap = [...currentData.chapters].sort((a, b) => (b.recoverable_views || 0) - (a.recoverable_views || 0))[0];
         if (!topGap) return [`Subject and Chapter Gaps for ${cat}.`];
-        return [
-          `Chapter Gaps briefing for ${cat}.`,
-          `There are ${currentData.kpis.weak_chapters} critical blind-spot chapters where P W holds under five percent share.`,
-          `The largest recoverable opportunity is ${topGap.chapter} in ${topGap.subject}, where ${topGap.top_competitor} leads by ${topGap.gap.toFixed(1)} percentage points, representing ${(topGap.recoverable_views || 0).toLocaleString()} recoverable views.`
-        ];
+        return [`Chapter Gaps briefing for ${cat}.`, `There are ${currentData.kpis.weak_chapters} critical blind-spot chapters where P W holds under five percent share.`, `The largest recoverable opportunity is ${topGap.chapter} in ${topGap.subject}, where ${topGap.top_competitor} leads by ${topGap.gap.toFixed(1)} percentage points, representing ${(topGap.recoverable_views || 0).toLocaleString()} recoverable views.`];
       }
       if (tabKey === 'movement') {
         const losing = currentData.movement.filter(m => m.movement_type === 'Losing');
         const gaining = currentData.movement.filter(m => m.movement_type === 'Gaining');
         const worst = [...losing].sort((a, b) => a.wow_change - b.wow_change)[0];
-        const lines = [
-          `Weekly Action Plan briefing for ${cat}.`,
-          `${gaining.length} chapters gained share week over week, while ${losing.length} chapters lost share.`
-        ];
+        const lines = [`Weekly Action Plan briefing for ${cat}.`, `${gaining.length} chapters gained share week over week, while ${losing.length} chapters lost share.`];
         if (worst) lines.push(`Top priority drop: ${worst.chapter} on ${worst.channel}, down ${Math.abs(worst.wow_change).toFixed(1)} percentage points, tagged as ${worst.diagnosis}.`);
         return lines;
       }
@@ -1361,26 +1185,17 @@
         const bestEff = [...comps].sort((a, b) => b.views_per_video - a.views_per_video)[0];
         const pwVids = pwLimited.reduce((a, c) => a + c.video_count, 0);
         const pwVpv = pwVids > 0 ? Math.round(pwLimited.reduce((a, c) => a + c.abs_views, 0) / pwVids) : 0;
-        const lines = [
-          `Channel Efficiency briefing for ${cat}.`,
-          `P W averages ${pwVpv.toLocaleString()} views per video across ${pwVids} tracked uploads.`
-        ];
+        const lines = [`Channel Efficiency briefing for ${cat}.`, `P W averages ${pwVpv.toLocaleString()} views per video across ${pwVids} tracked uploads.`];
         if (bestEff) lines.push(`${bestEff.channel} leads rival efficiency with ${bestEff.views_per_video.toLocaleString()} views per video across ${bestEff.video_count} videos.`);
         return lines;
       }
       if (tabKey === 'battlecard') {
         const rivalName = document.getElementById('battlecardRivalSelect').value || "your selected rival";
-        return [
-          `One versus one battlecard comparing P W against ${rivalName} in ${cat}.`,
-          `P W wins ${document.getElementById('bcPwWins').textContent} chapters, while ${rivalName} leads in ${document.getElementById('bcRivalWins').textContent} chapters.`
-        ];
+        return [`One versus one battlecard comparing P W against ${rivalName} in ${cat}.`, `P W wins ${document.getElementById('bcPwWins').textContent} chapters, while ${rivalName} leads in ${document.getElementById('bcRivalWins').textContent} chapters.`];
       }
       if (tabKey === 'progress') {
         const dim = document.getElementById('progressDimensionSelect').value || 'channels';
-        return [
-          `Four-Period Progress Matrix for ${cat}, currently viewing ${dim}.`,
-          `Use the streak column to separate multi-week momentum from single-week spikes.`
-        ];
+        return [`Four-Period Progress Matrix for ${cat}, currently viewing ${dim}.`, `Use the streak column to separate multi-week momentum from single-week spikes.`];
       }
       if (tabKey === 'upcoming') {
         const topNew = (currentData.upcoming_players || [])[0];
@@ -1396,12 +1211,8 @@
       const nextChunk = sanitizeSpeechText(speechQueue.shift());
       if (!nextChunk) { speakNextInQueue(); return; }
       const utterance = new SpeechSynthesisUtterance(nextChunk);
-      if (preferredUkMaleVoice) {
-        utterance.voice = preferredUkMaleVoice;
-        utterance.lang = preferredUkMaleVoice.lang || 'en-GB';
-      } else {
-        utterance.lang = 'en-GB';
-      }
+      if (preferredUkMaleVoice) { utterance.voice = preferredUkMaleVoice; utterance.lang = preferredUkMaleVoice.lang || 'en-GB'; }
+      else { utterance.lang = 'en-GB'; }
       utterance.rate = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) ? 1.05 : 1.20;
       utterance.pitch = 1.0;
       utterance.onend = () => { if (isSpeakingQueue) speakNextInQueue(); };
@@ -1420,7 +1231,7 @@
     }
 
     // ============================================================
-    // CASCADING PW VERTICAL & VERNACULAR MENU
+    // STANDARDIZED NOMENCLATURE & CASCADING MENU (RED FOR UNREADY)
     // ============================================================
     let verticalGroups = {}, activeVerticalName = "";
     const verticalOrder = [
@@ -1433,12 +1244,20 @@
       "PW Skills & Others"
     ];
 
+    function formatCategoryDisplayClient(raw) {
+      const s = String(raw || '').trim();
+      if (/^(?:[3-9]|1[0-2])$/.test(s)) return `Class ${s}`;
+      const m = s.match(/^([3-9]|1[0-2])[\s_-]+(.+)$/);
+      if (m) return `Class ${m[1]} ${m[2].replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase())}`;
+      return s;
+    }
+
     function inferVerticalClientSide(catName) {
       const c = String(catName || '').toUpperCase();
-      if (/ASSAM|GUJARAT|MAHARASHTRA|MARATHI|BENGAL|WB |WBPSC|WBCS|ODISHA|ODIA|TAMIL|KARNATAKA|KANNADA|TELANGANA|ANDHRA|TELUGU|MALAYALAM|KERALA|PUNJAB|JKBOSE|JAC BOARD|CHHATTISGARH|UP BOARD|BIHAR BOARD|MP BOARD|RAJASTHAN BOARD|VERNACULAR|HARYANA|JHARKHAND|MHT CET|KCET|WBJEE/.test(c)) return "Vernacular & State Boards";
+      if (/BANGLA|BENGAL|BENGALI|ASSAM|ASSAMESE|GUJARAT|GUJARATI|MAHARASHTRA|MARATHI|ODISHA|ODIA|ORIYA|TAMIL|KARNATAKA|KANNADA|TELANGANA|ANDHRA|TELUGU|MALAYALAM|KERALA|PUNJAB|PUNJABI|JKBOSE|JAC BOARD|CHHATTISGARH|UP BOARD|BIHAR BOARD|MP BOARD|RAJASTHAN BOARD|VERNACULAR|HARYANA|JHARKHAND|MHT CET|KCET|WBJEE|WB |WBPSC|WBCS|HINDI MEDIUM/.test(c)) return "Vernacular & State Boards";
       if (/JEE|GATE|ESE|AE\/JE|AE |JE |ENGINEERING|BITSAT/.test(c)) return "Engineering (IIT JEE)";
       if (/NEET|MEDICAL|NURSING|PHARMA|AIIMS/.test(c)) return "Medical (NEET)";
-      if (/CLASS|CBSE|ICSE|FOUNDATION|OLYMPIAD|CURIOUSJR|SCHOOL/.test(c)) return "Foundation & National Boards";
+      if (/^(?:[3-9]|1[0-2])$/.test(c) || /^(?:CLASS\s*)?(?:[3-9]|1[0-2])\b/.test(c) || /CBSE|ICSE|FOUNDATION|OLYMPIAD|CURIOUSJR|SCHOOL/.test(c)) return "Foundation & National Boards";
       if (/UPSC|SSC|BANK|IBPS|SBI|RBI|JAIIB|CAIIB|DEFENCE|NDA|CDS|AFCAT|PSC|RAILWAY|RRB|TET|CTET|TEACHING|JUDICIARY|POLICE/.test(c)) return "Govt Job Exams";
       if (/CA |CA-|CS |CMA|ACCA|CFA|CLAT|LAW|CAT|MBA|IPMAT|GMAT|CUET|UGC|CSIR|NET|IIT JAM|NIMCET|DESIGN|COMMERCE/.test(c)) return "UG, PG & Professional";
       return "PW Skills & Others";
@@ -1447,8 +1266,9 @@
     function buildCascadingCategoryMenu(categories) {
       verticalGroups = {};
       categories.forEach(it => {
-        const v = it.vertical || inferVerticalClientSide(it.name);
-        (verticalGroups[v] = verticalGroups[v] || []).push(it);
+        const label = it.name || formatCategoryDisplayClient(it.raw_name);
+        const v = it.vertical || inferVerticalClientSide(label);
+        (verticalGroups[v] = verticalGroups[v] || []).push({ ...it, name: label, vertical: v });
       });
       const avail = verticalOrder.filter(v => verticalGroups[v]?.length);
       Object.keys(verticalGroups).forEach(v => { if (!avail.includes(v)) avail.push(v); });
@@ -1478,10 +1298,14 @@
       document.getElementById('activeVerticalHeading').textContent = activeVerticalName;
       const filtered = items.filter(it => !q || it.name.toLowerCase().includes(q));
       document.getElementById('subCategoryList').innerHTML = filtered.length ? filtered.map(it => {
-        const sel = currentData && currentData.category === it.name;
+        const sel = currentData && (currentData.category === it.name || currentData.raw_category === it.raw_name);
+        const notReady = it.is_ready === false;
+        const textCls = notReady
+          ? 'text-rose-600 font-bold hover:bg-rose-50'
+          : (sel ? 'bg-[#EEF0FF] text-[#5A4BDA] font-bold' : 'hover:bg-slate-100');
         return `<button type="button" onclick="chooseCategoryFromMenu('${it.slug}','${it.name.replace(/'/g, "\\'")}','${activeVerticalName.replace(/'/g, "\\'")}')"
-          class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold flex items-center justify-between cursor-pointer ${sel ? 'bg-[#EEF0FF] text-[#5A4BDA] font-bold' : 'hover:bg-slate-100'}">
-          <span>${it.name}</span>${sel ? '<span>✓</span>' : ''}</button>`;
+          class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold flex items-center justify-between cursor-pointer ${textCls}">
+          <span>${it.name}${notReady ? ' •' : ''}</span>${sel && !notReady ? '<span>✓</span>' : (notReady ? '<span class="text-[9px] uppercase px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-600">Pending</span>' : '')}</button>`;
       }).join('') : `<div class="text-xs opacity-50 py-6 text-center">No matches</div>`;
     }
     document.getElementById('catMenuSearch').addEventListener('input', renderSubCategoryItems);
@@ -1498,8 +1322,9 @@
 
     async function chooseCategoryFromMenu(slug, name, verticalName) {
       document.getElementById('categoryMenuPopover').classList.add('hidden');
+      const meta = (manifestData?.categories || []).find(c => c.slug === slug);
       await loadCategory(slug);
-      switchToTopBucket('summary');
+      if (meta && meta.is_ready !== false) switchToTopBucket('summary');
     }
 
     // ============================================================
@@ -1597,8 +1422,19 @@
       });
     }
 
+    function applyChapterQuickChip(mode) {
+      const gf = document.getElementById('gapFilterSelect');
+      const df = document.getElementById('diagFilterSelect');
+      if (mode === 'must_win') { gf.value = 'must_win'; df.value = 'ALL'; }
+      else if (mode === 'critical') { gf.value = 'critical'; df.value = 'ALL'; }
+      else if (mode === 'seo') { gf.value = 'all'; df.value = 'SEO / Packaging'; }
+      else { gf.value = 'all'; df.value = 'ALL'; document.getElementById('subjectFilterSelect').value = 'ALL'; document.getElementById('chapterSearchInput').value = ''; }
+      renderChapterTable();
+    }
+
     function switchToTopBucket(bucketName) {
       stopVoiceBrief();
+      document.getElementById('watchtowerNotReadyBanner').classList.add('hidden');
       document.querySelectorAll('.bucket-btn').forEach(b => b.classList.toggle('active', b.dataset.bucket === bucketName));
       document.getElementById('subtabContainer').classList.toggle('hidden', bucketName !== 'deepdive');
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
@@ -1611,6 +1447,7 @@
 
     function switchToDeepDive(tabName = 'subjects') {
       stopVoiceBrief();
+      document.getElementById('watchtowerNotReadyBanner').classList.add('hidden');
       document.querySelectorAll('.bucket-btn').forEach(b => b.classList.toggle('active', b.dataset.bucket === 'deepdive'));
       const sub = document.getElementById('subtabContainer');
       sub.classList.remove('hidden');
@@ -1632,6 +1469,11 @@
         manifestData = await res.json();
         document.getElementById('footerTimestamp').textContent = `Last Synced: ${manifestData.generated_at}`;
 
+        const pill = document.getElementById('freshnessPill');
+        if (pill && manifestData.generated_at) {
+          pill.textContent = `● Synced: ${String(manifestData.generated_at).split(' ')[0]}`;
+        }
+
         const verts = [...new Set((manifestData.categories || []).map(c => c.vertical || inferVerticalClientSide(c.name)))].sort();
         document.getElementById('ovVerticalFilter').innerHTML = '<option value="ALL">All PW Verticals</option>' + verts.map(v => `<option value="${v}">${v}</option>`).join('');
 
@@ -1644,7 +1486,8 @@
 
         buildCascadingCategoryMenu(manifestData.categories || []);
         if (manifestData.categories.length > 0) {
-          await loadCategory(manifestData.categories[0].slug);
+          const firstReady = manifestData.categories.find(c => c.is_ready !== false) || manifestData.categories[0];
+          await loadCategory(firstReady.slug);
         }
 
         if (currentUserRole === 'ADMIN' || currentUserRole === 'HOD') switchToTopBucket('overview');
@@ -1654,6 +1497,29 @@
 
     async function loadCategory(slug) {
       stopVoiceBrief();
+      const meta = (manifestData?.categories || []).find(c => c.slug === slug);
+      const banner = document.getElementById('watchtowerNotReadyBanner');
+
+      if (meta && meta.is_ready === false) {
+        document.getElementById('activeVerticalBadge').textContent = meta.vertical || inferVerticalClientSide(meta.name);
+        document.getElementById('activeCategoryLabel').textContent = meta.name;
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById('subtabContainer').classList.add('hidden');
+        banner.classList.remove('hidden');
+
+        document.getElementById('notReadyTitle').textContent = `${meta.name} — Watchtower is in production`;
+        const adminBox = document.getElementById('notReadyAdminDebug');
+        if (currentUserRole === 'ADMIN') {
+          adminBox.classList.remove('hidden');
+          document.getElementById('notReadyAdminReason').textContent =
+            `Status: ${meta.audit_status || 'NOT READY'} | Reason: ${meta.audit_reason || 'Watchtower data not generated yet in audit report.'}`;
+        } else {
+          adminBox.classList.add('hidden');
+        }
+        return;
+      }
+
+      banner.classList.add('hidden');
       document.getElementById('loadingBanner').classList.remove('hidden');
       try {
         if (!categoryCache[slug]) {
@@ -1691,6 +1557,14 @@
       if (d === 'Freshness Decay') return `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-500/15 text-purple-600 border border-purple-500/30 whitespace-nowrap">Freshness Decay</span>`;
       return `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600 whitespace-nowrap">Healthy</span>`;
     };
+    const formatShareBar = pct => {
+      const clamped = Math.max(0, Math.min(100, pct || 0));
+      const color = clamped >= 40 ? 'bg-indigo-500' : clamped >= 15 ? 'bg-emerald-500' : 'bg-rose-500';
+      return `<div class="inline-flex items-center gap-2 justify-end">
+        <div class="w-12 h-1.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden"><div class="h-full ${color}" style="width:${clamped}%"></div></div>
+        <span class="font-bold w-11 text-right">${clamped.toFixed(1)}%</span>
+      </div>`;
+    };
     const getChShare = c => (selectedPeriod && c.period_shares?.[selectedPeriod] !== undefined) ? c.period_shares[selectedPeriod] : c.latest_share;
     const getChDelta = c => horizonMode === '4p' ? c.delta_4p : c.delta_1p;
 
@@ -1712,6 +1586,7 @@
       const q = document.getElementById('ovSearchInput').value.toLowerCase();
       return applySort(cats.map(c => ({
         name: c.name, slug: c.slug, vertical: c.vertical || inferVerticalClientSide(c.name),
+        is_ready: c.is_ready !== false,
         pw_share_limited: c.pw_share_limited ?? 0, pw_delta_4p: c.pw_delta_4p ?? 0,
         pw_share_overall: c.pw_share_overall ?? 0, pw_views: c.pw_views ?? 0,
         top_rival: c.top_rival || '—', top_rival_share: c.top_rival_share ?? 0,
@@ -1770,8 +1645,8 @@
       document.getElementById('overviewTableBody').innerHTML = rows.length ? rows.map(r => `
         <tr>
           <td class="px-4 py-2.5 text-xs font-bold text-[#5A4BDA] whitespace-nowrap">${r.vertical}</td>
-          <td class="px-4 py-2.5 font-bold whitespace-nowrap">${r.name}</td>
-          <td class="px-4 py-2.5 text-right font-extrabold">${r.pw_share_limited.toFixed(1)}%</td>
+          <td class="px-4 py-2.5 font-bold whitespace-nowrap ${!r.is_ready ? 'text-rose-600' : ''}">${r.name}${!r.is_ready ? ' (Pending)' : ''}</td>
+          <td class="px-4 py-2.5 text-right">${formatShareBar(r.pw_share_limited)}</td>
           <td class="px-4 py-2.5 text-right whitespace-nowrap">${formatDelta(r.pw_delta_4p)}</td>
           <td class="px-4 py-2.5 text-right">${r.pw_share_overall.toFixed(1)}%</td>
           <td class="px-4 py-2.5 text-right">${r.pw_views.toLocaleString()}</td>
@@ -1837,7 +1712,7 @@
       document.getElementById('pulsePwPortfolioBody').innerHTML = pws.map(c => `
         <tr>
           <td class="px-4 py-2.5 font-bold whitespace-nowrap"><span class="px-1.5 py-0.5 text-[10px] font-bold rounded bg-[#1D1D1F] text-white mr-1.5">PW</span>${c.channel}</td>
-          <td class="px-4 py-2.5 text-right font-extrabold">${getChShare(c).toFixed(2)}%</td>
+          <td class="px-4 py-2.5 text-right">${formatShareBar(getChShare(c))}</td>
           <td class="px-4 py-2.5 text-right">${formatDelta(c.delta_1p)}</td>
           <td class="px-4 py-2.5 text-right">${formatDelta(c.delta_4p)}</td>
           <td class="px-4 py-2.5 text-right">${c.abs_views.toLocaleString()}</td>
@@ -1852,7 +1727,7 @@
           <td class="px-4 py-3"><div class="font-bold">${r.chapter}</div><div class="text-xs opacity-60">${r.subject}</div></td>
           <td class="px-4 py-3">${formatDiagBadge(r.diagnosis)}</td>
           <td class="px-4 py-3 text-right font-extrabold text-emerald-500">+${(r.recoverable_views || 0).toLocaleString()}</td>
-          <td class="px-4 py-3 text-right font-bold text-rose-500">${r.pw_share.toFixed(1)}%</td>
+          <td class="px-4 py-3 text-right">${formatShareBar(r.pw_share)}</td>
           <td class="px-4 py-3 whitespace-nowrap opacity-80">${r.top_competitor} (${r.top_comp_share.toFixed(1)}%)</td>
           <td class="px-4 py-3 text-center whitespace-nowrap space-x-1">
             <button onclick="copyChapterTicket('${r.chapter.replace(/'/g, "\\'")}','${r.subject.replace(/'/g, "\\'")}','SEO',${r.recoverable_views || 0},'${r.diagnosis}')" class="px-2 py-1 text-[11px] font-semibold rounded-full bg-amber-500/15 text-amber-600 cursor-pointer">SEO Fix</button>
@@ -1872,6 +1747,20 @@
     function renderSummaryCharts() {
       if (!currentData) return;
       const d = currentData, pal = ['#5A4BDA', '#10B981', '#F59E0B', '#3B82F6', '#EF4444', '#06B6D4', '#8B5CF6', '#64748B'];
+
+      const pws = d.channels_limited.filter(c => c.is_pw);
+      const pwDelta4p = pws.reduce((a, c) => a + c.delta_4p, 0);
+      document.getElementById('tldrTrajectory').textContent = `TL;DR: PW is ${pwDelta4p >= 0 ? 'up +' : 'down '}${pwDelta4p.toFixed(1)}pp over the last 4 periods.`;
+
+      const pwOv = d.channels_overall.filter(c => c.is_pw).reduce((a, c) => a + getChShare(c), 0);
+      const tcOv = d.channels_overall.filter(c => c.is_tracked_comp).reduce((a, c) => a + getChShare(c), 0);
+      const restOv = Math.max(0, +(100 - pwOv - tcOv).toFixed(1));
+      document.getElementById('tldrDonut').textContent = `TL;DR: Independent educators hold ${restOv}% of India views.`;
+
+      const se = Object.entries(d.subject_summary_limited).sort((a, b) => b[1].pw_share - a[1].pw_share);
+      const weakSubj = se[se.length - 1];
+      document.getElementById('tldrSubject').textContent = weakSubj ? `TL;DR: ${weakSubj[0]} needs focus (${weakSubj[1].pw_share.toFixed(1)}% PW share).` : '—';
+
       if (charts.trend) charts.trend.destroy();
       const tc = document.getElementById('trendGroupCut').value, isSt = tc === 'pw_stacked';
       const list = (tc === 'pw_only' || isSt) ? d.channels_limited.filter(c => c.is_pw) : tc === 'all_top' ? d.channels_limited.slice(0, 8) : [...d.channels_limited.filter(c => c.is_pw), ...d.channels_limited.filter(c => !c.is_pw).slice(0, 3)];
@@ -1882,16 +1771,13 @@
       });
 
       if (charts.donut) charts.donut.destroy();
-      const pwOv = d.channels_overall.filter(c => c.is_pw).reduce((a, c) => a + getChShare(c), 0);
-      const tcOv = d.channels_overall.filter(c => c.is_tracked_comp).reduce((a, c) => a + getChShare(c), 0);
       charts.donut = new Chart(document.getElementById('marketDonutChart'), {
         type: 'doughnut',
-        data: { labels: ['PW (IN)', 'Tracked Comps', 'Rest of IN'], datasets: [{ data: [+pwOv.toFixed(1), +tcOv.toFixed(1), Math.max(0, +(100 - pwOv - tcOv).toFixed(1))], backgroundColor: ['#5A4BDA', '#334155', '#94A3B8'], borderWidth: 0 }] },
+        data: { labels: ['PW (IN)', 'Tracked Comps', 'Rest of IN'], datasets: [{ data: [+pwOv.toFixed(1), +tcOv.toFixed(1), restOv], backgroundColor: ['#5A4BDA', '#334155', '#94A3B8'], borderWidth: 0 }] },
         options: { responsive: true, maintainAspectRatio: false, cutout: '66%', plugins: { legend: { position: 'bottom' } } }
       });
 
       if (charts.briefSubj) charts.briefSubj.destroy();
-      const se = Object.entries(d.subject_summary_limited).sort((a, b) => b[1].pw_share - a[1].pw_share);
       charts.briefSubj = new Chart(document.getElementById('briefSubjectChart'), {
         type: 'bar',
         data: { labels: se.map(([s]) => s), datasets: [{ data: se.map(([, i]) => i.pw_share), backgroundColor: '#5A4BDA', borderRadius: 6 }] },
@@ -1910,7 +1796,12 @@
       const sc = d.channels_limited.filter(c => c.avg_occurrence > 0 && c.avg_ranking > 0);
       charts.scatter = new Chart(document.getElementById('seoScatterChart'), {
         type: 'scatter',
-        data: { datasets: [{ label: 'PW', data: sc.filter(c => c.is_pw).map(c => ({ x: c.avg_occurrence, y: c.avg_ranking })), backgroundColor: '#5A4BDA', pointRadius: 6 }, { label: 'Rivals', data: sc.filter(c => !c.is_pw).map(c => ({ x: c.avg_occurrence, y: c.avg_ranking })), backgroundColor: '#64748B', pointRadius: 5 }] },
+        data: {
+          datasets: [
+            { label: 'PW', data: sc.filter(c => c.is_pw).map(c => ({ x: c.avg_occurrence, y: c.avg_ranking })), backgroundColor: '#5A4BDA', pointRadius: 6 },
+            { label: 'Rivals', data: sc.filter(c => !c.is_pw).map(c => ({ x: c.avg_occurrence, y: c.avg_ranking })), backgroundColor: '#64748B', pointRadius: 5 }
+          ]
+        },
         options: { responsive: true, maintainAspectRatio: false, scales: { y: { reverse: true } } }
       });
     }
@@ -2002,13 +1893,14 @@
     }
 
     function renderChapterTable() {
+      if (!currentData) return;
       const subj = document.getElementById('subjectFilterSelect').value, gf = document.getElementById('gapFilterSelect').value, df = document.getElementById('diagFilterSelect').value, q = document.getElementById('chapterSearchInput').value.toLowerCase();
       const rows = applySort(currentData.chapters.filter(r => (subj === 'ALL' || r.subject === subj) && (df === 'ALL' || r.diagnosis === df) && (gf === 'all' || (gf === 'must_win' && r.quadrant === 'Must-Win Battleground') || (gf === 'defend' && r.quadrant === 'Defend & Protect') || (gf === 'critical' && r.pw_share < 5) || (gf === 'opportunity' && r.pw_share < 15)) && (!q || r.chapter.toLowerCase().includes(q) || r.subject.toLowerCase().includes(q))), 'chapters');
       document.getElementById('chapterTableBody').innerHTML = rows.map(r => `<tr>
         <td class="px-4 py-2.5"><div class="font-semibold">${r.chapter}</div><div class="text-xs opacity-60">${r.subject}</div></td>
         <td class="px-4 py-2.5">${formatDiagBadge(r.diagnosis)}</td>
         <td class="px-4 py-2.5 text-right font-extrabold text-emerald-500">+${(r.recoverable_views || 0).toLocaleString()}</td>
-        <td class="px-4 py-2.5 text-right font-bold">${r.pw_share.toFixed(1)}%</td>
+        <td class="px-4 py-2.5 text-right">${formatShareBar(r.pw_share)}</td>
         <td class="px-4 py-2.5 whitespace-nowrap opacity-80">${r.top_competitor} (${r.top_comp_share.toFixed(1)}%)</td>
         <td class="px-4 py-2.5 text-right">${r.total_views.toLocaleString()}</td>
         <td class="px-4 py-2.5 text-right font-bold ${r.gap > 0 ? 'text-rose-500' : 'text-emerald-500'}">${r.gap > 0 ? '-' + r.gap.toFixed(1) + '%' : 'Leading'}</td>
@@ -2017,6 +1909,7 @@
     function exportChaptersCSV() { downloadCSV(`${currentData.category}_chapter_gaps.csv`, ['Subject', 'Chapter', 'Diagnosis', 'Recoverable Views', 'PW %', 'Top Rival', 'Views', 'Gap %'], currentData.chapters.map(r => [r.subject, r.chapter, r.diagnosis, r.recoverable_views, r.pw_share, r.top_competitor, r.total_views, r.gap])); }
 
     function renderMovementTable() {
+      if (!currentData) return;
       const mt = document.getElementById('movementTypeSelect').value, ch = document.getElementById('movementChannelSelect').value, q = document.getElementById('movementSearchInput').value.toLowerCase();
       const rows = applySort(currentData.movement.map((r, i) => ({ ...r, _i: i })).filter(r => (mt === 'ALL' || r.movement_type === mt) && (ch === 'ALL' || r.channel === ch) && (!q || r.chapter.toLowerCase().includes(q) || r.suggested_keywords.toLowerCase().includes(q))), 'movement');
       document.getElementById('movementTableBody').innerHTML = rows.map(r => {
@@ -2049,7 +1942,7 @@
         <td class="px-4 py-2.5 font-semibold whitespace-nowrap">${r.channel}</td>
         <td class="px-4 py-2.5">${r.is_pw ? 'PW' : r.is_tracked_comp ? 'Tracked' : 'Upcoming'}</td>
         <td class="px-4 py-2.5 text-xs opacity-80 whitespace-nowrap">${r.efficiency_tag}</td>
-        <td class="px-4 py-2.5 text-right font-bold">${r.display_share.toFixed(2)}%</td>
+        <td class="px-4 py-2.5 text-right">${formatShareBar(r.display_share)}</td>
         <td class="px-4 py-2.5 text-right">${formatDelta(r.delta_4p)}</td>
         <td class="px-4 py-2.5 text-right">${r.display_views.toLocaleString()}</td>
         <td class="px-4 py-2.5 text-right">${r.display_count}</td>
@@ -2059,6 +1952,7 @@
     function exportChannelsCSV() { downloadCSV(`${currentData.category}_channels.csv`, ['Channel', 'Share %', '4P Delta', 'Views', 'Videos', 'Views/Vid'], currentData.channels_limited.map(r => [r.channel, r.latest_share, r.delta_4p, r.abs_views, r.video_count, r.views_per_video])); }
 
     function renderBattlecardTab() {
+      if (!currentData) return;
       const rv = document.getElementById('battlecardRivalSelect').value, out = document.getElementById('battlecardOutcomeSelect').value;
       if (!rv) return;
       document.getElementById('bcRivalColHeader').textContent = `${rv} %`;
@@ -2111,7 +2005,7 @@
       </tr>`).join('') || `<tr><td colspan="6" class="px-4 py-8 text-center opacity-50">No rising untracked channels</td></tr>`;
     }
     function copyCompetitorRow(chName) {
-      navigator.clipboard.writeText(`${currentData.category}\t${chName}\t\tOthers`);
+      navigator.clipboard.writeText(`${currentData.raw_category || currentData.category}\t${chName}\t\tOthers`);
       alert(`Copied row for "${chName}" — ready to paste into the Competitors tab!`);
     }
     function exportUpcomingCSV() { downloadCSV(`${currentData.category}_upcoming.csv`, ['Channel', 'Signal', 'IN %', '4P Delta', 'Views'], (currentData.upcoming_players || []).map(r => [r.channel, r.signal, r.latest_share, r.delta_4p, r.abs_views])); }
